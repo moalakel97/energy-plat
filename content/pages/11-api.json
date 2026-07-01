@@ -1,0 +1,479 @@
+{
+  "slug": "api",
+  "code": "API",
+  "order": 11,
+  "category": "technical",
+  "icon": "api",
+  "title": {
+    "ar": "هيكل واجهات الربط البرمجية",
+    "en": "API Structure"
+  },
+  "subtitle": {
+    "ar": "مجموعات النهايات، المصادقة، الأخطاء، والإصدارات.",
+    "en": "Endpoint groups, auth, errors, and versioning."
+  },
+  "summary": {
+    "ar": "الاصطلاحات، مجموعات API، أمثلة، والأخطاء وحدود المعدل.",
+    "en": "Conventions, API groups, examples, errors, and rate limits."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تعتمد منصة متجر الطاقة على طبقة واجهات برمجية موحّدة على النمط REST تحت المسار الأساسي /api/v1، تخدم في آنٍ واحد تطبيق العميل (iOS و Android) ولوحة الإدارة، إضافة إلى مسار مستقل لاستقبال بيانات إنترنت الأشياء. جميع النهايات محمية بمصادقة JWT عبر ترويسة Bearer، وتتبع اصطلاحات ثابتة في التصفّح، والتواريخ، وغلاف الأخطاء، بما يضمن قابلية التوسّع، وسهولة الصيانة، ووضوح التكامل مع البوابات الخارجية (الدفع، شركات الشحن، رسائل SMS/WhatsApp).",
+        "en": "The Energy Shop Platform is built on a unified REST API layer under the base path /api/v1, serving the customer app (iOS and Android) and the admin panel simultaneously, plus a separate ingestion path for IoT telemetry. Every endpoint is protected by JWT authentication via the Bearer header and follows fixed conventions for pagination, dates, and a standard error envelope — ensuring scalability, maintainability, and clean integration with external gateways (payments, couriers, SMS/WhatsApp)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة",
+        "en": "Purpose and Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تمثّل طبقة الواجهات البرمجية العمود الفقري الذي يفصل واجهات المستخدم عن منطق الأعمال والبيانات، ويحقّق أهداف العمل: قناة بيع رقمية مباشرة (BG-001)، ومركزة العمليات (BG-002)، وبناء الثقة عبر تتبّع الطلبات ووضوح الدفع (BG-003)، وتمكين نماذج الإيراد المتكرر عبر الاشتراكات وخدمات المراقبة (BG-004). التصميم المعتمد يفصل مسار إنترنت الأشياء عن المسار التجاري (NFR-002) لضمان التوسّع دون تداخل الأحمال.",
+        "en": "The API layer is the backbone that decouples the user interfaces from business logic and data, delivering the business goals: a direct digital sales channel (BG-001), centralized operations (BG-002), trust through order tracking and payment transparency (BG-003), and recurring revenue via subscriptions and monitoring services (BG-004). The adopted design isolates the IoT pipeline from the commerce pipeline (NFR-002) so both scale independently without load contention."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الاصطلاحات العامة",
+        "en": "General Conventions"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "نمط REST فوق HTTPS حصريًا (TLS مفروض — SEC-003)، مع مسار أساسي ثابت /api/v1 لعزل الإصدارات مستقبلًا.",
+          "en": "REST over HTTPS exclusively (TLS enforced — SEC-003), with a fixed base path /api/v1 to isolate future versions."
+        },
+        {
+          "ar": "المصادقة عبر JWT في ترويسة Authorization: Bearer <token>، مع دورة حياة رمز محكمة (SEC-011) ومصادقة ثنائية إلزامية لحسابات الإدارة (SEC-002).",
+          "en": "Authentication via JWT in the Authorization: Bearer <token> header, with a managed token lifecycle (SEC-011) and mandatory MFA for admin accounts (SEC-002)."
+        },
+        {
+          "ar": "تبادل البيانات بصيغة JSON فقط (Content-Type: application/json)، مع أسماء حقول بنمط snake_case ثابت.",
+          "en": "Data exchange in JSON only (Content-Type: application/json), with consistent snake_case field naming."
+        },
+        {
+          "ar": "التصفّح عبر معاملات الاستعلام ?page=1&limit=20 مع إرجاع بيانات وصفية (total, page, limit) في غلاف الاستجابة.",
+          "en": "Pagination via query parameters ?page=1&limit=20, returning metadata (total, page, limit) in the response envelope."
+        },
+        {
+          "ar": "جميع التواريخ والأوقات بصيغة ISO-8601 بالتوقيت العالمي UTC (مثال: 2026-07-01T09:30:00Z).",
+          "en": "All dates and times in ISO-8601 UTC format (e.g., 2026-07-01T09:30:00Z)."
+        },
+        {
+          "ar": "غلاف أخطاء موحّد: { \"success\": false, \"error\": { \"code\": \"...\", \"message\": \"...\", \"details\": [] } } لتوحيد المعالجة في العملاء.",
+          "en": "A unified error envelope: { \"success\": false, \"error\": { \"code\": \"...\", \"message\": \"...\", \"details\": [] } } to standardize client handling."
+        },
+        {
+          "ar": "التصفية والفرز عبر معاملات قياسية (?sort=, ?filter[status]=)، ودعم البحث النصي عبر مجموعة Search (API-005).",
+          "en": "Filtering and sorting via standard parameters (?sort=, ?filter[status]=), with full-text search served by the Search group (API-005)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مجموعات الواجهات البرمجية",
+        "en": "API Endpoint Groups"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "خريطة مجموعات API-001 حتى API-020 مع المسار الأساسي والطرق الرئيسية ومستوى الصلاحية.",
+        "en": "Map of groups API-001 through API-020 with base path, key methods, and required auth/role."
+      },
+      "headers": [
+        { "ar": "المجموعة", "en": "Group" },
+        { "ar": "المسار الأساسي", "en": "Base Path" },
+        { "ar": "الطرق الرئيسية", "en": "Key Methods" },
+        { "ar": "المصادقة / الدور", "en": "Auth / Role" }
+      ],
+      "rows": [
+        [
+          { "ar": "API-001 المصادقة", "en": "API-001 Auth" },
+          { "ar": "/api/v1/auth", "en": "/api/v1/auth" },
+          { "ar": "POST register, POST login, POST otp/verify, POST refresh", "en": "POST register, POST login, POST otp/verify, POST refresh" },
+          { "ar": "عام (مع تحديد معدل OTP — SEC-004)", "en": "Public (OTP rate-limited — SEC-004)" }
+        ],
+        [
+          { "ar": "API-002 المستخدمون والأدوار", "en": "API-002 Users & Roles" },
+          { "ar": "/api/v1/users", "en": "/api/v1/users" },
+          { "ar": "GET, POST, PATCH, DELETE, POST roles", "en": "GET, POST, PATCH, DELETE, POST roles" },
+          { "ar": "مالك المتجر / إدارة RBAC (SEC-001)", "en": "Shop Owner / RBAC admin (SEC-001)" }
+        ],
+        [
+          { "ar": "API-003 الفئات", "en": "API-003 Categories" },
+          { "ar": "/api/v1/categories", "en": "/api/v1/categories" },
+          { "ar": "GET, POST, PATCH, DELETE", "en": "GET, POST, PATCH, DELETE" },
+          { "ar": "قراءة عامة / كتابة إدارة الكتالوج", "en": "Public read / Catalog admin write" }
+        ],
+        [
+          { "ar": "API-004 المنتجات والمتغيرات", "en": "API-004 Products & Variants" },
+          { "ar": "/api/v1/products", "en": "/api/v1/products" },
+          { "ar": "GET, POST, PATCH, DELETE, POST bulk-import", "en": "GET, POST, PATCH, DELETE, POST bulk-import" },
+          { "ar": "قراءة عامة / كتابة مدير الكتالوج", "en": "Public read / Catalog manager write" }
+        ],
+        [
+          { "ar": "API-005 البحث", "en": "API-005 Search" },
+          { "ar": "/api/v1/search", "en": "/api/v1/search" },
+          { "ar": "GET (q, filter, sort)", "en": "GET (q, filter, sort)" },
+          { "ar": "عام / ضيف", "en": "Public / Guest" }
+        ],
+        [
+          { "ar": "API-006 السلة", "en": "API-006 Cart" },
+          { "ar": "/api/v1/cart", "en": "/api/v1/cart" },
+          { "ar": "GET, POST items, PATCH, DELETE", "en": "GET, POST items, PATCH, DELETE" },
+          { "ar": "عميل مسجّل", "en": "Authenticated Customer" }
+        ],
+        [
+          { "ar": "API-007 الطلبات", "en": "API-007 Orders" },
+          { "ar": "/api/v1/orders", "en": "/api/v1/orders" },
+          { "ar": "POST, GET, PATCH status, POST cancel/return", "en": "POST, GET, PATCH status, POST cancel/return" },
+          { "ar": "عميل (خاص به) / إدارة العمليات", "en": "Customer (own) / Operations admin" }
+        ],
+        [
+          { "ar": "API-008 المدفوعات", "en": "API-008 Payments" },
+          { "ar": "/api/v1/payments", "en": "/api/v1/payments" },
+          { "ar": "POST, GET, POST refund, POST reconcile", "en": "POST, GET, POST refund, POST reconcile" },
+          { "ar": "عميل / مالك المتجر (الاسترداد — BR-004)", "en": "Customer / Shop Owner (refund — BR-004)" }
+        ],
+        [
+          { "ar": "API-009 المخزون", "en": "API-009 Inventory" },
+          { "ar": "/api/v1/inventory", "en": "/api/v1/inventory" },
+          { "ar": "GET, POST movements, POST adjust, GET low-stock", "en": "GET, POST movements, POST adjust, GET low-stock" },
+          { "ar": "مدير المخزون", "en": "Inventory Manager" }
+        ],
+        [
+          { "ar": "API-010 عمليات التسليم", "en": "API-010 Deliveries" },
+          { "ar": "/api/v1/deliveries", "en": "/api/v1/deliveries" },
+          { "ar": "GET, POST assign, PATCH, POST pod", "en": "GET, POST assign, PATCH, POST pod" },
+          { "ar": "مدير اللوجستيات", "en": "Logistics Manager" }
+        ],
+        [
+          { "ar": "API-011 الخدمات", "en": "API-011 Services" },
+          { "ar": "/api/v1/services", "en": "/api/v1/services" },
+          { "ar": "GET, POST booking, PATCH schedule", "en": "GET, POST booking, PATCH schedule" },
+          { "ar": "عميل / إدارة العمليات (المرحلة 2)", "en": "Customer / Operations (Phase 2)" }
+        ],
+        [
+          { "ar": "API-012 مهام الفنيين", "en": "API-012 Technician Jobs" },
+          { "ar": "/api/v1/jobs", "en": "/api/v1/jobs" },
+          { "ar": "GET assigned, PATCH, POST completion", "en": "GET assigned, PATCH, POST completion" },
+          { "ar": "فني (نطاق بياناته فقط — SEC-012)", "en": "Technician (own data scope — SEC-012)" }
+        ],
+        [
+          { "ar": "API-013 أجهزة إنترنت الأشياء", "en": "API-013 IoT Devices" },
+          { "ar": "/api/v1/iot/devices", "en": "/api/v1/iot/devices" },
+          { "ar": "POST register, GET, PATCH link, DELETE", "en": "POST register, GET, PATCH link, DELETE" },
+          { "ar": "مسؤول أنظمة IoT (المرحلة 3)", "en": "IoT System Admin (Phase 3)" }
+        ],
+        [
+          { "ar": "API-014 القياس عن بُعد والتنبيهات", "en": "API-014 Telemetry & Alerts" },
+          { "ar": "/api/v1/iot/telemetry (HTTP), MQTT topic", "en": "/api/v1/iot/telemetry (HTTP), MQTT topic" },
+          { "ar": "POST ingest, GET alerts", "en": "POST ingest, GET alerts" },
+          { "ar": "مصادقة الجهاز + تشفير (SEC-008)", "en": "Device auth + encryption (SEC-008)" }
+        ],
+        [
+          { "ar": "API-015 التذاكر", "en": "API-015 Tickets" },
+          { "ar": "/api/v1/tickets", "en": "/api/v1/tickets" },
+          { "ar": "POST, GET, PATCH, POST reply", "en": "POST, GET, PATCH, POST reply" },
+          { "ar": "عميل / إدارة الدعم", "en": "Customer / Support admin" }
+        ],
+        [
+          { "ar": "API-016 الإشعارات", "en": "API-016 Notifications" },
+          { "ar": "/api/v1/notifications", "en": "/api/v1/notifications" },
+          { "ar": "GET, PATCH read, POST push", "en": "GET, PATCH read, POST push" },
+          { "ar": "عميل / نظام", "en": "Customer / System" }
+        ],
+        [
+          { "ar": "API-017 الكوبونات والعروض", "en": "API-017 Coupons & Offers" },
+          { "ar": "/api/v1/coupons", "en": "/api/v1/coupons" },
+          { "ar": "GET, POST, PATCH, POST validate", "en": "GET, POST, PATCH, POST validate" },
+          { "ar": "مالك المتجر (تسعير — BR-008)", "en": "Shop Owner (pricing — BR-008)" }
+        ],
+        [
+          { "ar": "API-018 الاشتراكات", "en": "API-018 Subscriptions" },
+          { "ar": "/api/v1/subscriptions", "en": "/api/v1/subscriptions" },
+          { "ar": "POST, GET, PATCH, POST cancel", "en": "POST, GET, PATCH, POST cancel" },
+          { "ar": "عميل / نظام (متكرر — BR-014)", "en": "Customer / System (recurring — BR-014)" }
+        ],
+        [
+          { "ar": "API-019 التقارير", "en": "API-019 Reports" },
+          { "ar": "/api/v1/reports", "en": "/api/v1/reports" },
+          { "ar": "GET dashboards, GET export", "en": "GET dashboards, GET export" },
+          { "ar": "مالك المتجر / إدارة العمليات", "en": "Shop Owner / Operations" }
+        ],
+        [
+          { "ar": "API-020 الوسائط والويب هوك", "en": "API-020 Media & Webhooks" },
+          { "ar": "/api/v1/media, /api/v1/webhooks", "en": "/api/v1/media, /api/v1/webhooks" },
+          { "ar": "POST upload, POST webhooks/{provider}", "en": "POST upload, POST webhooks/{provider}" },
+          { "ar": "توقيع + قائمة IP للبوابات الخارجية", "en": "Signature + IP allowlist for external gateways" }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "أمثلة على الطلبات والاستجابات",
+        "en": "Example Requests and Responses"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "نماذج مبسّطة لأربع نهايات محورية عبر دورة حياة المنصة (المصادقة، الطلب، القياس عن بُعد، الاسترداد).",
+        "en": "Simplified samples for four pivotal endpoints across the platform lifecycle (auth, order, telemetry, refund)."
+      },
+      "headers": [
+        { "ar": "النهاية", "en": "Endpoint" },
+        { "ar": "مثال الطلب", "en": "Example Request" },
+        { "ar": "مثال الاستجابة", "en": "Example Response" }
+      ],
+      "rows": [
+        [
+          { "ar": "POST /api/v1/auth/register ثم otp/verify (FR-001)", "en": "POST /api/v1/auth/register then otp/verify (FR-001)" },
+          { "ar": "POST /api/v1/auth/register — { \"phone\": \"+9665xxxxxxxx\", \"name\": \"Ahmed\" }", "en": "POST /api/v1/auth/register — { \"phone\": \"+9665xxxxxxxx\", \"name\": \"Ahmed\" }" },
+          { "ar": "201 — { \"success\": true, \"data\": { \"otp_sent\": true, \"expires_in\": 300 } }", "en": "201 — { \"success\": true, \"data\": { \"otp_sent\": true, \"expires_in\": 300 } }" }
+        ],
+        [
+          { "ar": "POST /api/v1/orders — إنشاء طلب (FR-013/FR-014)", "en": "POST /api/v1/orders — create order (FR-013/FR-014)" },
+          { "ar": "{ \"items\": [{ \"variant_id\": \"v_123\", \"qty\": 2 }], \"payment_method\": \"bank_transfer\", \"address_id\": \"a_9\" }", "en": "{ \"items\": [{ \"variant_id\": \"v_123\", \"qty\": 2 }], \"payment_method\": \"bank_transfer\", \"address_id\": \"a_9\" }" },
+          { "ar": "201 — { \"success\": true, \"data\": { \"order_id\": \"o_7788\", \"status\": \"pending_payment\", \"total\": 1450.00 } }", "en": "201 — { \"success\": true, \"data\": { \"order_id\": \"o_7788\", \"status\": \"pending_payment\", \"total\": 1450.00 } }" }
+        ],
+        [
+          { "ar": "POST /api/v1/iot/telemetry — استقبال قياس (FR-024)", "en": "POST /api/v1/iot/telemetry — ingest reading (FR-024)" },
+          { "ar": "{ \"device_id\": \"iot_55\", \"metric\": \"power_kw\", \"value\": 3.42, \"ts\": \"2026-07-01T09:30:00Z\" }", "en": "{ \"device_id\": \"iot_55\", \"metric\": \"power_kw\", \"value\": 3.42, \"ts\": \"2026-07-01T09:30:00Z\" }" },
+          { "ar": "202 — { \"success\": true, \"data\": { \"accepted\": true, \"alert_triggered\": false } }", "en": "202 — { \"success\": true, \"data\": { \"accepted\": true, \"alert_triggered\": false } }" }
+        ],
+        [
+          { "ar": "POST /api/v1/payments/{id}/refund — استرداد (FR-035/BR-004)", "en": "POST /api/v1/payments/{id}/refund — refund (FR-035/BR-004)" },
+          { "ar": "{ \"amount\": 1450.00, \"reason\": \"return_approved\" }", "en": "{ \"amount\": 1450.00, \"reason\": \"return_approved\" }" },
+          { "ar": "200 — { \"success\": true, \"data\": { \"refund_id\": \"r_31\", \"status\": \"processing\", \"audit_log_id\": \"al_902\" } }", "en": "200 — { \"success\": true, \"data\": { \"refund_id\": \"r_31\", \"status\": \"processing\", \"audit_log_id\": \"al_902\" } }" }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المصادقة ورموز حالة HTTP",
+        "en": "Authentication and HTTP Status Codes"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "رموز الحالة المعتمدة ودلالاتها ضمن غلاف الأخطاء الموحّد.",
+        "en": "Adopted status codes and their meanings within the unified error envelope."
+      },
+      "headers": [
+        { "ar": "الرمز", "en": "Status" },
+        { "ar": "الدلالة", "en": "Meaning" }
+      ],
+      "rows": [
+        [
+          { "ar": "200 OK", "en": "200 OK" },
+          { "ar": "نجاح الطلب وإرجاع البيانات المطلوبة.", "en": "Request succeeded and returned the requested data." }
+        ],
+        [
+          { "ar": "201 Created", "en": "201 Created" },
+          { "ar": "إنشاء مورد جديد بنجاح (مستخدم، طلب، تذكرة).", "en": "A new resource was successfully created (user, order, ticket)." }
+        ],
+        [
+          { "ar": "202 Accepted", "en": "202 Accepted" },
+          { "ar": "قُبل الطلب للمعالجة غير المتزامنة (استقبال القياس عن بُعد).", "en": "Request accepted for asynchronous processing (telemetry ingestion)." }
+        ],
+        [
+          { "ar": "400 Bad Request", "en": "400 Bad Request" },
+          { "ar": "بيانات غير صالحة أو تحقّق فشل (details تحمل الحقول).", "en": "Invalid payload or failed validation (details carries the fields)." }
+        ],
+        [
+          { "ar": "401 Unauthorized", "en": "401 Unauthorized" },
+          { "ar": "رمز JWT مفقود أو منتهٍ (SEC-011).", "en": "Missing or expired JWT token (SEC-011)." }
+        ],
+        [
+          { "ar": "403 Forbidden", "en": "403 Forbidden" },
+          { "ar": "الدور لا يملك الصلاحية للمورد (RBAC — SEC-001).", "en": "Role lacks permission for the resource (RBAC — SEC-001)." }
+        ],
+        [
+          { "ar": "404 Not Found", "en": "404 Not Found" },
+          { "ar": "المورد غير موجود أو خارج نطاق بيانات المستخدم (SEC-012).", "en": "Resource not found or outside the user's data scope (SEC-012)." }
+        ],
+        [
+          { "ar": "409 Conflict", "en": "409 Conflict" },
+          { "ar": "تعارض حالة، مثل نفاد المخزون المحجوز عند التأكيد (BR-001).", "en": "State conflict, e.g., reserved stock depleted at confirmation (BR-001)." }
+        ],
+        [
+          { "ar": "422 Unprocessable Entity", "en": "422 Unprocessable Entity" },
+          { "ar": "قواعد أعمال منعت العملية (منتج بطلب عرض سعر فقط — BR-002).", "en": "Business rules blocked the operation (quotation-only product — BR-002)." }
+        ],
+        [
+          { "ar": "429 Too Many Requests", "en": "429 Too Many Requests" },
+          { "ar": "تجاوز حد المعدل (SEC-014)، مع ترويسة Retry-After.", "en": "Rate limit exceeded (SEC-014), with a Retry-After header." }
+        ],
+        [
+          { "ar": "500 Internal Server Error", "en": "500 Internal Server Error" },
+          { "ar": "خطأ غير متوقع في الخادم؛ يُسجَّل ضمن المراقبة (SEC-015).", "en": "Unexpected server error; logged under observability (SEC-015)." }
+        ]
+      ]
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "دورة حياة المصادقة عبر JWT",
+        "en": "JWT Authentication Lifecycle"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": { "ar": "تسجيل + OTP", "en": "Register + OTP" },
+          "text": { "ar": "إرسال رمز عبر SMS/WhatsApp مع تحديد معدل المحاولات (SEC-004).", "en": "OTP sent via SMS/WhatsApp with attempt rate-limiting (SEC-004)." },
+          "actor": { "ar": "العميل", "en": "Customer" }
+        },
+        {
+          "title": { "ar": "إصدار الرموز", "en": "Token Issuance" },
+          "text": { "ar": "إصدار access token قصير الأجل و refresh token آمن (SEC-011).", "en": "Short-lived access token and secure refresh token issued (SEC-011)." },
+          "actor": { "ar": "API-001", "en": "API-001" }
+        },
+        {
+          "title": { "ar": "طلبات محمية", "en": "Protected Calls" },
+          "text": { "ar": "إرفاق Bearer في كل طلب، وفرض RBAC ونطاق البيانات (SEC-001/012).", "en": "Bearer attached per request, enforcing RBAC and data scope (SEC-001/012)." },
+          "actor": { "ar": "البوابة", "en": "Gateway" }
+        },
+        {
+          "title": { "ar": "التجديد", "en": "Refresh" },
+          "text": { "ar": "تجديد الرمز دون إعادة تسجيل، مع إبطال عند تسجيل الخروج.", "en": "Silent token renewal, revoked on logout." },
+          "actor": { "ar": "API-001", "en": "API-001" }
+        }
+      ],
+      "caption": {
+        "ar": "المصادقة الثنائية (SEC-002) تُضاف كطبقة إلزامية على مسار دخول الإدارة قبل إصدار الرموز.",
+        "en": "MFA (SEC-002) is layered as a mandatory step on the admin login path before token issuance."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الإصدارات وحدود المعدل والويب هوك",
+        "en": "Versioning, Rate Limits, and Webhooks"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "الإصدار عبر المسار (/api/v1)؛ التغييرات الكاسرة تُنشر تحت /api/v2 مع فترة دعم متوازية للإصدار السابق.",
+          "en": "Versioning via the path (/api/v1); breaking changes ship under /api/v2 with a parallel support window for the prior version."
+        },
+        {
+          "ar": "حدود المعدل مطبّقة لكل رمز/عنوان IP (SEC-014)، مع سياسات أشدّ على نهايات OTP والدخول لصدّ إساءة الاستخدام.",
+          "en": "Rate limits enforced per token/IP (SEC-014), with stricter policies on OTP and login endpoints to deter abuse."
+        },
+        {
+          "ar": "ويب هوك الدفع (API-020): يستقبل تأكيد/فشل عمليات بوابة الدفع لتحديث حالة الطلب دون تخزين بيانات البطاقة (SEC-005/BR-015).",
+          "en": "Payment webhooks (API-020): receive gateway success/failure callbacks to update order state without storing card data (SEC-005/BR-015)."
+        },
+        {
+          "ar": "ويب هوك شركة الشحن (API-020): يحدّث تتبّع التسليم وإثبات الاستلام POD (FR-031/BR-010) على مسار اللوجستيات.",
+          "en": "Courier webhooks (API-020): update delivery tracking and Proof of Delivery / POD (FR-031/BR-010) on the logistics path."
+        },
+        {
+          "ar": "جميع الويب هوك تُتحقّق بتوقيع HMAC وقائمة IP مسموحة، وتُسجَّل ضمن سجل التدقيق (SEC-006/ENT-018).",
+          "en": "All webhooks are verified via HMAC signature and an IP allowlist, and recorded in the audit log (SEC-006/ENT-018)."
+        },
+        {
+          "ar": "مسار القياس عن بُعد (API-014) منفصل ويقبل MQTT و HTTP، مع مصادقة جهاز وتشفير للحمولة (SEC-008) لعزله عن الحمل التجاري (NFR-002).",
+          "en": "The telemetry path (API-014) is separate and accepts both MQTT and HTTP, with device authentication and encrypted payloads (SEC-008), isolated from commerce load (NFR-002)."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات فنية قيد التأكيد",
+        "en": "Technical Assumptions Pending Confirmation"
+      },
+      "text": {
+        "ar": "المكدس النهائي (Backend، قاعدة البيانات، وسيط MQTT، منصة السلاسل الزمنية) لم يُثبّت بعد؛ الأمثلة أعلاه توضيحية للاصطلاحات لا التطبيق النهائي. تفاصيل بوابة الدفع وواجهة شركة الشحن ونماذج/بروتوكولات أجهزة IoT تُؤكَّد قبل بناء التكاملات المقابلة.",
+        "en": "The final stack (backend, database, MQTT broker, time-series platform) is not yet fixed; the examples above illustrate conventions, not final implementation. Payment gateway details, the courier API, and IoT device models/protocols will be confirmed before building the corresponding integrations."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار معماري: عزل مسار إنترنت الأشياء",
+        "en": "Architectural Decision: Isolate the IoT Pipeline"
+      },
+      "text": {
+        "ar": "اعتماد مسار استقبال مستقل للقياس عن بُعد (API-014) بمعدلات ونماذج بيانات منفصلة عن الواجهات التجارية، لضمان أن ذروة أحمال الأجهزة لا تؤثر على تجربة الشراء، وتمكين التوسّع المستقل (NFR-002) ومرونة الانقطاع في المواقع (NFR-008).",
+        "en": "Adopt a dedicated telemetry ingestion path (API-014) with rate limits and data models separate from the commerce APIs, ensuring device peak loads never degrade the buying experience and enabling independent scaling (NFR-002) and site-level offline resilience (NFR-008)."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير قبول طبقة الواجهات البرمجية",
+        "en": "API Layer Acceptance Criteria"
+      },
+      "items": [
+        {
+          "ar": "كل النهايات تحت /api/v1 وتفرض HTTPS/TLS وترفض الطلبات غير المصادَقة بـ 401 (SEC-003/011).",
+          "en": "All endpoints live under /api/v1, enforce HTTPS/TLS, and reject unauthenticated calls with 401 (SEC-003/011)."
+        },
+        {
+          "ar": "RBAC مطبّق فعليًا: محاولة وصول خارج الدور تُعيد 403، وخارج نطاق البيانات تُعيد 404 (TC-026).",
+          "en": "RBAC is genuinely enforced: out-of-role access returns 403 and out-of-scope access returns 404 (TC-026)."
+        },
+        {
+          "ar": "غلاف الأخطاء الموحّد ثابت عبر كل المجموعات، والتصفّح والتواريخ تتبع الاصطلاحات المعلنة.",
+          "en": "The unified error envelope is consistent across all groups, and pagination/dates follow the declared conventions."
+        },
+        {
+          "ar": "استرداد الدفع يمرّ حصريًا عبر البوابة ويولّد سجل تدقيق (TC-027/BR-004)، دون تخزين بيانات بطاقة (BR-015).",
+          "en": "Refunds route exclusively through the gateway and generate an audit log (TC-027/BR-004), with no card data stored (BR-015)."
+        },
+        {
+          "ar": "تأكيد الطلب لا يسمح بالبيع الزائد ويحجز المخزون بشكل ذرّي، مع 409 عند التعارض (TC-023/BR-001).",
+          "en": "Order confirmation prevents overselling and reserves stock atomically, returning 409 on conflict (TC-023/BR-001)."
+        },
+        {
+          "ar": "ويب هوك الدفع والشحن تتحقّق من التوقيع وتُحدّث الحالة بشكل متسق (idempotent) وتُسجَّل للتدقيق.",
+          "en": "Payment and courier webhooks verify signatures, update state idempotently, and are recorded for audit."
+        },
+        {
+          "ar": "حدود المعدل تُعيد 429 مع Retry-After على النهايات الحسّاسة (OTP، الدخول، الاستقبال) — SEC-014.",
+          "en": "Rate limits return 429 with Retry-After on sensitive endpoints (OTP, login, ingestion) — SEC-014."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["architecture", "database", "security"]
+    }
+  ]
+}

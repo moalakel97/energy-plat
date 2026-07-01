@@ -1,0 +1,902 @@
+{
+  "slug": "brd",
+  "code": "BRD",
+  "order": 1,
+  "category": "business",
+  "icon": "doc",
+  "title": {
+    "ar": "وثيقة متطلبات الأعمال",
+    "en": "Business Requirements Document (BRD)"
+  },
+  "subtitle": {
+    "ar": "لماذا نبني منصة متجر الطاقة وكيف يبدو النجاح.",
+    "en": "Why we build the Energy Shop platform and what success looks like."
+  },
+  "summary": {
+    "ar": "أهداف الأعمال والمشكلة وأصحاب المصلحة ومؤشرات الأداء والقيمة.",
+    "en": "Business objectives, problem, stakeholders, KPIs, and value proposition."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تُنشئ منصة متجر الطاقة (Energy Shop Platform) قناة بيع رقمية مباشرة لمتجر طاقة مملوك ومُدار من مالك واحد، تجمع بين تطبيق عملاء للهاتف (iOS و Android) ولوحة تحكم إدارية على الويب، مع خدمات إنترنت الأشياء (IoT) الاختيارية لاحقاً. تعالج هذه الوثيقة الدوافع التجارية وليس التنفيذ التقني: تحويل مبيعات منتجات الطاقة المتجددة وغير المتجددة إلى تجربة رقمية موثوقة، ومركزة العمليات وإدارة المخزون واللوجستيات وخدمات ما بعد البيع، وفتح مصادر دخل متكررة عبر المراقبة والاشتراكات. يُسلَّم المشروع على ثلاث مراحل: (1) التجارة والعمليات الإدارية والمخزون، (2) تتبع اللوجستيات، (3) مراقبة إنترنت الأشياء والتحليلات، مع إطلاق أولي مضبوط بنطاق MVP.",
+        "en": "The Energy Shop Platform establishes a direct digital sales channel for a single owner-operated energy shop, combining a customer mobile app (iOS and Android) with an admin web panel, and optional IoT services in a later phase. This document addresses the business rationale rather than the technical build: converting sales of renewable and non-renewable energy products into a trusted digital experience, centralizing operations, inventory, logistics and after-sales service, and unlocking recurring revenue through monitoring and subscriptions. Delivery is phased: (1) commerce, admin operations and inventory, (2) logistics tracking, (3) IoT monitoring and analytics, with a controlled initial MVP release."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المشكلة والسياق التجاري",
+        "en": "Problem Statement & Business Context"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يعتمد المتجر اليوم على عمليات يدوية ومتفرقة: طلبات عبر الهاتف والرسائل، وتسعير غير موحّد، ومخزون يُتابع يدوياً بلا مصدر حقيقة واحد. هذا يخلق مخاطر بيع منتجات نافدة (Oversell)، وتأخيراً في معالجة الطلبات، وضعفاً في رؤية العميل لحالة طلبه ودفعه — خصوصاً لمنتجات عالية القيمة كالعاكسات (Inverters) والبطاريات والمولدات التي تحتاج أرقاماً تسلسلية (Serials) وضمانات وتركيباً.",
+        "en": "Today the shop relies on manual, fragmented operations: orders placed by phone and messaging, inconsistent pricing, and inventory tracked by hand with no single source of truth. This creates the risk of overselling out-of-stock items, delays in order processing, and poor customer visibility into order and payment status — especially for high-value products such as inverters, batteries and generators that require serials, warranties and installation."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "في المقابل، يتسارع التحول الرقمي في قطاع الطاقة عالمياً ومنطقة الخليج والشرق الأوسط، مع نمو الطاقة المتجددة وانتشار العدّادات والمستشعرات الذكية [S1][S2][S4]. غياب قناة رقمية مباشرة يعني فقدان مبيعات، وضعف الثقة، وعدم القدرة على تحويل بيانات الأجهزة إلى دخل متكرر عبر خدمات المراقبة [S3][S5]. المنصة تسدّ هذه الفجوة بنموذج تجاري متعدد: بيع المنتجات، وحجز الخدمات، والحزم، والاشتراكات، وطلبات عروض الأسعار للأعمال (B2B).",
+        "en": "Meanwhile, digitalisation of the energy sector is accelerating globally and across the MENA/Gulf region, alongside growth in renewables and the spread of smart meters and sensors [S1][S2][S4]. The absence of a direct digital channel means lost sales, weakened trust, and an inability to convert device data into recurring revenue through monitoring services [S3][S5]. The platform closes this gap with a multi-model commercial approach: product sales, service bookings, bundles, subscriptions, and B2B quote requests."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "أهداف الأعمال",
+        "en": "Business Goals"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "قناة بيع رقمية مباشرة",
+            "en": "Direct Digital Sales Channel"
+          },
+          "text": {
+            "ar": "فتح تطبيق عملاء يبيع منتجات الطاقة المتجددة وغير المتجددة والخدمات مباشرة، وتقليل الاعتماد على الطلبات اليدوية عبر الهاتف والرسائل.",
+            "en": "Launch a customer app that sells renewable, non-renewable and service products directly, reducing reliance on manual phone and messaging orders."
+          },
+          "icon": "cart",
+          "badge": {
+            "label": {
+              "ar": "BG-001",
+              "en": "BG-001"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "مركزة العمليات",
+            "en": "Centralize Operations"
+          },
+          "text": {
+            "ar": "توحيد الطلبات والمخزون واللوجستيات والدعم في لوحة إدارية واحدة، وتقليل العمل اليدوي والأخطاء المزدوجة.",
+            "en": "Unify orders, inventory, logistics and support in one admin panel, cutting manual work and duplicated effort."
+          },
+          "icon": "layout",
+          "badge": {
+            "label": {
+              "ar": "BG-002",
+              "en": "BG-002"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "تعزيز ثقة العملاء",
+            "en": "Improve Customer Trust"
+          },
+          "text": {
+            "ar": "تتبع واضح للطلب، ومعلومات منتج ومواصفات وضمان دقيقة، ورؤية لحالة الدفع، وقناة دعم وتذاكر منظمة.",
+            "en": "Clear order tracking, accurate product specs and warranty, payment status visibility, and a structured support and ticketing channel."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "BG-003",
+              "en": "BG-003"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "دخل متكرر",
+            "en": "Recurring Revenue"
+          },
+          "text": {
+            "ar": "بناء إيرادات مستدامة عبر مراقبة إنترنت الأشياء وخدمات الصيانة والاشتراكات المتجددة بعد مرحلة التجربة.",
+            "en": "Build sustainable income via IoT monitoring, maintenance services and recurring subscriptions after the pilot phase."
+          },
+          "icon": "bolt",
+          "badge": {
+            "label": {
+              "ar": "BG-004",
+              "en": "BG-004"
+            },
+            "status": "phase3"
+          }
+        },
+        {
+          "title": {
+            "ar": "لوحات معلومات إدارية",
+            "en": "Management Dashboards"
+          },
+          "text": {
+            "ar": "تزويد المالك بمؤشرات أداء رئيسية (KPIs) وتقارير للإيرادات والطلبات والمخزون والتسليم لدعم القرار.",
+            "en": "Provide the owner with KPIs and reports for revenue, orders, inventory and delivery to support decision-making."
+          },
+          "icon": "chart",
+          "badge": {
+            "label": {
+              "ar": "BG-005",
+              "en": "BG-005"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نطاق الأعمال والمراحل",
+        "en": "Business Scope & Phasing"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يشمل النطاق التجارة الإلكترونية للطاقة، وإدارة الطلبات، وتتبع المخزون، واللوجستيات والتوصيل، وخدمات ما بعد البيع، ومراقبة الطاقة عبر إنترنت الأشياء. يُدار التسليم عبر ثلاث مراحل لضبط المخاطر وتحقيق قيمة مبكرة، مع كون الإطلاق الأول MVP مضبوطاً.",
+        "en": "Scope covers energy e-commerce, order management, inventory tracking, logistics and delivery, after-sales service, and IoT energy monitoring. Delivery is managed across three phases to control risk and realize early value, with the first release being a controlled MVP."
+      }
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "phase": {
+            "ar": "المرحلة 1 — التجارة والعمليات والمخزون",
+            "en": "Phase 1 — Commerce, Admin Ops & Inventory"
+          },
+          "duration": {
+            "ar": "الإطلاق الأولي (MVP)",
+            "en": "Initial release (MVP)"
+          },
+          "detail": {
+            "ar": "الكتالوج والبحث، السلة والدفع، تتبع الطلب، لوحة العمليات الإدارية، إدارة المخزون مع حجز المخزون ومنع البيع الزائد، المدفوعات والتقارير الأساسية و RBAC.",
+            "en": "Catalog and search, cart and checkout, order tracking, admin operations dashboard, inventory management with stock reservation and no-oversell, payments, core reporting and RBAC."
+          },
+          "badge": {
+            "label": {
+              "ar": "MVP",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "phase": {
+            "ar": "المرحلة 2 — اللوجستيات والخدمات",
+            "en": "Phase 2 — Logistics & Services"
+          },
+          "duration": {
+            "ar": "بعد MVP",
+            "en": "Post-MVP"
+          },
+          "detail": {
+            "ar": "تتبع اللوجستيات وإثبات التسليم (POD)، حجز الخدمات وجدولة المواعيد، إدارة الفنيين وإثبات إتمام الخدمة بالصور والملاحظات.",
+            "en": "Logistics tracking and proof of delivery (POD), service booking and appointment scheduling, technician management and service-completion proof with photos and notes."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 2",
+              "en": "Phase 2"
+            },
+            "status": "phase2"
+          }
+        },
+        {
+          "phase": {
+            "ar": "المرحلة 3 — مراقبة إنترنت الأشياء والتحليلات",
+            "en": "Phase 3 — IoT Monitoring & Analytics"
+          },
+          "duration": {
+            "ar": "تجربة مُوجّهة",
+            "en": "Guided pilot"
+          },
+          "detail": {
+            "ar": "تسجيل الأجهزة وربطها، استقبال القياسات (MQTT/HTTP)، عتبات التنبيه وتحويلها لتذاكر صيانة، لوحة إنترنت الأشياء للعميل، والاشتراكات المتكررة.",
+            "en": "Device registration and linking, telemetry ingest (MQTT/HTTP), alert thresholds routed to maintenance tickets, customer IoT dashboard, and recurring subscriptions."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3",
+              "en": "Phase 3"
+            },
+            "status": "phase3"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "تسلسل المراحل يوازن القيمة المبكرة مع ضبط المخاطر؛ لا تبدأ تطوير إنترنت الأشياء قبل تأكيد الأجهزة والبروتوكولات.",
+        "en": "Phasing balances early value with risk control; IoT development does not begin before devices and protocols are confirmed."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "أصحاب المصلحة والأدوار",
+        "en": "Stakeholders & Roles"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الدور",
+          "en": "Role"
+        },
+        {
+          "ar": "الوصف",
+          "en": "Description"
+        },
+        {
+          "ar": "الاهتمام الرئيسي",
+          "en": "Main Interest"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "العميل",
+            "en": "Customer"
+          },
+          {
+            "ar": "مستخدم مسجّل يتصفح ويشتري المنتجات ويحجز الخدمات ويتابع طلباته ويفتح تذاكر الدعم.",
+            "en": "Registered user who browses and buys products, books services, tracks orders and raises support tickets."
+          },
+          {
+            "ar": "تجربة شراء سهلة وموثوقة مع تتبع واضح ودعم سريع.",
+            "en": "Easy, trustworthy purchasing with clear tracking and responsive support."
+          }
+        ],
+        [
+          {
+            "ar": "المستخدم الضيف",
+            "en": "Guest User"
+          },
+          {
+            "ar": "زائر غير مسجّل يتصفح الكتالوج والأسعار قبل إنشاء حساب.",
+            "en": "Unregistered visitor who browses the catalog and prices before creating an account."
+          },
+          {
+            "ar": "استكشاف العروض بحرية وتحويله بسلاسة إلى عميل مسجّل.",
+            "en": "Freely explore offerings and convert smoothly into a registered customer."
+          }
+        ],
+        [
+          {
+            "ar": "مالك المتجر",
+            "en": "Shop Owner"
+          },
+          {
+            "ar": "صاحب القرار، وصول كامل للوحة والمالية والأدوار والإعداد واعتماد التسعير.",
+            "en": "Decision-maker with full access to dashboard, finance, roles, configuration and pricing approvals."
+          },
+          {
+            "ar": "رؤية شاملة للربحية والعمليات والتحكم في التسعير والصلاحيات.",
+            "en": "End-to-end visibility of profitability and operations, with control over pricing and permissions."
+          }
+        ],
+        [
+          {
+            "ar": "الإدارة / العمليات",
+            "en": "Admin / Operations"
+          },
+          {
+            "ar": "إدارة الطلبات والدعم وتغيير الحالات والمرتجعات وجدولة الخدمة.",
+            "en": "Manages orders, support, status changes, returns and service scheduling."
+          },
+          {
+            "ar": "معالجة سريعة ودقيقة للطلبات وخفض زمن الاستجابة.",
+            "en": "Fast, accurate order handling and reduced response time."
+          }
+        ],
+        [
+          {
+            "ar": "مدير المخزون",
+            "en": "Inventory Manager"
+          },
+          {
+            "ar": "الاستلام والتسويات وتنبيهات نقص المخزون وإدارة المستودع والفرع.",
+            "en": "Handles receiving, adjustments, low-stock alerts and warehouse/branch management."
+          },
+          {
+            "ar": "دقة المخزون ومنع البيع الزائد وإعادة الطلب في الوقت المناسب.",
+            "en": "Stock accuracy, no overselling, and timely reordering."
+          }
+        ],
+        [
+          {
+            "ar": "مدير اللوجستيات",
+            "en": "Logistics Manager"
+          },
+          {
+            "ar": "إسناد المندوبين والتتبع وإثبات التسليم (POD) ومعالجة فشل التسليم.",
+            "en": "Courier assignment, tracking, proof of delivery (POD) and failed-delivery handling."
+          },
+          {
+            "ar": "تسليم في الوقت المحدد مع إثبات موثّق وتقليل الفشل.",
+            "en": "On-time delivery with documented proof and fewer failures."
+          }
+        ],
+        [
+          {
+            "ar": "الفني",
+            "en": "Technician"
+          },
+          {
+            "ar": "المهام المسندة وقوائم الفحص والصور وإثبات الإتمام وتفعيل الأجهزة.",
+            "en": "Assigned jobs, checklists, photos, completion proof and device activation."
+          },
+          {
+            "ar": "تنفيذ خدمات ميدانية موثّقة وإتمام صحيح للتركيب والصيانة.",
+            "en": "Documented field service and correct completion of installation and maintenance."
+          }
+        ],
+        [
+          {
+            "ar": "مسؤول نظام إنترنت الأشياء",
+            "en": "IoT System Admin"
+          },
+          {
+            "ar": "تسجيل الأجهزة وربط المستشعرات وعتبات التنبيه وبيانات القياس عن بُعد.",
+            "en": "Device registration, sensor mapping, alert thresholds and telemetry."
+          },
+          {
+            "ar": "أجهزة موثوقة وتنبيهات دقيقة تدعم خدمات المراقبة المدفوعة.",
+            "en": "Reliable devices and accurate alerts underpinning paid monitoring services."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "ثمانية أدوار ضمن نظام صلاحيات قائم على الأدوار (RBAC) — تفصيلها الكامل في صفحة الأدوار.",
+        "en": "Eight roles governed by role-based access control (RBAC) — detailed fully in the Roles page."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قدرات الأعمال الأساسية",
+        "en": "Core Business Capabilities"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "التجارة الرقمية: كتالوج للطاقة المتجددة وغير المتجددة والذكية والخدمات، مع بحث وتصفية وتوفر (متوفر / منخفض / طلب مسبق / نافد / بعرض سعر فقط).",
+          "en": "Digital commerce: catalog of renewable, non-renewable, smart/IoT and service products, with search, filtering and availability states (in stock / low / preorder / out / quote-only)."
+        },
+        {
+          "ar": "إدارة الطلبات ودورة حياتها من التأكيد حتى الإغلاق بإثبات تسليم، مع الإلغاء والإرجاع المؤهّل.",
+          "en": "Order management and lifecycle from confirmation to closure with proof of delivery, including cancellation and eligible returns."
+        },
+        {
+          "ar": "إدارة المخزون بحركات وحجز ومنع البيع الزائد وأرقام تسلسلية للمنتجات عالية القيمة وتنبيهات إعادة الطلب.",
+          "en": "Inventory management with movements, reservation, no-oversell control, serials for high-value products and reorder alerts."
+        },
+        {
+          "ar": "اللوجستيات والتوصيل: إسناد المندوب والتتبع وإثبات التسليم ومعالجة الفشل.",
+          "en": "Logistics and delivery: courier assignment, tracking, proof of delivery and failure handling."
+        },
+        {
+          "ar": "خدمات ما بعد البيع: حجز الخدمات والجدولة وإدارة الفنيين وتذاكر الدعم والضمان.",
+          "en": "After-sales service: service booking, scheduling, technician management, and support and warranty tickets."
+        },
+        {
+          "ar": "المدفوعات والمالية: دفع إلكتروني ونقدي وتحويل بنكي، والاسترداد والتسوية مع سجل تدقيق كامل.",
+          "en": "Payments and finance: online, cash and bank-transfer payments, refunds and reconciliation with full audit logging."
+        },
+        {
+          "ar": "مراقبة إنترنت الأشياء: تسجيل الأجهزة واستقبال القياسات والتنبيهات ولوحة العميل والاشتراكات (المرحلة 3).",
+          "en": "IoT monitoring: device registration, telemetry ingest, alerts, customer dashboard and subscriptions (Phase 3)."
+        },
+        {
+          "ar": "الحوكمة والتقارير: صلاحيات RBAC ولوحات مؤشرات الأداء وسجلات التدقيق لدعم قرارات المالك.",
+          "en": "Governance and reporting: RBAC, KPI dashboards and audit logs to support the owner's decisions."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "عرض القيمة",
+        "en": "Value Proposition"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 2,
+      "items": [
+        {
+          "title": {
+            "ar": "للعميل",
+            "en": "For the Customer"
+          },
+          "text": {
+            "ar": "شراء موثوق لمنتجات الطاقة مع مواصفات وضمان واضحة، وتتبع لحظي للطلب، ورؤية لحالة الدفع، ودعم منظّم — وثقة أعلى بدل الاعتماد على مكالمات ورسائل غير مؤكدة.",
+            "en": "Trustworthy purchase of energy products with clear specs and warranty, real-time order tracking, payment visibility and structured support — higher confidence instead of relying on unconfirmed calls and messages."
+          },
+          "icon": "users",
+          "badge": {
+            "label": {
+              "ar": "ثقة",
+              "en": "Trust"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "للمالك",
+            "en": "For the Owner"
+          },
+          "text": {
+            "ar": "قناة بيع رقمية جديدة، وعمليات مركزية تقلل العمل اليدوي والأخطاء، ومخزون دقيق يمنع البيع الزائد، ولوحات KPI تدعم القرار، ومصدر دخل متكرر عبر المراقبة والاشتراكات.",
+            "en": "A new digital sales channel, centralized operations that cut manual work and errors, accurate inventory that prevents overselling, KPI dashboards for decisions, and recurring income via monitoring and subscriptions."
+          },
+          "icon": "chart",
+          "badge": {
+            "label": {
+              "ar": "نمو",
+              "en": "Growth"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": {
+        "ar": "جوهر القيمة",
+        "en": "Value in One Line"
+      },
+      "text": {
+        "ar": "تحويل متجر طاقة يدوي إلى منصة رقمية موثوقة تبيع أكثر، وتشغّل أدق، وتفتح دخلاً متكرراً — مع مخزون بلا بيع زائد وتجربة عميل جديرة بالثقة.",
+        "en": "Turn a manual energy shop into a trusted digital platform that sells more, operates tighter, and opens recurring income — with no-oversell inventory and a trustworthy customer experience."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مقاييس النجاح ومؤشرات الأداء",
+        "en": "Success Metrics & KPIs"
+      }
+    },
+    {
+      "type": "kpiGrid",
+      "items": [
+        {
+          "label": {
+            "ar": "إيرادات التطبيق الشهرية",
+            "en": "Monthly App Revenue"
+          },
+          "value": {
+            "ar": "خط أساس عند الإطلاق",
+            "en": "Baseline at launch"
+          },
+          "target": {
+            "ar": "اتجاه تصاعدي مستمر",
+            "en": "Sustained upward trend"
+          }
+        },
+        {
+          "label": {
+            "ar": "معدل التحويل (تصفح ← شراء)",
+            "en": "View → Purchase Conversion"
+          },
+          "value": {
+            "ar": "يُقاس بعد MVP",
+            "en": "Measured post-MVP"
+          },
+          "target": {
+            "ar": "ارتفاع",
+            "en": "Increase"
+          }
+        },
+        {
+          "label": {
+            "ar": "زمن معالجة الطلب",
+            "en": "Order Processing Time"
+          },
+          "value": {
+            "ar": "خط أساس يدوي",
+            "en": "Manual baseline"
+          },
+          "target": {
+            "ar": "انخفاض",
+            "en": "Decrease"
+          }
+        },
+        {
+          "label": {
+            "ar": "طلبات مُلغاة بسبب المخزون",
+            "en": "Cancelled Orders (Stock Issues)"
+          },
+          "value": {
+            "ar": "قيد المتابعة",
+            "en": "Tracked"
+          },
+          "target": {
+            "ar": "قريب من الصفر",
+            "en": "Near zero"
+          }
+        },
+        {
+          "label": {
+            "ar": "دقة المخزون",
+            "en": "Stock Accuracy"
+          },
+          "value": {
+            "ar": "خط أساس عند التفعيل",
+            "en": "Baseline at go-live"
+          },
+          "target": {
+            "ar": "ارتفاع",
+            "en": "Increase"
+          }
+        },
+        {
+          "label": {
+            "ar": "التسليم في الوقت المحدد",
+            "en": "On-Time Delivery"
+          },
+          "value": {
+            "ar": "يُقاس في المرحلة 2",
+            "en": "Measured in Phase 2"
+          },
+          "target": {
+            "ar": "ارتفاع",
+            "en": "Increase"
+          }
+        },
+        {
+          "label": {
+            "ar": "زمن الاستجابة للتذاكر",
+            "en": "Ticket Response Time"
+          },
+          "value": {
+            "ar": "خط أساس",
+            "en": "Baseline"
+          },
+          "target": {
+            "ar": "انخفاض",
+            "en": "Decrease"
+          }
+        },
+        {
+          "label": {
+            "ar": "الأجهزة المُراقَبة النشطة",
+            "en": "Active Monitored Devices"
+          },
+          "value": {
+            "ar": "0 قبل التجربة",
+            "en": "0 pre-pilot"
+          },
+          "target": {
+            "ar": "ارتفاع بعد التجربة",
+            "en": "Increase post-pilot"
+          }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "ملاحظة على القياس",
+        "en": "Measurement Note"
+      },
+      "text": {
+        "ar": "تُثبَّت خطوط الأساس (Baselines) خلال مرحلة الاكتشاف (RM-001) وبعد الإطلاق مباشرة؛ قيم الأهداف تُعبَّر عنها كاتجاه (ارتفاع/انخفاض) لعدم توفر أرقام تاريخية موثّقة حالياً. مؤشرات مثل معدل الاسترداد/الإرجاع تُراقَب مع هدف الانخفاض.",
+        "en": "Baselines are established during Discovery (RM-001) and immediately post-launch; target values are expressed as directional (increase/decrease) since no documented historical figures exist yet. Metrics such as refund/return rate are monitored with a downward target."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "القيود والافتراضات",
+        "en": "Constraints & Assumptions"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات المدخلات من العميل",
+        "en": "Client Input Assumptions"
+      },
+      "text": {
+        "ar": "يفترض المشروع أن يوفّر العميل قائمة المنتجات والأسعار والصور والمواصفات والضمان ومستويات المخزون، ويؤكّد مناطق التوصيل وتسعيره ونموذج المندوب (أسطول داخلي أو شركة شحن)، ويؤكّد طرق الدفع وبوابة الدفع. الإطلاق الأول هو MVP مضبوط.",
+        "en": "The project assumes the client provides the product list, prices, images, specs, warranty and stock levels; confirms delivery areas, pricing and courier model (internal fleet vs. third-party); and confirms payment methods and gateway. The first release is a controlled MVP."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات المستوى / الجاهزية",
+        "en": "Service-Level / Readiness Assumptions"
+      },
+      "text": {
+        "ar": "افتراض التوافر 99.5% (NFR-003)، والنسخ الاحتياطي والاستعادة بهدف RPO 24 ساعة و RTO 4 ساعات (NFR-011) — كلها افتراضات مبدئية تخضع لتأكيد اتفاقية مستوى الخدمة (SLA). لا تبدأ تطوير إنترنت الأشياء قبل تأكيد نماذج الأجهزة والبروتوكولات (MQTT/HTTP).",
+        "en": "Assumed availability of 99.5% (NFR-003), and backup/recovery targets of RPO 24h and RTO 4h (NFR-011) — all provisional assumptions subject to SLA confirmation. IoT development does not begin before device models and protocols (MQTT/HTTP) are confirmed."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tbd",
+      "title": {
+        "ar": "قرارات مفتوحة (TBD)",
+        "en": "Open Decisions (TBD)"
+      },
+      "text": {
+        "ar": "بانتظار التأكيد: الدولة والعملة وضريبة القيمة المضافة (VAT)؛ بوابة الدفع المعتمدة؛ أسطول داخلي أم شركة شحن؛ نماذج أجهزة إنترنت الأشياء وبروتوكولاتها؛ فرع واحد أم عدة فروع؛ توقيت التكامل مع أنظمة المحاسبة/ERP؛ والحزمة التقنية النهائية (Stack).",
+        "en": "Pending confirmation: country, currency and VAT; chosen payment gateway; internal fleet vs. third-party courier; IoT device models and protocols; single vs. multi-branch; timing of accounting/ERP integration; and the final technology stack."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المخاطر وتدابير التخفيف",
+        "en": "Risks & Mitigations"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الخطر",
+          "en": "Risk"
+        },
+        {
+          "ar": "الأثر على الأعمال",
+          "en": "Business Impact"
+        },
+        {
+          "ar": "تدبير التخفيف",
+          "en": "Mitigation"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "البيع الزائد (Oversell) لمنتجات نافدة",
+            "en": "Overselling out-of-stock items"
+          },
+          {
+            "ar": "طلبات مُلغاة وفقدان الثقة وتكلفة تشغيلية.",
+            "en": "Cancelled orders, lost trust and operational cost."
+          },
+          {
+            "ar": "حجز المخزون عند تأكيد الطلب (BR-001) مع اختبار عدم البيع الزائد (TC-023).",
+            "en": "Stock reservation at confirmation (BR-001) with a no-oversell test (TC-023)."
+          }
+        ],
+        [
+          {
+            "ar": "تأخر مدخلات العميل (منتجات/أسعار/بوابة دفع)",
+            "en": "Delayed client inputs (products/prices/gateway)"
+          },
+          {
+            "ar": "انزلاق الجدول الزمني وتأخر الإطلاق.",
+            "en": "Schedule slippage and delayed launch."
+          },
+          {
+            "ar": "تثبيت المدخلات في مرحلة الاكتشاف (RM-001) وقائمة تحقق قبل التطوير.",
+            "en": "Lock inputs in Discovery (RM-001) with a pre-development checklist."
+          }
+        ],
+        [
+          {
+            "ar": "تعقيد إنترنت الأشياء وعدم تأكيد البروتوكولات",
+            "en": "IoT complexity and unconfirmed protocols"
+          },
+          {
+            "ar": "إنفاق مبكر على نطاق غير محسوم يهدد الميزانية.",
+            "en": "Early spend on an unsettled scope threatening budget."
+          },
+          {
+            "ar": "تأجيل الـ IoT لمرحلة تجربة (RM-004) مشروطة بتأكيد الأجهزة والبروتوكولات.",
+            "en": "Defer IoT to a pilot (RM-004) conditional on confirmed devices and protocols."
+          }
+        ],
+        [
+          {
+            "ar": "أمان المدفوعات وبيانات البطاقات",
+            "en": "Payment and card-data security"
+          },
+          {
+            "ar": "مخاطر امتثال وسمعة عند أي تسريب.",
+            "en": "Compliance and reputation risk on any leak."
+          },
+          {
+            "ar": "عدم تخزين بيانات البطاقة نهائياً واستخدام بوابة متوافقة مع PCI (BR-015، SEC-005).",
+            "en": "Never store card data; use a PCI-compliant gateway (BR-015, SEC-005)."
+          }
+        ],
+        [
+          {
+            "ar": "تغييرات حسّاسة في السعر أو المخزون",
+            "en": "Sensitive price or stock changes"
+          },
+          {
+            "ar": "أخطاء تسعير أو فقد ثقة أو نزاعات.",
+            "en": "Pricing errors, lost trust or disputes."
+          },
+          {
+            "ar": "تدقيق واعتماد للتغييرات الحسّاسة (BR-008) وسجلات تدقيق كاملة (SEC-006).",
+            "en": "Audit and approval of sensitive changes (BR-008) with full audit logs (SEC-006)."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "المخاطر التجارية الرئيسية وربطها بقواعد الأعمال والاختبارات وضوابط الأمان.",
+        "en": "Key business risks linked to business rules, tests and security controls."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قائمة تحقق قبول الأعمال",
+        "en": "Business Acceptance Checklist"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير جاهزية اعتماد الـ BRD",
+        "en": "BRD Sign-off Readiness Criteria"
+      },
+      "items": [
+        {
+          "ar": "اعتماد المالك لأهداف الأعمال BG-001 حتى BG-005 وترتيب أولوياتها.",
+          "en": "Owner approval of business goals BG-001 to BG-005 and their prioritization."
+        },
+        {
+          "ar": "تأكيد الأدوار الثمانية ونطاق صلاحياتها ضمن RBAC.",
+          "en": "Confirmation of the eight roles and their RBAC access scope."
+        },
+        {
+          "ar": "الموافقة على نطاق المراحل الثلاث وأن الإطلاق الأول MVP مضبوط.",
+          "en": "Agreement on the three-phase scope and a controlled MVP as first release."
+        },
+        {
+          "ar": "تثبيت خطوط أساس مؤشرات الأداء واتجاه الأهداف.",
+          "en": "Establishment of KPI baselines and directional targets."
+        },
+        {
+          "ar": "حسم القرارات المفتوحة (العملة/الضريبة، بوابة الدفع، نموذج المندوب) أو جدولتها.",
+          "en": "Resolution or scheduling of open decisions (currency/VAT, payment gateway, courier model)."
+        },
+        {
+          "ar": "التزام العميل بتوفير المنتجات والأسعار والصور والمواصفات والمخزون في الوقت المحدد.",
+          "en": "Client commitment to provide products, prices, images, specs and stock on time."
+        }
+      ]
+    },
+    {
+      "type": "badges",
+      "title": {
+        "ar": "دليل حالات النطاق",
+        "en": "Scope Status Legend"
+      },
+      "items": [
+        {
+          "label": {
+            "ar": "MVP",
+            "en": "MVP"
+          },
+          "status": "mvp"
+        },
+        {
+          "label": {
+            "ar": "المرحلة 2",
+            "en": "Phase 2"
+          },
+          "status": "phase2"
+        },
+        {
+          "label": {
+            "ar": "المرحلة 3",
+            "en": "Phase 3"
+          },
+          "status": "phase3"
+        },
+        {
+          "label": {
+            "ar": "مستقبلي",
+            "en": "Future"
+          },
+          "status": "future"
+        },
+        {
+          "label": {
+            "ar": "مؤكّد",
+            "en": "Confirmed"
+          },
+          "status": "confirmed"
+        },
+        {
+          "label": {
+            "ar": "افتراض",
+            "en": "Assumption"
+          },
+          "status": "assumption"
+        },
+        {
+          "label": {
+            "ar": "بانتظار التأكيد",
+            "en": "TBD"
+          },
+          "status": "tbd"
+        },
+        {
+          "label": {
+            "ar": "قرار",
+            "en": "Decision"
+          },
+          "status": "decision"
+        },
+        {
+          "label": {
+            "ar": "خطر",
+            "en": "Risk"
+          },
+          "status": "risk"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "sow",
+        "srs",
+        "roadmap"
+      ]
+    }
+  ]
+}

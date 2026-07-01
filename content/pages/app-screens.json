@@ -1,0 +1,60 @@
+{
+  "slug": "app-screens",
+  "code": "APP-UI",
+  "order": 8.3,
+  "category": "product",
+  "icon": "phone",
+  "title": { "ar": "تصاميم تطبيق العميل", "en": "Customer App — UI Designs" },
+  "subtitle": {
+    "ar": "شاشات عالية الدقة لتطبيق الجوال، تُعرض مباشرةً بالعربية والإنجليزية.",
+    "en": "High-fidelity mobile app screens, rendered live in Arabic and English."
+  },
+  "summary": {
+    "ar": "8 شاشات فعلية للتطبيق: الدخول، الرئيسية، الكتالوج، المنتج، السلة، الدفع، التتبّع، وإنترنت الأشياء.",
+    "en": "8 real app screens: login, home, catalog, product, cart, checkout, tracking, and IoT."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "هذه تصاميم فعلية عالية الدقة لتطبيق العميل — وليست مخططات هيكلية. كل شاشة مبنية بنظام التصميم والهوية البصرية للمشروع، وتُعرض داخل إطار جهاز حقيقي. جرّب مبدّل اللغة (عربي/إنجليزي) ومبدّل السمة (فاتح/داكن) في الأعلى لمعاينة اتجاه الكتابة RTL/LTR والوضع الداكن مباشرةً على الشاشات.",
+        "en": "These are real, high-fidelity designs of the customer app — not wireframes. Every screen is built with the project's design system and brand identity and rendered inside a device frame. Use the language toggle (Arabic/English) and theme toggle (light/dark) at the top to preview RTL/LTR and dark mode live on the screens."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": { "ar": "كيف تقرأ هذه الصفحة", "en": "How to read this page" },
+      "text": {
+        "ar": "الشاشات تفاعلية العرض وتتبع الحالة الحالية للغة والسمة. الأسعار بالريال السعودي، والمحتوى تمثيلي لمنتجات وخدمات متجر الطاقة. الترقيم (A1–A8) يربط كل شاشة برحلة المستخدم وقائمة الخصائص.",
+        "en": "The screens are presentation-interactive and follow the current language and theme. Prices are in SAR and content is representative of the energy shop's products and services. The numbering (A1–A8) links each screen to the user journey and feature list."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "شاشات التطبيق", "en": "App Screens" }
+    },
+    { "type": "screens", "kind": "app" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "ملاحظات التصميم", "en": "Design Notes" }
+    },
+    {
+      "type": "list",
+      "items": [
+        { "ar": "تنقّل سفلي ثابت من 5 تبويبات (الرئيسية، الأقسام، السلة، طلباتي، حسابي) لوصول سريع.", "en": "Persistent 5-tab bottom navigation (Home, Shop, Cart, Orders, Account) for fast access." },
+        { "ar": "دعم كامل لاتجاه الكتابة RTL في العربية مع انعكاس التخطيطات والأيقونات.", "en": "Full RTL support in Arabic with mirrored layouts and directional icons." },
+        { "ar": "عناصر ثقة واضحة: التوفّر، الضمان، التقييمات، وأزرار الإضافة السريعة.", "en": "Clear trust elements: availability, warranty, ratings, and quick add-to-cart." },
+        { "ar": "مواصفات فنية مقروءة للمنتجات (قدرة، جهد، سعة) تناسب مشتري الطاقة.", "en": "Readable technical specs (power, voltage, capacity) suited to energy buyers." },
+        { "ar": "خط زمني لتتبّع الطلب ولوحة إنترنت الأشياء بقراءات وتنبيهات مبسّطة.", "en": "An order-tracking timeline and an IoT dashboard with simplified readings and alerts." }
+      ]
+    },
+    {
+      "type": "related",
+      "title": { "ar": "صفحات ذات صلة", "en": "Related pages" },
+      "links": ["wireframes", "prototype", "journey", "brand"]
+    }
+  ]
+}

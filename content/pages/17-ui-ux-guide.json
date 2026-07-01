@@ -1,0 +1,623 @@
+{
+  "slug": "ui-ux-guide",
+  "code": "UXG",
+  "order": 17,
+  "category": "design",
+  "icon": "sparkles",
+  "title": {
+    "ar": "دليل مبسط لتجربة وواجهة المستخدم",
+    "en": "Simple UI/UX Guide"
+  },
+  "subtitle": {
+    "ar": "مبادئ عملية بلغة بسيطة لتجربة واضحة وموثوقة.",
+    "en": "Practical, plain-language principles for a clear, trustworthy experience."
+  },
+  "summary": {
+    "ar": "مبادئ التصميم، التنقل، النماذج، والحالات الفارغة/الخطأ/التحميل.",
+    "en": "Design principles, navigation, forms, and empty/error/loading states."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "هذا الدليل يحوّل قيم منصة متجر الطاقة إلى قواعد تصميم قابلة للتطبيق مباشرة على تطبيق العميل (iOS + Android) ولوحة الإدارة. الهدف ليس تصميماً جميلاً فحسب، بل تجربة تبني الثقة (تتبّع واضح، ضمان، رسوم شفافة) وتسرّع اتخاذ القرار الشرائي وتُبسّط العمليات اليومية للمشغّل. كل مبدأ هنا مربوط بمتطلبات المشروع (FR/NFR/BR) ليكون معياراً للقبول، لا رأياً جمالياً. اللغة العربية أساسية والإنجليزية مكمّلة بالكامل مع دعم صحيح لاتجاه RTL طبقاً لـ NFR-005 و NFR-010.",
+        "en": "This guide converts the Energy Shop Platform's values into design rules that apply directly to the customer app (iOS + Android) and the admin panel. The goal is not beauty for its own sake, but an experience that builds trust (clear tracking, warranty, transparent fees), accelerates the purchase decision, and simplifies the operator's daily work. Every principle here is tied to a project requirement (FR/NFR/BR) so it becomes an acceptance criterion, not an aesthetic opinion. Arabic is primary and English is a complete secondary, with correct RTL support per NFR-005 and NFR-010."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الهدف والقيمة",
+        "en": "Purpose & Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "منتجات الطاقة (الألواح الشمسية، العاكسات، البطاريات، المولدات) عالية القيمة وذات مواصفات فنية دقيقة، وقرار الشراء فيها أطول من قرار شراء منتج استهلاكي عادي. لذلك تركّز تجربة الاستخدام على ثلاثة عوائد أساسية: خفض تردّد العميل عبر عرض مواصفات وضمان وتوافق واضح (BG-003)، وتسريع إتمام الطلب لرفع معدل التحويل (KPI: view→purchase)، وتقليل الأخطاء التشغيلية في لوحة الإدارة عبر وضوح الحالات والإجراءات (BG-002). كل واجهة تُقاس بمدى مساهمتها في هذه العوائد.",
+        "en": "Energy products (solar panels, inverters, batteries, generators) are high-value with precise technical specifications, and the purchase decision cycle is longer than for ordinary consumer goods. The experience therefore optimizes for three core returns: reducing customer hesitation through clear specs, warranty and compatibility (BG-003); accelerating order completion to lift the conversion rate (KPI: view→purchase); and reducing operational errors in the admin panel through clarity of states and actions (BG-002). Every screen is judged by how much it contributes to these returns."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مبادئ التصميم الأساسية",
+        "en": "Core Design Principles"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "تنقّل بسيط ومباشر",
+            "en": "Simple, Direct Navigation"
+          },
+          "text": {
+            "ar": "بنية سطحية: الوصول لأي منتج أو طلب خلال نقرتين إلى ثلاث نقرات. شريط سفلي ثابت في تطبيق العميل وقائمة جانبية ثابتة في لوحة الإدارة، مع مسارات عودة واضحة لا تُفقد العميل موضعه.",
+            "en": "A flat structure: any product or order is reachable within two to three taps. A fixed bottom bar in the customer app and a persistent side menu in the admin panel, with clear back paths that never lose the user's place."
+          },
+          "icon": "compass",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مواصفات واضحة",
+            "en": "Clear Specifications"
+          },
+          "text": {
+            "ar": "صفحة المنتج تعرض المواصفات الفنية والضمان والتوافق (FR-008/FR-010) بشكل منظّم قابل للمسح البصري، مع حالة التوفّر (متوفر/منخفض/طلب مسبق/نفد/بسعر عند الطلب) واضحة فوراً (FR-009).",
+            "en": "The product page presents technical specs, warranty and compatibility (FR-008/FR-010) in a scannable, organized layout, with availability state (in stock / low / preorder / out / quote-only) shown immediately (FR-009)."
+          },
+          "icon": "doc",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "عناصر الثقة",
+            "en": "Trust Elements"
+          },
+          "text": {
+            "ar": "إبراز الضمان والسلامة وشفافية الرسوم (ضريبة، شحن، تركيب — FR-012) قبل الدفع لا بعده، مع رؤية واضحة لحالة الدفع وطرقه (أونلاين/نقد/تحويل بنكي — BR-012) لبناء الثقة (BG-003).",
+            "en": "Surface warranty, safety and fee transparency (tax, shipping, installation — FR-012) before payment rather than after, with clear visibility of payment status and methods (online / cash / bank transfer — BR-012) to build trust (BG-003)."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "دفع سريع",
+            "en": "Fast Checkout"
+          },
+          "text": {
+            "ar": "مسار شراء قصير بأقل حقول ممكنة، مع العناوين المحفوظة (FR-004) وتلخيص واضح للتكلفة قبل التأكيد (FR-013/FR-014)، وتقليل خطوات إدخال البيانات المتكرر لرفع معدل التحويل.",
+            "en": "A short purchase path with the fewest possible fields, using saved addresses (FR-004) and a clear cost summary before confirmation (FR-013/FR-014), minimizing repeated data entry to lift conversion."
+          },
+          "icon": "cart",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "وضوح تشغيلي للإدارة",
+            "en": "Operational Clarity (Admin)"
+          },
+          "text": {
+            "ar": "لوحة الإدارة تُظهر الأولوية والحالة والإجراء التالي بوضوح: طلبات تحتاج معالجة، مخزون منخفض (BR-007)، طلبات محجوزة المخزون (BR-001)، وإثبات التسليم المطلوب لإغلاق الطلب (BR-010) — لتقليل الأخطاء ووقت المعالجة.",
+            "en": "The admin panel makes priority, state and next action explicit: orders needing action, low stock (BR-007), stock-reserved orders (BR-001), and delivery proof required to close an order (BR-010) — reducing errors and processing time."
+          },
+          "icon": "layout",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "وضوح بيانات إنترنت الأشياء",
+            "en": "IoT Clarity"
+          },
+          "text": {
+            "ar": "لوحة IoT للعميل تعرض القراءات والحالة والتنبيهات بلغة بسيطة غير تقنية، متاحة فقط للأجهزة المربوطة/المشترَكة (BR-011)، مع تمييز بصري واضح لحالات التنبيه الحرجة (FR-025/FR-026).",
+            "en": "The customer IoT dashboard presents readings, status and alerts in simple, non-technical language, available only for linked/subscribed devices (BR-011), with clear visual distinction for critical alert states (FR-025/FR-026)."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3",
+              "en": "Phase 3"
+            },
+            "status": "phase3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نموذج التنقّل",
+        "en": "Navigation Model"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "تطبيق العميل — شريط تنقّل سفلي ثابت من خمسة عناصر: الرئيسية (FEAT-002)، التصفّح/البحث (FEAT-003)، السلة (FEAT-004)، طلباتي/التتبّع (FEAT-005)، حسابي (FEAT-001).",
+          "en": "Customer app — a fixed five-item bottom navigation bar: Home (FEAT-002), Browse/Search (FEAT-003), Cart (FEAT-004), My Orders/Tracking (FEAT-005), Account (FEAT-001)."
+        },
+        {
+          "ar": "البحث والفلترة متاحان من أعلى شاشة التصفّح مباشرة (FR-007) مع فرز حسب السعر والتوافر والفئة، دون الاضطرار للدخول في قوائم عميقة.",
+          "en": "Search and filtering are available directly from the top of the browse screen (FR-007) with sorting by price, availability and category, without descending into deep menus."
+        },
+        {
+          "ar": "الضيف يتصفّح ويبحث بحرية (FR-005) ويُطلب منه تسجيل الدخول فقط عند نقطة الدفع أو الحجز — لا حواجز مبكرة تُفقد العميل.",
+          "en": "Guests browse and search freely (FR-005) and are prompted to sign in only at the checkout or booking point — no early barriers that lose the customer."
+        },
+        {
+          "ar": "لوحة الإدارة — قائمة جانبية ثابتة مجمّعة حسب الاختصاص: العمليات (الطلبات، الدعم)، المنتجات والمخزون، اللوجستيات، الخدمات والفنيون، التقارير، الإعدادات والصلاحيات — مع إظهار العناصر حسب صلاحية الدور (SEC-001).",
+          "en": "Admin panel — a persistent side menu grouped by domain: Operations (orders, support), Products & Inventory, Logistics, Services & Technicians, Reports, Settings & Roles — with items shown according to the user's role permissions (SEC-001)."
+        },
+        {
+          "ar": "مسار تنقّل علوي (breadcrumbs) في لوحة الإدارة داخل الشاشات العميقة (مثل تفاصيل طلب < قائمة الطلبات) لتوضيح الموضع وتسهيل العودة.",
+          "en": "Breadcrumbs at the top of deep admin screens (e.g. Order Detail < Orders List) to clarify position and ease navigation back."
+        },
+        {
+          "ar": "إشعارات دفع (FR-022) تفتح مباشرة على السياق المعني (طلب، تنبيه IoT، تذكرة دعم) لتقصير مسار الوصول.",
+          "en": "Push notifications (FR-022) open directly on the relevant context (order, IoT alert, support ticket) to shorten the path to the destination."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "سلوك النماذج والحقول",
+        "en": "Form & Field Behavior"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الحقل",
+          "en": "Field"
+        },
+        {
+          "ar": "السلوك",
+          "en": "Behavior"
+        },
+        {
+          "ar": "التحقّق",
+          "en": "Validation"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "رقم الجوال (تسجيل — FR-001)",
+            "en": "Mobile number (register — FR-001)"
+          },
+          {
+            "ar": "حقل رقمي مع رمز الدولة، لوحة مفاتيح رقمية تلقائياً، ثم إرسال OTP",
+            "en": "Numeric field with country code, numeric keypad auto-shown, then OTP dispatch"
+          },
+          {
+            "ar": "تنسيق صحيح قبل الإرسال؛ تحديد معدل لطلبات OTP (SEC-004)",
+            "en": "Format validated before send; rate-limited OTP requests (SEC-004)"
+          }
+        ],
+        [
+          {
+            "ar": "رمز التحقّق OTP",
+            "en": "OTP code"
+          },
+          {
+            "ar": "خانات منفصلة مع لصق تلقائي وعدّاد لإعادة الإرسال",
+            "en": "Separate boxes with auto-paste and a resend countdown"
+          },
+          {
+            "ar": "رسالة خطأ واضحة عند الرمز الخاطئ/المنتهي مع خيار إعادة الإرسال",
+            "en": "Clear error for wrong/expired code with a resend option"
+          }
+        ],
+        [
+          {
+            "ar": "العنوان (FR-004)",
+            "en": "Address (FR-004)"
+          },
+          {
+            "ar": "اختيار من العناوين المحفوظة أولاً، أو إضافة جديد مع تحديد على الخريطة إن توفّر",
+            "en": "Choose from saved addresses first, or add new with map pin if available"
+          },
+          {
+            "ar": "الحقول الإلزامية للتوصيل مطلوبة قبل المتابعة",
+            "en": "Delivery-required fields mandatory before proceeding"
+          }
+        ],
+        [
+          {
+            "ar": "الكمية في السلة (FR-011)",
+            "en": "Cart quantity (FR-011)"
+          },
+          {
+            "ar": "أزرار +/- مع تحديث فوري للإجمالي؛ منع تجاوز المتاح",
+            "en": "+/- steppers with instant total update; cannot exceed available stock"
+          },
+          {
+            "ar": "لا يُسمح بكمية تتجاوز المخزون المتاح (منع البيع الزائد — BR-001)",
+            "en": "Quantity above available stock is blocked (no oversell — BR-001)"
+          }
+        ],
+        [
+          {
+            "ar": "كوبون الخصم (FR-012)",
+            "en": "Coupon code (FR-012)"
+          },
+          {
+            "ar": "حقل اختياري قابل للطي؛ يُطبّق ويُعيد حساب الإجمالي عند التأكيد",
+            "en": "Optional collapsible field; applied and recalculated on confirm"
+          },
+          {
+            "ar": "رسالة نجاح/فشل واضحة مع سبب الرفض (منتهٍ/غير صالح)",
+            "en": "Clear success/failure with rejection reason (expired/invalid)"
+          }
+        ],
+        [
+          {
+            "ar": "طريقة الدفع (FR-013)",
+            "en": "Payment method (FR-013)"
+          },
+          {
+            "ar": "خيارات واضحة: أونلاين/نقد/تحويل بنكي، مع بيان حالة التحويل كـ«قيد الانتظار»",
+            "en": "Clear options: online / cash / bank transfer, with transfer marked 'pending'"
+          },
+          {
+            "ar": "بيانات البطاقة عبر بوابة PCI فقط ولا تُخزَّن إطلاقاً (BR-015/SEC-005)",
+            "en": "Card data via PCI gateway only, never stored (BR-015/SEC-005)"
+          }
+        ],
+        [
+          {
+            "ar": "استيراد المنتجات بالجملة (لوحة الإدارة — FR-028)",
+            "en": "Bulk product import (admin — FR-028)"
+          },
+          {
+            "ar": "رفع ملف مع معاينة الصفوف والأخطاء قبل الاعتماد النهائي",
+            "en": "File upload with row preview and error highlighting before final commit"
+          },
+          {
+            "ar": "التحقّق من SKU والحقول الإلزامية؛ سجل تدقيق للتغييرات (FR-036)",
+            "en": "SKU and required-field validation; audit log of changes (FR-036)"
+          }
+        ],
+        [
+          {
+            "ar": "تغيير السعر/المخزون الحسّاس (لوحة الإدارة)",
+            "en": "Sensitive price/stock change (admin)"
+          },
+          {
+            "ar": "تأكيد إضافي وإظهار القيمة السابقة والجديدة قبل الحفظ",
+            "en": "Extra confirmation showing old vs new value before saving"
+          },
+          {
+            "ar": "موافقة/تدقيق إلزامي للتغييرات الحسّاسة (BR-008/SEC-006)",
+            "en": "Mandatory approval/audit for sensitive changes (BR-008/SEC-006)"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "سلوك النماذج مربوط بالمتطلبات الوظيفية وقواعد العمل لضمان اتساق التجربة عبر التطبيق ولوحة الإدارة.",
+        "en": "Form behavior is tied to functional requirements and business rules to ensure consistency across the app and admin panel."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "حالات الشاشة: فارغة / تحميل / خطأ / نجاح",
+        "en": "Screen States: Empty / Loading / Error / Success"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        },
+        {
+          "ar": "الحالة",
+          "en": "State"
+        },
+        {
+          "ar": "ما يراه المستخدم",
+          "en": "What the user sees"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "نتائج البحث/التصفّح (FR-007)",
+            "en": "Search/browse results (FR-007)"
+          },
+          {
+            "ar": "فارغة",
+            "en": "Empty"
+          },
+          {
+            "ar": "رسالة ودّية «لا توجد نتائج مطابقة» مع اقتراح تعديل الفلتر أو تصفّح الفئات، لا شاشة بيضاء",
+            "en": "A friendly 'no matching results' message suggesting to adjust filters or browse categories — never a blank screen"
+          }
+        ],
+        [
+          {
+            "ar": "قائمة الطلبات (FR-015)",
+            "en": "Order list (FR-015)"
+          },
+          {
+            "ar": "فارغة",
+            "en": "Empty"
+          },
+          {
+            "ar": "رسالة «لا طلبات بعد» مع زر مباشر لبدء التصفّح، لتحويل الفراغ إلى إجراء",
+            "en": "A 'no orders yet' message with a direct button to start browsing, turning emptiness into an action"
+          }
+        ],
+        [
+          {
+            "ar": "كتالوج المنتجات (FR-003)",
+            "en": "Product catalog (FR-003)"
+          },
+          {
+            "ar": "تحميل",
+            "en": "Loading"
+          },
+          {
+            "ar": "هياكل عناصر (skeletons) تحاكي شكل البطاقات بدل دوّارة فارغة، لتقليل الإحساس بالانتظار",
+            "en": "Skeleton placeholders mimicking card shapes instead of an empty spinner, reducing perceived wait"
+          }
+        ],
+        [
+          {
+            "ar": "تتبّع الطلب (FR-016)",
+            "en": "Order tracking (FR-016)"
+          },
+          {
+            "ar": "تحميل",
+            "en": "Loading"
+          },
+          {
+            "ar": "خط زمني بحالة «جارٍ التحديث» مع آخر حالة معروفة معروضة فوراً",
+            "en": "A timeline in an 'updating' state with the last known status shown immediately"
+          }
+        ],
+        [
+          {
+            "ar": "الدفع (FR-013)",
+            "en": "Checkout (FR-013)"
+          },
+          {
+            "ar": "خطأ",
+            "en": "Error"
+          },
+          {
+            "ar": "رسالة محددة السبب (فشل الدفع/انقطاع الشبكة) مع زر إعادة المحاولة وعدم فقدان محتوى السلة",
+            "en": "A cause-specific message (payment failure/network drop) with a retry button, without losing cart contents"
+          }
+        ],
+        [
+          {
+            "ar": "لوحة IoT للعميل (FR-026)",
+            "en": "Customer IoT dashboard (FR-026)"
+          },
+          {
+            "ar": "خطأ/غير متصل",
+            "en": "Error/Offline"
+          },
+          {
+            "ar": "بيان «تعذّر الوصول للجهاز» مع آخر قراءة وتوقيتها، احتراماً لمرونة العمل دون اتصال (NFR-008)",
+            "en": "A 'device unreachable' banner with the last reading and its timestamp, honoring offline resilience (NFR-008)"
+          }
+        ],
+        [
+          {
+            "ar": "تأكيد الطلب (FR-014)",
+            "en": "Order confirmation (FR-014)"
+          },
+          {
+            "ar": "نجاح",
+            "en": "Success"
+          },
+          {
+            "ar": "شاشة تأكيد واضحة برقم الطلب والملخّص والخطوة التالية (التتبّع)، مع إشعار مصاحب",
+            "en": "A clear confirmation with order number, summary and next step (tracking), plus an accompanying notification"
+          }
+        ],
+        [
+          {
+            "ar": "إتمام مهمة فني (FR-020/BR-013)",
+            "en": "Technician job completion (FR-020/BR-013)"
+          },
+          {
+            "ar": "نجاح",
+            "en": "Success"
+          },
+          {
+            "ar": "تأكيد اكتمال المهمة بعد رفع الصور والملاحظات الإلزامية، مع بيان إغلاق الطلب المرتبط",
+            "en": "Job-complete confirmation after the mandatory photos and notes are uploaded, with the linked order marked closed"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "كل شاشة رئيسية تعالج حالاتها الأربع صراحةً — لا تُترك حالة فارغة أو خطأ بلا تصميم مقصود.",
+        "en": "Every key screen handles its four states explicitly — no empty or error state is left without intentional design."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "المحتوى والتوطين: أولوية عربية بتكافؤ كامل",
+        "en": "Content & Localization: Arabic-First with Full Parity"
+      },
+      "text": {
+        "ar": "العربية هي اللغة الأساسية للواجهة والمحتوى، والإنجليزية لغة ثانوية مكتملة بنفس المعنى والوظائف — لا نسخة مختصرة. كل نص واجهة، رسالة خطأ، إشعار، وبريد/رسالة نظامية يجب أن يتوفّر باللغتين مع توطين صحيح للأرقام والعملة والتاريخ واتجاه النص (RTL/LTR). المعرّفات التقنية (SKU، مسارات API مثل /api/v1، أكواد مثل FR-001) تبقى بالإنجليزية داخل النصّين. هذا التزام مباشر بـ NFR-005 و NFR-010.",
+        "en": "Arabic is the primary language for interface and content, and English is a complete secondary with identical meaning and functionality — not an abbreviated copy. Every UI string, error message, notification and system email/SMS must exist in both languages with correct localization of numbers, currency, dates and text direction (RTL/LTR). Technical identifiers (SKU, API paths like /api/v1, codes like FR-001) remain in English within both languages. This is a direct commitment to NFR-005 and NFR-010."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "إمكانية الوصول ودعم RTL",
+        "en": "Accessibility & RTL Support"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "دعم RTL صحيح: انعكاس التخطيط بالكامل (الأزرار، الأيقونات الاتجاهية، مسارات التقدّم، الجداول) وليس ترجمة النص فقط.",
+          "en": "Correct RTL: the full layout mirrors (buttons, directional icons, progress paths, tables), not merely translated text."
+        },
+        {
+          "ar": "تباين ألوان كافٍ للنصوص والحالات (نجاح/تحذير/خطأ) بحيث تبقى مقروءة في الوضعين الفاتح والداكن.",
+          "en": "Sufficient color contrast for text and states (success/warning/error) so they remain legible in both light and dark modes."
+        },
+        {
+          "ar": "الحالة لا تُنقل باللون وحده: كل حالة (تنبيه IoT حرج، مخزون منخفض، فشل دفع) تقترن بأيقونة ونص، لا لون فقط.",
+          "en": "State is never conveyed by color alone: each state (critical IoT alert, low stock, payment failure) pairs an icon and text with the color."
+        },
+        {
+          "ar": "أهداف لمس مريحة (لا تقل عن الحجم الموصى به) مع مسافات كافية لتجنّب الضغط الخاطئ، خاصة في مسار الدفع.",
+          "en": "Comfortable touch targets (no smaller than the recommended size) with adequate spacing to avoid mis-taps, especially in the checkout path."
+        },
+        {
+          "ar": "دعم لوحة المفاتيح والتنقّل بالتركيز (focus) في لوحة الإدارة، مع ترتيب منطقي للحقول لتسريع عمل المشغّل.",
+          "en": "Keyboard and focus navigation support in the admin panel, with a logical field order to speed up operator work."
+        },
+        {
+          "ar": "أحجام خطوط قابلة للقراءة واحترام إعداد حجم الخط في النظام لدعم أكبر شريحة من المستخدمين.",
+          "en": "Readable font sizes and respect for the system font-size setting to support the widest possible user base."
+        },
+        {
+          "ar": "نصوص بديلة للصور والأيقونات ذات المعنى، ورسائل خطأ نصية واضحة لقارئات الشاشة.",
+          "en": "Alt text for meaningful images and icons, and clear textual error messages for screen readers."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض: معايير المنصة والتوطين",
+        "en": "Assumption: Platform & Localization Baseline"
+      },
+      "text": {
+        "ar": "نفترض أن العميل يعتمد العربية كلغة أساسية والإنجليزية كثانوية، وأن التطبيق يدعم iOS و Android بمتصفحات حديثة للوحة الإدارة (NFR-012). العملة وصيغة الضريبة (VAT) والدولة لم تُؤكَّد بعد (سؤال مفتوح)، لذا تُبنى الواجهات لتقبل توطين العملة والضريبة عند التأكيد دون إعادة تصميم. مكتبة الأيقونات ونظام الألوان النهائي يُحسمان في دليل الهوية (brand).",
+        "en": "We assume the client adopts Arabic as primary and English as secondary, and that the app supports iOS and Android with modern browsers for the admin panel (NFR-012). Currency, VAT format and country are not yet confirmed (open question), so interfaces are built to accept currency/tax localization on confirmation without redesign. The final icon set and color system are settled in the brand guide."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قائمة قبول تجربة الاستخدام",
+        "en": "UX Acceptance Checklist"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير القبول قبل اعتماد أي شاشة",
+        "en": "Acceptance criteria before any screen ships"
+      },
+      "items": [
+        {
+          "ar": "كل نصوص الشاشة متوفّرة بالعربية والإنجليزية بنفس المعنى، مع اتجاه RTL/LTR صحيح.",
+          "en": "All screen text exists in Arabic and English with identical meaning, and correct RTL/LTR direction."
+        },
+        {
+          "ar": "الشاشة تعالج حالاتها الأربع (فارغة/تحميل/خطأ/نجاح) بتصميم مقصود لا افتراضي.",
+          "en": "The screen handles all four states (empty/loading/error/success) with intentional, not default, design."
+        },
+        {
+          "ar": "مسار الشراء الأساسي يكتمل خلال أقل عدد من الخطوات مع ملخّص تكلفة شفّاف قبل الدفع (FR-012/FR-013).",
+          "en": "The core purchase path completes in the fewest steps with a transparent cost summary before payment (FR-012/FR-013)."
+        },
+        {
+          "ar": "حالة التوفّر والضمان والتوافق ظاهرة بوضوح في صفحة المنتج (FR-008/FR-009/FR-010).",
+          "en": "Availability, warranty and compatibility are clearly visible on the product page (FR-008/FR-009/FR-010)."
+        },
+        {
+          "ar": "لا تُنقل أي حالة باللون وحده؛ يقترن اللون دائماً بأيقونة ونص.",
+          "en": "No state is conveyed by color alone; color is always paired with an icon and text."
+        },
+        {
+          "ar": "لوحة الإدارة تُظهر الإجراء التالي والأولوية بوضوح، مع إخفاء ما لا يخصّ صلاحية الدور (SEC-001).",
+          "en": "The admin panel shows next action and priority clearly, hiding items outside the user's role (SEC-001)."
+        },
+        {
+          "ar": "رسائل الخطأ محددة السبب وتقترح إجراءً، ولا تُفقد المستخدم بياناته المُدخلة.",
+          "en": "Error messages state the cause, suggest an action, and never lose the user's entered data."
+        },
+        {
+          "ar": "التباين وأهداف اللمس وأحجام الخطوط تحقّق معايير NFR-005 على الأجهزة المستهدفة.",
+          "en": "Contrast, touch targets and font sizes meet NFR-005 on the target devices."
+        },
+        {
+          "ar": "لوحة IoT تُعرض فقط للأجهزة المربوطة/المشترَكة وتُبرز التنبيهات الحرجة بوضوح (BR-011/FR-025).",
+          "en": "The IoT dashboard is shown only for linked/subscribed devices and highlights critical alerts clearly (BR-011/FR-025)."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "brand",
+        "wireframes",
+        "journey"
+      ]
+    }
+  ]
+}

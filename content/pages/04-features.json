@@ -1,0 +1,474 @@
+{
+  "slug": "features",
+  "code": "FEAT",
+  "order": 4,
+  "category": "product",
+  "icon": "list",
+  "title": {
+    "ar": "قائمة الخصائص",
+    "en": "Feature List"
+  },
+  "subtitle": {
+    "ar": "كل وحدة وخاصية مع الأولوية والتعقيد والاعتمادية.",
+    "en": "Every module and feature with priority, complexity, dependencies."
+  },
+  "summary": {
+    "ar": "خصائص تطبيق الجوال ولوحة الإدارة مع الأولويات والقبول.",
+    "en": "Mobile app and admin panel features with priorities and acceptance."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يعرض هذا المستند حصر الخصائص الكامل لمنصة متجر الطاقة موزّعاً على مسارين متكاملين: تطبيق العميل على الجوال (FEAT-001..FEAT-010) ولوحة الإدارة والتشغيل (FEAT-011..FEAT-021). كل خاصية مصنّفة حسب الأولوية (MVP / المرحلة 2 / المرحلة 3 / مستقبلي)، ودرجة التعقيد التقني، والاعتماديات على وحدات أخرى، مع معايير قبول واضحة لكل وحدة. هذا الحصر هو المرجع الذي يربط الأهداف التجارية (BG-001..BG-005) بالمتطلبات الوظيفية (FR) وحالات الاختبار (TC)، ويحدد بدقة نطاق الإصدار الأول المُتحكَّم فيه مقابل ما هو مؤجَّل للمراحل اللاحقة.",
+        "en": "This document presents the complete feature inventory for the Energy Shop Platform across two integrated tracks: the customer Mobile App (FEAT-001..FEAT-010) and the Admin & Operations Panel (FEAT-011..FEAT-021). Each feature is classified by priority (MVP / Phase 2 / Phase 3 / Future), technical complexity, and dependencies on other modules, with clear acceptance criteria per module. This inventory is the reference layer that binds business goals (BG-001..BG-005) to functional requirements (FR) and test cases (TC), and precisely delineates the scope of the controlled first release versus what is deferred to later phases."
+      }
+    },
+    {
+      "type": "badges",
+      "title": {
+        "ar": "مفتاح الأولويات (Legend)",
+        "en": "Priority Legend"
+      },
+      "items": [
+        { "label": { "ar": "MVP — الإصدار الأول", "en": "MVP — First Release" }, "status": "mvp" },
+        { "label": { "ar": "المرحلة 2 — الخدمات واللوجستيات", "en": "Phase 2 — Services & Logistics" }, "status": "phase2" },
+        { "label": { "ar": "المرحلة 3 — إنترنت الأشياء والتحليلات", "en": "Phase 3 — IoT & Analytics" }, "status": "phase3" },
+        { "label": { "ar": "مستقبلي — خارج النطاق الحالي", "en": "Future — Out of Current Scope" }, "status": "future" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تُقسَّم المنصة إلى ثلاث مراحل تسليم متتالية بما يتوافق مع خارطة الطريق: (1) التجارة والعمليات الإدارية وإدارة المخزون، (2) تتبع اللوجستيات وحجز الخدمات، (3) مراقبة إنترنت الأشياء والتحليلات. تُبنى خصائص MVP أولاً لتفعيل قناة البيع الرقمية المباشرة (BG-001) ومركزة العمليات (BG-002)، بينما تُؤجَّل خصائص إنترنت الأشياء إلى ما بعد تأكيد الأجهزة والبروتوكولات من العميل.",
+        "en": "The platform is split into three sequential delivery phases aligned with the roadmap: (1) commerce, admin operations, and inventory; (2) logistics tracking and service booking; (3) IoT monitoring and analytics. MVP features are built first to activate the direct digital sales channel (BG-001) and centralize operations (BG-002), while IoT features are deferred until devices and protocols are confirmed by the client."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خصائص تطبيق الجوال للعميل",
+        "en": "Customer Mobile App Features"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "الخاصية", "en": "Feature" },
+        { "ar": "الوصف", "en": "Description" },
+        { "ar": "الأولوية", "en": "Priority" },
+        { "ar": "التعقيد", "en": "Complexity" },
+        { "ar": "الاعتماديات", "en": "Dependencies" }
+      ],
+      "rows": [
+        [
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "المصادقة والملف الشخصي", "en": "Authentication & Profile" },
+          { "ar": "تسجيل عبر الجوال + OTP، دخول/خروج، ملف شخصي، عناوين محفوظة (FR-001..FR-004).", "en": "Mobile + OTP registration, login/logout, profile, saved addresses (FR-001..FR-004)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-001، API-002، SEC-004", "en": "API-001, API-002, SEC-004" }
+        ],
+        [
+          { "ar": "FEAT-002", "en": "FEAT-002" },
+          { "ar": "الرئيسية والاكتشاف", "en": "Home & Discovery" },
+          { "ar": "واجهة رئيسية بالفئات والعروض والمنتجات المميزة كنقطة دخول للتصفح.", "en": "Home surface with categories, offers, and featured products as browsing entry point." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "منخفض", "en": "Low" },
+          { "ar": "FEAT-003، API-003، API-017", "en": "FEAT-003, API-003, API-017" }
+        ],
+        [
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "كتالوج المنتجات والبحث", "en": "Product Catalog & Search" },
+          { "ar": "تصفح الفئات، بحث/فلترة/فرز، تفاصيل المنتج والمواصفات والضمان والتوفر (FR-006..FR-010).", "en": "Category browse, search/filter/sort, product detail, specs, warranty, availability (FR-006..FR-010)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-003، API-004، API-005، API-009", "en": "API-003, API-004, API-005, API-009" }
+        ],
+        [
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "السلة والدفع", "en": "Cart & Checkout" },
+          { "ar": "سلة وكميات، كوبون/ضريبة/شحن/رسوم تركيب، دفع (أونلاين/نقدي/تحويل بنكي) وتأكيد الطلب (FR-011..FR-014).", "en": "Cart & quantities, coupon/tax/shipping/install fee, checkout (online/cash/bank transfer), order confirmation (FR-011..FR-014)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-006، API-007، API-008، API-017، BR-001", "en": "API-006, API-007, API-008, API-017, BR-001" }
+        ],
+        [
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "تتبع الطلب", "en": "Order Tracking" },
+          { "ar": "سجل الطلبات، خط زمني للتتبع، إلغاء/إرجاع ضمن الأهلية (FR-015..FR-017).", "en": "Order history, tracking timeline, cancel/return within eligibility (FR-015..FR-017)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "FEAT-004، API-007، API-010", "en": "FEAT-004, API-007, API-010" }
+        ],
+        [
+          { "ar": "FEAT-006", "en": "FEAT-006" },
+          { "ar": "حجز الخدمات", "en": "Service Booking" },
+          { "ar": "حجز خدمات التركيب/الصيانة، جدولة المواعيد، ربط بالباقات (FR-018، FR-019).", "en": "Book installation/maintenance services, appointment scheduling, bundle linkage (FR-018, FR-019)." },
+          { "ar": "المرحلة 2", "en": "Phase 2" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-011، FEAT-016، BR-003", "en": "API-011, FEAT-016, BR-003" }
+        ],
+        [
+          { "ar": "FEAT-007", "en": "FEAT-007" },
+          { "ar": "مركز الدعم والتذاكر", "en": "Support Center & Tickets" },
+          { "ar": "تذاكر دعم ومطالبات ضمان مرتبطة بالطلبات والمنتجات (FR-021).", "en": "Support tickets and warranty claims linked to orders and products (FR-021)." },
+          { "ar": "MVP / المرحلة 2", "en": "MVP / Phase 2" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-015، FEAT-017", "en": "API-015, FEAT-017" }
+        ],
+        [
+          { "ar": "FEAT-008", "en": "FEAT-008" },
+          { "ar": "لوحة إنترنت الأشياء للعميل", "en": "Customer IoT Dashboard" },
+          { "ar": "عرض قراءات الأجهزة والتنبيهات للعملاء المشتركين/المرتبطين فقط (FR-026، BR-011).", "en": "Device readings and alerts view for linked/subscribed customers only (FR-026, BR-011)." },
+          { "ar": "المرحلة 3", "en": "Phase 3" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "FEAT-019، API-013، API-014، BR-011", "en": "FEAT-019, API-013, API-014, BR-011" }
+        ],
+        [
+          { "ar": "FEAT-009", "en": "FEAT-009" },
+          { "ar": "الإشعارات", "en": "Notifications" },
+          { "ar": "إشعارات دفع لحالات الطلب والتنبيهات والعروض (FR-022).", "en": "Push notifications for order status, alerts, and offers (FR-022)." },
+          { "ar": "MVP / المرحلة 3", "en": "MVP / Phase 3" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-016، FEAT-005، FEAT-008", "en": "API-016, FEAT-005, FEAT-008" }
+        ],
+        [
+          { "ar": "FEAT-010", "en": "FEAT-010" },
+          { "ar": "الولاء والمحفظة", "en": "Loyalty & Wallet" },
+          { "ar": "نقاط ولاء ومحفظة رقمية لتعزيز تكرار الشراء (خارج نطاق الإصدار الحالي).", "en": "Loyalty points and digital wallet to drive repeat purchase (out of current scope)." },
+          { "ar": "مستقبلي", "en": "Future" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "FEAT-004، API-008", "en": "FEAT-004, API-008" }
+        ]
+      ],
+      "caption": {
+        "ar": "خصائص تطبيق الجوال FEAT-001..FEAT-010 مع الأولوية والتعقيد والاعتماديات.",
+        "en": "Mobile app features FEAT-001..FEAT-010 with priority, complexity, and dependencies."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خصائص لوحة الإدارة والتشغيل",
+        "en": "Admin & Operations Panel Features"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "الخاصية", "en": "Feature" },
+        { "ar": "الوصف", "en": "Description" },
+        { "ar": "الأولوية", "en": "Priority" },
+        { "ar": "التعقيد", "en": "Complexity" },
+        { "ar": "الاعتماديات", "en": "Dependencies" }
+      ],
+      "rows": [
+        [
+          { "ar": "FEAT-011", "en": "FEAT-011" },
+          { "ar": "لوحة عمليات الإدارة", "en": "Admin Operations Dashboard" },
+          { "ar": "لوحة مؤشرات التشغيل اليومية (طلبات، مخزون، دعم) لمالك المتجر والعمليات (FR-027).", "en": "Daily operations KPI dashboard (orders, stock, support) for Shop Owner and Operations (FR-027)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "FEAT-013، FEAT-014، API-019", "en": "FEAT-013, FEAT-014, API-019" }
+        ],
+        [
+          { "ar": "FEAT-012", "en": "FEAT-012" },
+          { "ar": "إدارة الكتالوج والمنتجات", "en": "Catalog & Product Management" },
+          { "ar": "إنشاء/تعديل المنتجات والمتغيرات والاستيراد الجماعي والتسعير (FR-028، FR-037).", "en": "Product/variant CRUD, bulk import, and pricing management (FR-028, FR-037)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-003، API-004، API-017، BR-008", "en": "API-003, API-004, API-017, BR-008" }
+        ],
+        [
+          { "ar": "FEAT-013", "en": "FEAT-013" },
+          { "ar": "إدارة الطلبات", "en": "Order Management" },
+          { "ar": "إدارة تدفق حالات الطلب من التأكيد حتى الإغلاق بإثبات التسليم (FR-029، BR-010).", "en": "Order status flow management from confirmation to closure with delivery proof (FR-029, BR-010)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-007، FEAT-014، FEAT-015، BR-001", "en": "API-007, FEAT-014, FEAT-015, BR-001" }
+        ],
+        [
+          { "ar": "FEAT-014", "en": "FEAT-014" },
+          { "ar": "إدارة المخزون", "en": "Inventory Management" },
+          { "ar": "حركات المخزون، الحجز، الأرقام التسلسلية، تنبيهات انخفاض المخزون (FR-030، BR-006، BR-007).", "en": "Stock movements, reservation, serials, low-stock alerts (FR-030, BR-006, BR-007)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-009، BR-001، ENT-006", "en": "API-009, BR-001, ENT-006" }
+        ],
+        [
+          { "ar": "FEAT-015", "en": "FEAT-015" },
+          { "ar": "إدارة اللوجستيات والتوصيل", "en": "Logistics & Delivery Management" },
+          { "ar": "تعيين المندوب، التتبع، إثبات التسليم POD، معالجة فشل التوصيل (FR-031).", "en": "Courier assignment, tracking, POD, failed-delivery handling (FR-031)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-010، FEAT-013، BR-010", "en": "API-010, FEAT-013, BR-010" }
+        ],
+        [
+          { "ar": "FEAT-016", "en": "FEAT-016" },
+          { "ar": "إدارة الخدمات والفنيين", "en": "Service & Technician Management" },
+          { "ar": "جدولة المواعيد، تعيين الفنيين، إثبات إتمام الخدمة بالصور والملاحظات (FR-019، FR-020، BR-013).", "en": "Appointment scheduling, technician assignment, completion proof with photos/notes (FR-019, FR-020, BR-013)." },
+          { "ar": "المرحلة 2", "en": "Phase 2" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-011، API-012، FEAT-006", "en": "API-011, API-012, FEAT-006" }
+        ],
+        [
+          { "ar": "FEAT-017", "en": "FEAT-017" },
+          { "ar": "إدارة العملاء والدعم", "en": "Customer & Support Management" },
+          { "ar": "إدارة العملاء والتذاكر ومطالبات الضمان وربطها بالطلبات (FR-032).", "en": "Customer, ticket, and warranty-claim management linked to orders (FR-032)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-015، FEAT-007، ENT-015", "en": "API-015, FEAT-007, ENT-015" }
+        ],
+        [
+          { "ar": "FEAT-018", "en": "FEAT-018" },
+          { "ar": "التقارير والتحليلات", "en": "Reporting & Analytics" },
+          { "ar": "تقارير ولوحات مؤشرات للمبيعات والمخزون والتشغيل للإدارة (FR-033، BG-005).", "en": "Reports and KPI dashboards for sales, inventory, and operations (FR-033, BG-005)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-019، FEAT-011", "en": "API-019, FEAT-011" }
+        ],
+        [
+          { "ar": "FEAT-019", "en": "FEAT-019" },
+          { "ar": "إدارة أجهزة إنترنت الأشياء (إدارة)", "en": "IoT Device Management (Admin)" },
+          { "ar": "تسجيل الأجهزة وربط المستشعرات وعتبات التنبيه واستقبال القياسات (FR-023..FR-025).", "en": "Device registration, sensor mapping, alert thresholds, telemetry ingest (FR-023..FR-025)." },
+          { "ar": "المرحلة 3 (تجريبي)", "en": "Phase 3 (Pilot)" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-013، API-014، BR-009، SEC-008", "en": "API-013, API-014, BR-009, SEC-008" }
+        ],
+        [
+          { "ar": "FEAT-020", "en": "FEAT-020" },
+          { "ar": "المدفوعات والمالية", "en": "Payments & Finance" },
+          { "ar": "المدفوعات والاستردادات والتسوية عبر بوابة PCI دون تخزين بيانات البطاقة (FR-035، BR-004، BR-015).", "en": "Payments, refunds, reconciliation via PCI gateway without storing card data (FR-035, BR-004, BR-015)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "API-008، SEC-005، BR-012", "en": "API-008, SEC-005, BR-012" }
+        ],
+        [
+          { "ar": "FEAT-021", "en": "FEAT-021" },
+          { "ar": "إدارة المستخدمين والأدوار (RBAC)", "en": "User & Role Management (RBAC)" },
+          { "ar": "إدارة المستخدمين والأدوار والصلاحيات مع MFA للمشرفين (FR-034، SEC-001، SEC-002).", "en": "User, role, and permission management with admin MFA (FR-034, SEC-001, SEC-002)." },
+          { "ar": "MVP", "en": "MVP" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "API-002، SEC-011، SEC-012", "en": "API-002, SEC-011, SEC-012" }
+        ]
+      ],
+      "caption": {
+        "ar": "خصائص لوحة الإدارة FEAT-011..FEAT-021 مع الأولوية والتعقيد والاعتماديات.",
+        "en": "Admin panel features FEAT-011..FEAT-021 with priority, complexity, and dependencies."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مصفوفة تحديد الأولويات",
+        "en": "Prioritization Matrix"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الخاصية", "en": "Feature" },
+        { "ar": "القيمة التجارية", "en": "Business Value" },
+        { "ar": "التعقيد", "en": "Complexity" },
+        { "ar": "المرحلة", "en": "Phase" }
+      ],
+      "rows": [
+        [
+          { "ar": "FEAT-004 السلة والدفع", "en": "FEAT-004 Cart & Checkout" },
+          { "ar": "مرتفعة جداً", "en": "Very High" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FEAT-014 إدارة المخزون", "en": "FEAT-014 Inventory Management" },
+          { "ar": "مرتفعة جداً", "en": "Very High" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FEAT-020 المدفوعات والمالية", "en": "FEAT-020 Payments & Finance" },
+          { "ar": "مرتفعة", "en": "High" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FEAT-015 اللوجستيات والتوصيل", "en": "FEAT-015 Logistics & Delivery" },
+          { "ar": "مرتفعة", "en": "High" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FEAT-016 الخدمات والفنيون", "en": "FEAT-016 Service & Technicians" },
+          { "ar": "متوسطة", "en": "Medium" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "المرحلة 2", "en": "Phase 2" }
+        ],
+        [
+          { "ar": "FEAT-019 أجهزة إنترنت الأشياء", "en": "FEAT-019 IoT Device Management" },
+          { "ar": "متوسطة (متكررة)", "en": "Medium (Recurring)" },
+          { "ar": "مرتفع", "en": "High" },
+          { "ar": "المرحلة 3", "en": "Phase 3" }
+        ],
+        [
+          { "ar": "FEAT-010 الولاء والمحفظة", "en": "FEAT-010 Loyalty & Wallet" },
+          { "ar": "متوسطة", "en": "Medium" },
+          { "ar": "متوسط", "en": "Medium" },
+          { "ar": "مستقبلي", "en": "Future" }
+        ]
+      ],
+      "caption": {
+        "ar": "خصائص مختارة مرتّبة حسب القيمة التجارية مقابل التعقيد والمرحلة — تُبرز أن نواة التجارة والمخزون تتصدر الإصدار الأول.",
+        "en": "Selected features ranked by business value vs. complexity and phase — showing commerce and inventory core leads the first release."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": { "ar": "المرحلة 1 — التجارة والعمليات", "en": "Phase 1 — Commerce & Operations" },
+          "text": { "ar": "المصادقة، الكتالوج، السلة والدفع، تتبع الطلب، إدارة الطلبات والمخزون والمدفوعات وRBAC والتقارير.", "en": "Auth, catalog, cart & checkout, order tracking, order/inventory/payment management, RBAC, reporting." },
+          "icon": "cart",
+          "badge": { "label": { "ar": "MVP", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "المرحلة 2 — الخدمات واللوجستيات", "en": "Phase 2 — Services & Logistics" },
+          "text": { "ar": "حجز الخدمات، إدارة الفنيين وإثبات الإتمام، وتوسيع مركز الدعم والتذاكر.", "en": "Service booking, technician management with completion proof, and expanded support/ticketing." },
+          "icon": "wrench",
+          "badge": { "label": { "ar": "المرحلة 2", "en": "Phase 2" }, "status": "phase2" }
+        },
+        {
+          "title": { "ar": "المرحلة 3 — إنترنت الأشياء", "en": "Phase 3 — IoT" },
+          "text": { "ar": "تسجيل الأجهزة، استقبال القياسات، عتبات التنبيه، ولوحة إنترنت الأشياء للعميل (تجريبي).", "en": "Device registration, telemetry ingest, alert thresholds, and customer IoT dashboard (pilot)." },
+          "icon": "cpu",
+          "badge": { "label": { "ar": "المرحلة 3", "en": "Phase 3" }, "status": "phase3" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "معايير القبول لكل وحدة",
+        "en": "Acceptance Criteria per Module"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الوحدة", "en": "Module" },
+        { "ar": "معيار القبول", "en": "Acceptance Criterion" },
+        { "ar": "حالة الاختبار", "en": "Test Case" }
+      ],
+      "rows": [
+        [
+          { "ar": "FEAT-001 المصادقة", "en": "FEAT-001 Authentication" },
+          { "ar": "يُكمل المستخدم التسجيل عبر الجوال ورمز OTP مع تحديد معدل المحاولات، ويدير عناوينه المحفوظة.", "en": "User completes mobile + OTP registration with rate-limiting and manages saved addresses." },
+          { "ar": "TC-001، TC-003", "en": "TC-001, TC-003" }
+        ],
+        [
+          { "ar": "FEAT-003 الكتالوج والبحث", "en": "FEAT-003 Catalog & Search" },
+          { "ar": "يعرض البحث والفلترة نتائج دقيقة، وتُظهر صفحة المنتج المواصفات والضمان وحالة التوفر الصحيحة.", "en": "Search and filter return accurate results; product page shows correct specs, warranty, and availability state." },
+          { "ar": "TC-005، TC-006", "en": "TC-005, TC-006" }
+        ],
+        [
+          { "ar": "FEAT-004 السلة والدفع", "en": "FEAT-004 Cart & Checkout" },
+          { "ar": "يُحتسب الكوبون والضريبة والشحن ورسوم التركيب بدقة، ويُنشئ الدفع طلباً مؤكداً بأحد طرق الدفع الثلاثة.", "en": "Coupon, tax, shipping, and install fee compute accurately; checkout creates a confirmed order via one of the three payment methods." },
+          { "ar": "TC-007، TC-008، TC-009، TC-010", "en": "TC-007, TC-008, TC-009, TC-010" }
+        ],
+        [
+          { "ar": "FEAT-005 تتبع الطلب", "en": "FEAT-005 Order Tracking" },
+          { "ar": "يعرض الخط الزمني حالات الطلب الفعلية، ويعمل الإلغاء/الإرجاع فقط ضمن قواعد الأهلية.", "en": "Timeline reflects real order states; cancel/return works only within eligibility rules." },
+          { "ar": "TC-011، TC-012", "en": "TC-011, TC-012" }
+        ],
+        [
+          { "ar": "FEAT-014 إدارة المخزون", "en": "FEAT-014 Inventory Management" },
+          { "ar": "يُحجز المخزون عند التأكيد دون بيع زائد، وتُطلق تنبيهات إعادة الطلب عند انخفاض المخزون.", "en": "Stock reserved at confirmation with no oversell; reorder alerts fire on low stock." },
+          { "ar": "TC-023", "en": "TC-023" }
+        ],
+        [
+          { "ar": "FEAT-015 اللوجستيات", "en": "FEAT-015 Logistics" },
+          { "ar": "لا يُغلق الطلب إلا بإثبات تسليم POD صالح، وتُعالَج حالات فشل التوصيل.", "en": "Order closes only with valid POD; failed-delivery cases are handled." },
+          { "ar": "TC-024", "en": "TC-024" }
+        ],
+        [
+          { "ar": "FEAT-016 الفنيون", "en": "FEAT-016 Technicians" },
+          { "ar": "يُغلق الفني المهمة فقط بعد رفع الصور والملاحظات كإثبات إتمام.", "en": "Technician closes a job only after uploading photos and notes as completion proof." },
+          { "ar": "TC-014", "en": "TC-014" }
+        ],
+        [
+          { "ar": "FEAT-019 أجهزة إنترنت الأشياء", "en": "FEAT-019 IoT Devices" },
+          { "ar": "يُسجَّل الجهاز ويُربط، وتُستقبل القياسات عبر MQTT/HTTP، وتُنشئ العتبات تذكرة صيانة تلقائياً.", "en": "Device registers and links; telemetry ingested via MQTT/HTTP; thresholds auto-create a maintenance ticket." },
+          { "ar": "TC-017، TC-018، TC-019، TC-020", "en": "TC-017, TC-018, TC-019, TC-020" }
+        ],
+        [
+          { "ar": "FEAT-020 المدفوعات", "en": "FEAT-020 Payments" },
+          { "ar": "تُنفَّذ الاستردادات عبر البوابة فقط مع تسجيل تدقيق، ولا تُخزَّن بيانات البطاقة إطلاقاً.", "en": "Refunds execute only via gateway with audit logging; card data is never stored." },
+          { "ar": "TC-027", "en": "TC-027" }
+        ],
+        [
+          { "ar": "FEAT-021 إدارة الأدوار", "en": "FEAT-021 Role Management" },
+          { "ar": "تُطبَّق الصلاحيات حسب الدور، ويُفرض MFA على المشرفين، وتُسجَّل الإجراءات الحساسة في سجل التدقيق.", "en": "Permissions enforced per role; MFA enforced for admins; sensitive actions written to the audit log." },
+          { "ar": "TC-026، TC-028", "en": "TC-026, TC-028" }
+        ]
+      ],
+      "caption": {
+        "ar": "ربط معايير القبول بحالات الاختبار لكل وحدة رئيسية — أساس قبول الإصدار.",
+        "en": "Acceptance criteria mapped to test cases per key module — the basis for release sign-off."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار النطاق: الإصدار الأول مُتحكَّم فيه",
+        "en": "Scope Decision: Controlled First Release"
+      },
+      "text": {
+        "ar": "يقتصر الإصدار الأول (MVP) على خصائص التجارة والعمليات وإدارة المخزون والمدفوعات وRBAC (FEAT-001..FEAT-005, FEAT-007, FEAT-009 جزئياً, FEAT-011..FEAT-015, FEAT-017, FEAT-018, FEAT-020, FEAT-021). تُؤجَّل الخدمات والفنيون (FEAT-006, FEAT-016) للمرحلة 2، وإنترنت الأشياء (FEAT-008, FEAT-019) للمرحلة 3، والولاء والمحفظة (FEAT-010) لما بعد ذلك. أي تقديم لخاصية بين المراحل يستلزم موافقة رسمية وإعادة تقدير للجدول.",
+        "en": "The MVP is limited to commerce, operations, inventory, payments, and RBAC features (FEAT-001..FEAT-005, FEAT-007, FEAT-009 partial, FEAT-011..FEAT-015, FEAT-017, FEAT-018, FEAT-020, FEAT-021). Services and technicians (FEAT-006, FEAT-016) are deferred to Phase 2, IoT (FEAT-008, FEAT-019) to Phase 3, and Loyalty & Wallet (FEAT-010) beyond. Any cross-phase feature pull-in requires formal approval and schedule re-estimation."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات مؤثرة على النطاق",
+        "en": "Scope-Affecting Assumptions"
+      },
+      "text": {
+        "ar": "يفترض هذا الحصر أن العميل يوفّر قائمة المنتجات والأسعار والصور والمواصفات والضمان والمخزون، ويؤكّد مناطق التوصيل ونموذج الشحن وطرق الدفع والبوابة قبل بناء الوحدات المعنية. كما تعتمد خصائص إنترنت الأشياء (FEAT-008, FEAT-019) على تأكيد نماذج الأجهزة والبروتوكولات (MQTT/HTTP) قبل بدء تطويرها. تبقى المنصة التقنية النهائية قيد التحديد (TBD).",
+        "en": "This inventory assumes the client provides the product list, prices, images, specs, warranty, and stock, and confirms delivery areas, shipping model, payment methods, and gateway before the relevant modules are built. IoT features (FEAT-008, FEAT-019) also depend on confirmed device models and protocols (MQTT/HTTP) before development starts. The final technical stack remains TBD."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "بوابة قبول جاهزية الإصدار الأول (MVP)",
+        "en": "MVP Release Readiness Gate"
+      },
+      "items": [
+        { "ar": "جميع خصائص MVP في تطبيق الجوال ولوحة الإدارة مكتملة ومختبَرة مقابل حالات الاختبار المرتبطة.", "en": "All MVP features across the mobile app and admin panel are complete and tested against their linked test cases." },
+        { "ar": "التحقق من حجز المخزون دون بيع زائد (TC-023) واجتيازه بنجاح.", "en": "No-oversell stock reservation is verified and passing (TC-023)." },
+        { "ar": "طرق الدفع الثلاثة (أونلاين/نقدي/تحويل بنكي) تعمل، والاستردادات مسجّلة في التدقيق (TC-027).", "en": "All three payment methods (online/cash/bank transfer) work, and refunds are audit-logged (TC-027)." },
+        { "ar": "RBAC وMFA للمشرفين مفعّلة، وسجل التدقيق يلتقط الإجراءات الحساسة (TC-026, TC-028).", "en": "RBAC and admin MFA are active, and the audit log captures sensitive actions (TC-026, TC-028)." },
+        { "ar": "لا يُغلق أي طلب دون إثبات تسليم POD صالح (TC-024).", "en": "No order closes without a valid POD (TC-024)." },
+        { "ar": "دعم كامل ثنائي اللغة (عربي/إنجليزي) مع RTL/LTR عبر التطبيق واللوحة.", "en": "Full bilingual (AR/EN) support with RTL/LTR across the app and panel." }
+      ]
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["srs", "roles", "roadmap"]
+    }
+  ]
+}

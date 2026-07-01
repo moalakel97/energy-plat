@@ -1,0 +1,409 @@
+{
+  "slug": "wireframes",
+  "code": "WF",
+  "order": 7,
+  "category": "product",
+  "icon": "layout",
+  "title": {
+    "ar": "المخططات الهيكلية للواجهات",
+    "en": "UI/UX Wireframes"
+  },
+  "subtitle": {
+    "ar": "تخطيط منخفض الدقة للشاشات الرئيسية للجوال والإدارة.",
+    "en": "Low-fidelity layout of key mobile and admin screens."
+  },
+  "summary": {
+    "ar": "جرد الشاشات، تخطيطات الجوال، لوحات الإدارة، ومبادئ التخطيط.",
+    "en": "Screen inventory, mobile layouts, admin dashboards, layout principles."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تحدد هذه الصفحة المخططات الهيكلية منخفضة الدقة (Wireframes) لمنصة Energy Shop عبر تطبيق العميل (iOS/Android) ولوحة الإدارة الويب. الهدف هو الاتفاق على بنية الشاشات ومناطق التخطيط وتدفق المحتوى قبل البدء بالتصميم عالي الدقة، بما يضمن تغطية جميع القدرات الأساسية (FEAT-001 إلى FEAT-021) مع مراعاة الطبيعة العربية أولاً واتجاه RTL. تركز المخططات على ترتيب العناصر والأولويات الوظيفية لا على الألوان أو الهوية البصرية، ليتم تنقيحها لاحقاً في مرحلة التصميم (RM-002).",
+        "en": "This page defines the low-fidelity wireframes for the Energy Shop Platform across the Customer Mobile App (iOS/Android) and the Admin Web Panel. The intent is to align on screen structure, layout regions, and content flow before high-fidelity design, ensuring full coverage of core capabilities (FEAT-001 through FEAT-021) while honoring Arabic-first, RTL layout (NFR-005/NFR-010). Wireframes focus on element hierarchy and functional priority — not color or brand — and are refined in the design phase (RM-002)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة",
+        "en": "Purpose & Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تعمل المخططات الهيكلية كعقد بصري بين مالك المتجر وفريق التنفيذ يثبّت نطاق كل شاشة، ويقلل مخاطر إعادة العمل، ويسرّع الانتقال إلى النموذج الأولي (prototype) والتصميم النهائي (ui-ux-guide). كما تُظهر مبكراً كيف تُترجم المتطلبات الوظيفية إلى تجربة استخدام ملموسة، مثل ربط تتبّع الطلب (FR-016) بشاشة زمنية واضحة، وربط حجز الخدمة (FR-018) بمسار موعد وفني.",
+        "en": "Wireframes act as a visual contract between the shop owner and the delivery team: they lock the scope of each screen, reduce rework risk, and accelerate the move to the interactive prototype (prototype) and final design system (ui-ux-guide). They also make early-visible how functional requirements translate into concrete UX — e.g. mapping order tracking (FR-016) to a clear timeline screen, and service booking (FR-018) to an appointment-and-technician flow."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "النطاق",
+        "en": "Scope"
+      },
+      "text": {
+        "ar": "تغطي هذه الصفحة الشاشات الأساسية (MVP) للجوال والإدارة، مع الإشارة إلى شاشات المرحلة الثانية (حجز الخدمة، الفنيون) والمرحلة الثالثة (لوحة IoT). لا تشمل المخططات التفاعلات الدقيقة (micro-interactions) ولا الحالات الاستثنائية الكاملة (empty/error/loading) والتي تُوثّق ضمن النموذج الأولي ودليل الواجهات.",
+        "en": "This page covers the core (MVP) mobile and admin screens, with pointers to Phase 2 screens (service booking, technicians) and Phase 3 (IoT dashboard). Wireframes exclude micro-interactions and the full set of edge states (empty/error/loading), which are documented in the prototype and the UI/UX guide."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "جرد الشاشات",
+        "en": "Screen Inventory"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "قائمة الشاشات الرئيسية عبر المنصتين مع الغرض والعناصر المفتاحية والمرحلة.",
+        "en": "Master list of key screens across both platforms with purpose, key elements, and phase."
+      },
+      "headers": [
+        { "ar": "الشاشة", "en": "Screen" },
+        { "ar": "الغرض", "en": "Purpose" },
+        { "ar": "العناصر المفتاحية", "en": "Key Elements" },
+        { "ar": "المنصة", "en": "Platform" }
+      ],
+      "rows": [
+        [
+          { "ar": "الدخول والتسجيل (OTP)", "en": "Auth & Onboarding (OTP)" },
+          { "ar": "تسجيل برقم الجوال ورمز OTP وإدارة الملف (FR-001/FR-003)", "en": "Mobile + OTP register, profile (FR-001/FR-003)" },
+          { "ar": "حقل رقم، مدخل OTP، مؤقّت إعادة الإرسال، تبديل عربي/إنجليزي", "en": "Phone field, OTP input, resend timer, AR/EN toggle" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "الرئيسية والاكتشاف", "en": "Home & Discovery" },
+          { "ar": "عرض الفئات والعروض والوصول السريع (FEAT-002)", "en": "Categories, offers, quick access (FEAT-002)" },
+          { "ar": "شريط بحث، بانر عروض، شبكة فئات الطاقة، عناصر مقترحة", "en": "Search bar, offers banner, energy-category grid, recommendations" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "الكتالوج والفلاتر", "en": "Catalog & Filters" },
+          { "ar": "تصفح وبحث وفرز وتصفية المنتجات (FR-006/FR-007)", "en": "Browse, search, sort, filter products (FR-006/FR-007)" },
+          { "ar": "قائمة/شبكة، لوحة فلاتر جانبية، شارة التوفر، فرز", "en": "List/grid, filter drawer, availability badge, sort control" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "تفاصيل المنتج", "en": "Product Detail" },
+          { "ar": "المواصفات والضمان والتوفر والملحقات (FR-008/FR-009/FR-010)", "en": "Specs, warranty, availability, accessories (FR-008/FR-009/FR-010)" },
+          { "ar": "معرض صور، تبويب مواصفات، حالة توفر، أزرار سلة/عرض سعر", "en": "Image gallery, specs tabs, availability state, add-to-cart / request-quote" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "السلة", "en": "Cart" },
+          { "ar": "مراجعة العناصر والكميات والرسوم (FR-011/FR-012)", "en": "Review items, quantities, fees (FR-011/FR-012)" },
+          { "ar": "قائمة عناصر، تعديل كمية، حقل كوبون، ملخص إجمالي", "en": "Item list, qty stepper, coupon field, totals summary" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "الدفع (Checkout)", "en": "Checkout" },
+          { "ar": "العنوان وطريقة الدفع والتأكيد (FR-013/FR-014)", "en": "Address, payment method, confirm (FR-013/FR-014)" },
+          { "ar": "اختيار عنوان، خيارات دفع (أونلاين/نقد/حوالة)، رسوم تركيب، تأكيد", "en": "Address select, payment options (online/cash/transfer), install fee, confirm" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "تتبّع الطلب", "en": "Order Tracking" },
+          { "ar": "الحالة الزمنية وإثبات التسليم (FR-015/FR-016)", "en": "Status timeline, delivery proof (FR-015/FR-016)" },
+          { "ar": "خط زمني للحالات، ملخص طلب، زر إلغاء/إرجاع، دعم", "en": "Status timeline, order summary, cancel/return, support link" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "حجز الخدمة", "en": "Service Booking" },
+          { "ar": "حجز موعد تركيب/صيانة وتعيين فني (FR-018/FR-019)", "en": "Book install/maintenance slot, technician (FR-018/FR-019)" },
+          { "ar": "اختيار خدمة، تقويم مواعيد، عنوان، ملخص وسعر", "en": "Service picker, date/time calendar, address, summary & price" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "لوحة IoT للعميل", "en": "Customer IoT Dashboard" },
+          { "ar": "مراقبة الأجهزة المرتبطة والتنبيهات (FR-026)", "en": "Monitor linked devices, alerts (FR-026)" },
+          { "ar": "بطاقات أجهزة، رسوم قياس، تنبيهات، حالة اشتراك", "en": "Device cards, telemetry charts, alerts, subscription state" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "الحساب والدعم", "en": "Account & Support" },
+          { "ar": "الملف والعناوين والتذاكر والإشعارات (FR-003/FR-004/FR-021)", "en": "Profile, addresses, tickets, notifications (FR-003/FR-004/FR-021)" },
+          { "ar": "قائمة إعدادات، عناوين محفوظة، تذاكر دعم، تفضيلات إشعار", "en": "Settings list, saved addresses, support tickets, notification prefs" },
+          { "ar": "الجوال", "en": "Mobile" }
+        ],
+        [
+          { "ar": "لوحة العمليات", "en": "Operations Dashboard" },
+          { "ar": "مؤشرات الأداء والتنبيهات التشغيلية (FR-027)", "en": "KPIs and operational alerts (FR-027)" },
+          { "ar": "بطاقات KPI، تنبيهات نقص مخزون، طلبات جديدة، رسوم", "en": "KPI cards, low-stock alerts, new orders, charts" },
+          { "ar": "الإدارة", "en": "Admin" }
+        ],
+        [
+          { "ar": "إدارة الطلبات", "en": "Order Management" },
+          { "ar": "تدفق حالات الطلب والإرجاع (FR-029/FR-017)", "en": "Order status flow, returns (FR-029/FR-017)" },
+          { "ar": "جدول طلبات، فلاتر حالة، لوحة تفاصيل، أزرار تحديث حالة", "en": "Orders table, status filters, detail panel, status actions" },
+          { "ar": "الإدارة", "en": "Admin" }
+        ],
+        [
+          { "ar": "إدارة المخزون", "en": "Inventory Management" },
+          { "ar": "الحركات والحجز والأرقام التسلسلية (FR-030)", "en": "Movements, reservation, serials (FR-030)" },
+          { "ar": "جدول أصناف، مستوى مخزون، تنبيه نقص، سجل حركة/تسلسلي", "en": "SKU table, stock level, low-stock flag, movement/serial log" },
+          { "ar": "الإدارة", "en": "Admin" }
+        ],
+        [
+          { "ar": "اللوجستيات والتسليم", "en": "Logistics & Delivery" },
+          { "ar": "تعيين المندوب وإثبات التسليم (FR-031)", "en": "Courier assignment, POD (FR-031)" },
+          { "ar": "قائمة شحنات، تعيين مندوب، حالة تتبع، رفع إثبات تسليم", "en": "Shipments list, courier assign, tracking status, POD upload" },
+          { "ar": "الإدارة", "en": "Admin" }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الشاشات الرئيسية للجوال",
+        "en": "Key Mobile Screens"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": { "ar": "الرئيسية والاكتشاف", "en": "Home & Discovery" },
+          "text": {
+            "ar": "أعلى الشاشة: شريط بحث وتبديل اللغة. أسفله: بانر عروض قابل للتمرير، ثم شبكة فئات الطاقة (متجدد/غير متجدد/ذكي/خدمات)، ثم صف منتجات مقترحة، وشريط تنقّل سفلي (رئيسية/كتالوج/سلة/حساب).",
+            "en": "Top: search bar + language toggle. Below: scrollable offers banner, then energy-category grid (Renewable/Non-renewable/Smart/Services), a recommended-products row, and a bottom nav bar (Home/Catalog/Cart/Account)."
+          },
+          "icon": "home",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "الكتالوج والفلاتر", "en": "Catalog & Filters" },
+          "text": {
+            "ar": "أعلى: بحث وفرز. المحتوى: قائمة/شبكة بطاقات منتج تحمل صورة واسم وسعر وشارة توفر (متوفر/منخفض/طلب مسبق/نفد/عرض سعر). لوحة فلاتر منزلقة من جانب RTL (الفئة، النطاق السعري، العلامة، التوفر).",
+            "en": "Top: search + sort. Body: list/grid of product cards with image, name, price, availability badge (in stock/low/preorder/out/quote-only). RTL-side filter drawer (category, price range, brand, availability)."
+          },
+          "icon": "search",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "تفاصيل المنتج", "en": "Product Detail" },
+          "text": {
+            "ar": "معرض صور علوي، ثم الاسم والسعر وحالة التوفر، تبويبات (المواصفات/الضمان/الملحقات المتوافقة)، وشريط إجراء ثابت أسفل: إضافة للسلة أو طلب عرض سعر للمنتجات B2B (BR-002).",
+            "en": "Top image gallery, then name/price/availability, tabs (Specs/Warranty/Compatible accessories), and a sticky bottom action bar: Add-to-cart or Request-quote for B2B products (BR-002)."
+          },
+          "icon": "box",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "السلة", "en": "Cart" },
+          "text": {
+            "ar": "قائمة عناصر مع صورة وكمية قابلة للتعديل وسعر لكل صنف، حقل كوبون، وملخص أسفل (المجموع الفرعي، الضريبة، الشحن، رسوم التركيب) وزر الانتقال للدفع (FR-012).",
+            "en": "Item list with thumbnail, editable qty, and per-line price; coupon field; bottom summary (subtotal, tax, shipping, install fee) and a proceed-to-checkout button (FR-012)."
+          },
+          "icon": "cart",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "الدفع (Checkout)", "en": "Checkout" },
+          "text": {
+            "ar": "خطوات رأسية: اختيار عنوان محفوظ، اختيار طريقة الدفع (أونلاين/نقد عند التسليم/حوالة بنكية)، مراجعة الرسوم، ثم زر تأكيد الطلب الذي يحجز المخزون عند التأكيد (BR-001).",
+            "en": "Vertical steps: pick saved address, select payment method (online/cash-on-delivery/bank transfer), review fees, then a confirm-order button that reserves stock on confirmation (BR-001)."
+          },
+          "icon": "check",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "تتبّع الطلب", "en": "Order Tracking" },
+          "text": {
+            "ar": "خط زمني رأسي للحالات (مؤكد ← قيد التجهيز ← قيد التوصيل ← مُسلّم)، ملخص طلب أعلى، وأزرار سياقية (إلغاء/إرجاع حسب الأهلية FR-017، فتح تذكرة دعم).",
+            "en": "Vertical status timeline (Confirmed → Preparing → Out for delivery → Delivered), order summary on top, and contextual actions (cancel/return per eligibility FR-017, open support ticket)."
+          },
+          "icon": "route",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "حجز الخدمة", "en": "Service Booking" },
+          "text": {
+            "ar": "اختيار نوع الخدمة (تركيب/فحص/صيانة/إعداد IoT)، تقويم لاختيار التاريخ والوقت، اختيار العنوان، وملخص بالسعر قبل التأكيد. يظهر الفني المعيّن لاحقاً في التتبع (FR-019/FR-020).",
+            "en": "Pick service type (install/inspection/maintenance/IoT setup), date/time calendar, address selection, and a price summary before confirming. Assigned technician surfaces later in tracking (FR-019/FR-020)."
+          },
+          "icon": "wrench",
+          "badge": { "label": { "ar": "المرحلة 2", "en": "Phase 2" }, "status": "phase2" }
+        },
+        {
+          "title": { "ar": "لوحة IoT للعميل", "en": "Customer IoT Dashboard" },
+          "text": {
+            "ar": "بطاقات لكل جهاز مرتبط (عدّاد/حسّاس/بوابة)، رسم قياس زمني للاستهلاك، قائمة تنبيهات، وحالة الاشتراك. تظهر فقط للأجهزة المرتبطة/المشتركة (BR-011).",
+            "en": "One card per linked device (meter/sensor/gateway), a time-series telemetry chart, an alerts list, and subscription state. Visible only for linked/subscribed devices (BR-011)."
+          },
+          "icon": "cpu",
+          "badge": { "label": { "ar": "المرحلة 3", "en": "Phase 3" }, "status": "phase3" }
+        },
+        {
+          "title": { "ar": "الحساب والدعم", "en": "Account & Support" },
+          "text": {
+            "ar": "قائمة إعدادات (الملف الشخصي، العناوين المحفوظة، طرق الدفع)، سجل الطلبات، تذاكر الدعم والضمان، وتفضيلات الإشعارات (FR-022) مع خيار تبديل اللغة والمظهر.",
+            "en": "Settings list (profile, saved addresses, payment methods), order history, support & warranty tickets, and notification preferences (FR-022) with language and theme toggles."
+          },
+          "icon": "users",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "تخطيطات لوحة الإدارة",
+        "en": "Admin Panel Layouts"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": { "ar": "لوحة العمليات", "en": "Operations Dashboard" },
+          "text": {
+            "ar": "قائمة تنقّل جانبية (RTL)، شريط علوي بالبحث والمستخدم. المحتوى: صف بطاقات KPI (إيراد، طلبات اليوم، زمن المعالجة، تنبيهات النقص)، ثم رسوم واتجاهات، وقائمة أحدث الطلبات (FR-027).",
+            "en": "Side navigation (RTL), top bar with search and user menu. Body: a row of KPI cards (revenue, today's orders, processing time, low-stock alerts), then trend charts, and a latest-orders list (FR-027)."
+          },
+          "icon": "chart",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "إدارة المنتجات", "en": "Products Management" },
+          "text": {
+            "ar": "جدول منتجات مع بحث وفلاتر، أعمدة (SKU، الفئة، السعر، التوفر)، إجراءات صف، ولوحة/نموذج لإضافة/تعديل منتج ومتغيّراته واستيراد جماعي (FR-028).",
+            "en": "Products table with search and filters, columns (SKU, category, price, availability), row actions, and a drawer/form to create/edit a product, its variants, and bulk import (FR-028)."
+          },
+          "icon": "box",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "إدارة الطلبات", "en": "Orders Management" },
+          "text": {
+            "ar": "جدول طلبات مع فلاتر حالة وتاريخ، لوحة تفاصيل جانبية (العناصر، الدفع، العميل، المخطط الزمني)، وأزرار تحديث الحالة وفق تدفق الحالات المعتمد (FR-029).",
+            "en": "Orders table with status/date filters, a side detail panel (items, payment, customer, timeline), and status-transition actions following the approved status flow (FR-029)."
+          },
+          "icon": "list",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "إدارة المخزون", "en": "Inventory Management" },
+          "text": {
+            "ar": "جدول أصناف بمستويات المخزون وحالة الحجز، إشارات نقص مخزون (BR-007)، عرض حركات المخزون والأرقام التسلسلية للأصناف عالية القيمة (BR-006)، وتعديل يدوي مُدقّق.",
+            "en": "SKU table with stock levels and reservation state, low-stock flags (BR-007), stock-movement and serial views for high-value items (BR-006), and audited manual adjustments."
+          },
+          "icon": "database",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "اللوجستيات", "en": "Logistics" },
+          "text": {
+            "ar": "قائمة شحنات مع حالة التتبع، تعيين مندوب/شركة توصيل، معالجة التسليم الفاشل، ورفع إثبات التسليم (POD) لإغلاق الطلب (BR-010/FR-031).",
+            "en": "Shipments list with tracking status, courier assignment, failed-delivery handling, and Proof-of-Delivery (POD) upload required to close the order (BR-010/FR-031)."
+          },
+          "icon": "truck",
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "إدارة أجهزة IoT", "en": "IoT Device Management" },
+          "text": {
+            "ar": "تسجيل الأجهزة وربط الحسّاسات، ضبط حدود التنبيه لكل نوع جهاز مع تجاوز إداري (BR-009)، وعرض التيليمتري والتنبيهات الواردة عبر MQTT/HTTP. تُطلق كتجربة رائدة (FR-023/FR-025).",
+            "en": "Device registration and sensor mapping, per-device-type alert thresholds with admin override (BR-009), and views of telemetry and alerts ingested via MQTT/HTTP. Launched as a pilot (FR-023/FR-025)."
+          },
+          "icon": "cpu",
+          "badge": { "label": { "ar": "المرحلة 3", "en": "Phase 3" }, "status": "phase3" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مبادئ التخطيط",
+        "en": "Layout Principles"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        { "ar": "العربية أولاً واتجاه RTL افتراضي مع دعم كامل لـ LTR للإنجليزية، وانعكاس صحيح للتنقّل والأيقونات والجداول (NFR-005/NFR-010).", "en": "Arabic-first with default RTL and full LTR support for English, including correct mirroring of navigation, icons, and tables (NFR-005/NFR-010)." },
+        { "ar": "تسلسل بصري واضح: عنصر أساسي واحد لكل شاشة (call-to-action)، وتجميع منطقي للمناطق (رأس، محتوى، إجراء ثابت).", "en": "Clear visual hierarchy: a single primary call-to-action per screen and logical region grouping (header, content, sticky action)." },
+        { "ar": "أنماط تنقّل ثابتة: شريط سفلي في الجوال وقائمة جانبية في الإدارة، مع مسارات تنقّل (breadcrumbs) للوحات الإدارة العميقة.", "en": "Consistent navigation patterns: bottom bar on mobile, side rail on admin, with breadcrumbs for deep admin views." },
+        { "ar": "أهداف لمس مريحة وتباعد كافٍ في الجوال، وكثافة معلومات أعلى في جداول الإدارة مع فلاتر وفرز.", "en": "Comfortable touch targets and spacing on mobile; higher information density in admin tables with filters and sorting." },
+        { "ar": "حالات صريحة لكل شاشة: تحميل، فارغ، خطأ، ونجاح — تُوثّق تفاصيلها في النموذج الأولي.", "en": "Explicit states per screen: loading, empty, error, and success — detailed in the prototype." },
+        { "ar": "شارات حالة موحّدة للتوفر والطلب والدفع لتقليل الالتباس عبر الشاشات (متوفر/منخفض/نفد/عرض سعر).", "en": "Unified status badges for availability, order, and payment to reduce cross-screen ambiguity (in stock/low/out/quote-only)." },
+        { "ar": "قابلية الوصول: تباين كافٍ، أحجام خطوط قابلة للقراءة، ودعم قارئ الشاشة كأساس يُستكمل في دليل الواجهات.", "en": "Accessibility: adequate contrast, readable font sizes, and screen-reader support as a baseline, completed in the UI/UX guide." },
+        { "ar": "قابلية إعادة الاستخدام: مكوّنات مشتركة (بطاقة منتج، صف جدول، شريط ملخص) لتسريع التصميم والتطوير (NFR-007).", "en": "Reusability: shared components (product card, table row, summary bar) to accelerate design and development (NFR-007)." }
+      ]
+    },
+    {
+      "type": "matrix",
+      "rowHeader": { "ar": "الشاشة", "en": "Screen" },
+      "columns": [
+        { "ar": "أساسي", "en": "MVP" },
+        { "ar": "المرحلة 2", "en": "Phase 2" },
+        { "ar": "المرحلة 3", "en": "Phase 3" }
+      ],
+      "rows": [
+        { "label": { "ar": "الرئيسية/الكتالوج/المنتج", "en": "Home/Catalog/Product" }, "cells": ["yes", "no", "no"] },
+        { "label": { "ar": "السلة/الدفع/التتبّع", "en": "Cart/Checkout/Tracking" }, "cells": ["yes", "no", "no"] },
+        { "label": { "ar": "حجز الخدمة والفنيون", "en": "Service Booking & Technicians" }, "cells": ["no", "yes", "no"] },
+        { "label": { "ar": "لوحة IoT (عميل/إدارة)", "en": "IoT Dashboard (customer/admin)" }, "cells": ["no", "no", "yes"] },
+        { "label": { "ar": "لوحات الإدارة الأساسية", "en": "Core Admin Panels" }, "cells": ["yes", "no", "no"] }
+      ],
+      "legend": [
+        { "symbol": "●", "meaning": { "ar": "مشمولة في المرحلة", "en": "Included in phase" } },
+        { "symbol": "○", "meaning": { "ar": "غير مشمولة", "en": "Not included" } }
+      ],
+      "caption": {
+        "ar": "توزيع المخططات الهيكلية على مراحل التسليم (RM-003/RM-004).",
+        "en": "Wireframe coverage mapped to delivery phases (RM-003/RM-004)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض: مخططات منخفضة الدقة",
+        "en": "Assumption: Low-Fidelity Only"
+      },
+      "text": {
+        "ar": "هذه المخططات منخفضة الدقة وتوضّح البنية والتخطيط ومناطق المحتوى فقط، دون ألوان أو خطوط أو هوية نهائية. ستُنقّح وتتحوّل إلى تصميم عالي الدقة ونموذج تفاعلي خلال مرحلة تصميم UX/UI (RM-002) وقد تتغيّر ترتيبات العناصر بناءً على مراجعة العميل ونتائج مرحلة الاكتشاف (RM-001).",
+        "en": "These are low-fidelity wireframes conveying structure, layout, and content regions only — no final color, typography, or brand. They will be refined into high-fidelity designs and an interactive prototype during the UX/UI design phase (RM-002), and element arrangements may change based on client review and discovery outcomes (RM-001)."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير قبول المخططات الهيكلية",
+        "en": "Wireframe Acceptance Criteria"
+      },
+      "items": [
+        { "ar": "كل شاشة MVP في جرد الشاشات لها مخطط هيكلي معتمد يغطي المناطق الأساسية.", "en": "Every MVP screen in the inventory has an approved wireframe covering core regions." },
+        { "ar": "كل مخطط يتتبّع إلى متطلب وظيفي واحد على الأقل (FR-xxx) أو ميزة (FEAT-xxx).", "en": "Each wireframe traces to at least one functional requirement (FR-xxx) or feature (FEAT-xxx)." },
+        { "ar": "التخطيط يعمل بشكل صحيح في RTL وLTR دون كسر بصري.", "en": "Layouts render correctly in both RTL and LTR without visual breakage." },
+        { "ar": "مسارات المستخدم الأساسية (تصفّح ← سلة ← دفع ← تتبّع) متسلسلة ومنطقية عبر الشاشات.", "en": "Core user paths (browse → cart → checkout → track) flow coherently across screens." },
+        { "ar": "شاشات الإدارة تعكس قواعد العمل الحرجة (BR-001 الحجز، BR-010 إثبات التسليم، BR-008 التدقيق).", "en": "Admin screens reflect critical business rules (BR-001 reservation, BR-010 POD, BR-008 audit)." },
+        { "ar": "اعتماد مالك المتجر خطياً قبل الانتقال إلى التصميم عالي الدقة (RM-002).", "en": "Shop owner sign-off obtained before moving to high-fidelity design (RM-002)." }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["prototype", "ui-ux-guide", "brand"]
+    }
+  ]
+}

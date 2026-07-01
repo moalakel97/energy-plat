@@ -1,0 +1,624 @@
+{
+  "slug": "roles",
+  "code": "ROLES",
+  "order": 5,
+  "category": "product",
+  "icon": "users",
+  "title": {
+    "ar": "أدوار المستخدمين والصلاحيات",
+    "en": "User Roles & Permission Matrix"
+  },
+  "subtitle": {
+    "ar": "من يستطيع فعل ماذا عبر النظام (RBAC).",
+    "en": "Who can do what across the system (RBAC)."
+  },
+  "summary": {
+    "ar": "الأدوار الثمانية، مصفوفة الصلاحيات، رؤية البيانات، والتدقيق.",
+    "en": "The eight roles, permission matrix, data visibility, and audit."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يعتمد نموذج التحكم في الوصول لمنصة متجر الطاقة على مبدأ الأدوار (RBAC) وفق SEC-001، بحيث تُمنح كل صلاحية عبر دور محدد وليس لمستخدم بعينه. تعرّف هذه الصفحة الأدوار الثمانية التشغيلية للمنصة، ومصفوفة صلاحياتها عبر تسع قدرات وظيفية، ونطاق رؤية البيانات لكل دور وفق مبدأ الحد الأدنى من الامتيازات (SEC-012)، إضافةً إلى الضوابط الحساسة التي تتطلب موافقة أو تُسجَّل في سجل التدقيق (SEC-006 / FR-036). الهدف تمكين المالك من تفويض العمليات بأمان مع الحفاظ على الرقابة والمساءلة الكاملة.",
+        "en": "Access control for the Energy Shop Platform is role-based (RBAC) per SEC-001: every permission is granted through a defined role, never to an individual. This page specifies the eight operational roles, their permission matrix across nine functional capabilities, the data-visibility scope enforced for each role under least-privilege (SEC-012), plus the sensitive controls that require approval or are captured in the audit log (SEC-006 / FR-036). The objective is to let the Shop Owner delegate operations safely while retaining full oversight and accountability."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التشغيلية",
+        "en": "Purpose & Operational Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يخدم نموذج الأدوار هدف العمل BG-002 (مركزة العمليات وتقليل العمل اليدوي) وBG-005 (لوحات إدارية للمالك) عبر فصل واضح للمسؤوليات بين المالك والفرق التشغيلية. تفصل المنصة بين الأدوار الموجَّهة للعميل عبر التطبيق (Customer وGuest User) والأدوار الإدارية عبر لوحة الويب. يضمن هذا الفصل ألا يصل مندوب التوصيل إلى بيانات مالية، ولا يعدّل مسؤول المخزون الأسعار، ولا يغلق فني الجهاز طلبًا دون إثبات تسليم، وهو ما يعزز ثقة العميل (BG-003) ويحمي سلامة البيانات (NFR-006).",
+        "en": "The role model serves BG-002 (centralize operations, cut manual work) and BG-005 (owner dashboards) through a clean separation of duties between the owner and operational teams. The platform separates customer-facing roles on the mobile app (Customer and Guest User) from administrative roles on the web panel. This separation ensures a courier never reaches financial data, an inventory clerk never edits prices, and a technician never closes an order without delivery proof — reinforcing customer trust (BG-003) and protecting data integrity (NFR-006)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الأدوار الثمانية",
+        "en": "The Eight Roles"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 2,
+      "items": [
+        {
+          "title": {
+            "ar": "العميل (Customer)",
+            "en": "Customer"
+          },
+          "text": {
+            "ar": "مستخدم مسجّل عبر التطبيق. يتصفح الكتالوج، يبني السلة، يدفع، يتابع طلباته، يحجز خدمات، يفتح تذاكر دعم، ويطّلع على لوحة IoT إذا كان مرتبطًا/مشتركًا (BR-011). يرى بياناته فقط.",
+            "en": "App-registered user. Browses the catalog, builds a cart, pays, tracks orders, books services, opens support tickets, and views the IoT dashboard only if linked/subscribed (BR-011). Sees only their own data."
+          },
+          "icon": "users",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مستخدم زائر (Guest User)",
+            "en": "Guest User"
+          },
+          "text": {
+            "ar": "يتصفح الكتالوج والفئات وتفاصيل المنتجات دون تسجيل (FR-005). لا يمكنه إتمام الشراء أو الحجز أو فتح تذكرة قبل التسجيل، ولا يملك أي بيانات مخزّنة.",
+            "en": "Browses catalog, categories, and product details without registration (FR-005). Cannot checkout, book, or open a ticket until registered, and holds no stored data."
+          },
+          "icon": "search",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مالك المتجر (Shop Owner)",
+            "en": "Shop Owner"
+          },
+          "text": {
+            "ar": "أعلى صلاحية. لوحة كاملة، رؤية مالية، إدارة الأدوار والإعدادات، اعتماد التسعير والخصومات (BR-008)، وكل التقارير. يخضع لتوثيق كامل في سجل التدقيق ولمصادقة MFA (SEC-002).",
+            "en": "Highest privilege. Full dashboard, financial visibility, role and configuration management, pricing/discount approvals (BR-008), and all reports. Fully audit-logged and MFA-protected (SEC-002)."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "الإدارة/العمليات (Admin/Operations)",
+            "en": "Admin / Operations"
+          },
+          "text": {
+            "ar": "يدير الطلبات، تدفّق الحالات (FR-029)، الدعم والتذاكر، المرتجعات، وجدولة الخدمات. لا يعتمد الأسعار الحساسة ولا يدير الأدوار. يرى بيانات التشغيل ضمن نطاقه.",
+            "en": "Manages orders, status flow (FR-029), support and tickets, returns, and service scheduling. Does not approve sensitive pricing or manage roles. Sees operational data within scope."
+          },
+          "icon": "headset",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مسؤول المخزون (Inventory Manager)",
+            "en": "Inventory Manager"
+          },
+          "text": {
+            "ar": "الاستلام، التعديلات، حركات المخزون والحجز والأرقام التسلسلية (FR-030)، وتنبيهات نقص المخزون (BR-007) على مستوى المستودع/الفرع. لا يصل إلى المالية أو الأدوار.",
+            "en": "Receiving, adjustments, stock movements, reservations and serials (FR-030), and low-stock alerts (BR-007) at warehouse/branch level. No access to finance or roles."
+          },
+          "icon": "box",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مسؤول اللوجستيات (Logistics Manager)",
+            "en": "Logistics Manager"
+          },
+          "text": {
+            "ar": "تعيين المندوبين، تتبّع الشحنات، إثبات التسليم (POD)، ومعالجة التسليم الفاشل (FR-031). يغلق الطلب فقط بإثبات تسليم (BR-010). لا يصل إلى الأسعار أو المالية.",
+            "en": "Courier assignment, shipment tracking, proof-of-delivery (POD), and failed-delivery handling (FR-031). Closes an order only with delivery proof (BR-010). No pricing or finance access."
+          },
+          "icon": "truck",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "الفني (Technician)",
+            "en": "Technician"
+          },
+          "text": {
+            "ar": "يرى المهام المسندة إليه فقط، ينفّذ قوائم التحقق، يرفع صور وملاحظات الإنجاز (BR-013)، ويفعّل الأجهزة عند اللزوم (FR-020). لا يرى الطلبات أو العملاء خارج مهامه.",
+            "en": "Sees only assigned jobs, runs checklists, uploads completion photos/notes (BR-013), and activates devices where applicable (FR-020). Cannot see orders or customers outside assigned jobs."
+          },
+          "icon": "wrench",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 2",
+              "en": "Phase 2"
+            },
+            "status": "phase2"
+          }
+        },
+        {
+          "title": {
+            "ar": "مسؤول نظام IoT (IoT System Admin)",
+            "en": "IoT System Admin"
+          },
+          "text": {
+            "ar": "تسجيل الأجهزة، ربط المستشعرات، ضبط عتبات التنبيه لكل نوع جهاز (BR-009)، ومراقبة القياسات (FR-023/FR-024). يعمل ضمن مسار IoT المنفصل (NFR-002). دور تجريبي في المرحلة 3.",
+            "en": "Device registration, sensor mapping, per-device-type alert thresholds (BR-009), and telemetry monitoring (FR-023/FR-024). Operates within the separate IoT pipeline (NFR-002). Pilot role in Phase 3."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3",
+              "en": "Phase 3"
+            },
+            "status": "phase3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مصفوفة الصلاحيات",
+        "en": "Permission Matrix"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تلخّص المصفوفة التالية مستوى صلاحية كل دور عبر تسع قدرات وظيفية جوهرية. الرمز ● يعني صلاحية كاملة (إنشاء/تعديل/اعتماد ضمن النطاق)، ◐ يعني صلاحية جزئية (قراءة أو إجراء محدود أو ضمن مهام مسندة)، ○ يعني لا صلاحية. أدوار العميل والزائر معنية بواجهة التطبيق فقط، لذا تظهر صلاحياتها الإدارية كـ○.",
+        "en": "The matrix below summarizes each role's permission level across nine core functional capabilities. ● means full permission (create/edit/approve within scope), ◐ means partial (read-only, limited action, or scoped to assigned jobs), ○ means no access. Customer and Guest roles act on the app front-end only, so their administrative capabilities show as ○."
+      }
+    },
+    {
+      "type": "matrix",
+      "rowHeader": {
+        "ar": "الدور / القدرة",
+        "en": "Role / Capability"
+      },
+      "columns": [
+        {
+          "ar": "الكتالوج",
+          "en": "Catalog"
+        },
+        {
+          "ar": "الطلبات",
+          "en": "Orders"
+        },
+        {
+          "ar": "المخزون",
+          "en": "Inventory"
+        },
+        {
+          "ar": "اللوجستيات",
+          "en": "Logistics"
+        },
+        {
+          "ar": "الخدمات",
+          "en": "Services"
+        },
+        {
+          "ar": "IoT",
+          "en": "IoT"
+        },
+        {
+          "ar": "المالية/التقارير",
+          "en": "Finance/Reports"
+        },
+        {
+          "ar": "المستخدمون والإعدادات",
+          "en": "Users & Config"
+        },
+        {
+          "ar": "الدعم",
+          "en": "Support"
+        }
+      ],
+      "rows": [
+        {
+          "label": {
+            "ar": "العميل (Customer)",
+            "en": "Customer"
+          },
+          "cells": ["partial", "partial", "none", "partial", "partial", "partial", "none", "none", "partial"]
+        },
+        {
+          "label": {
+            "ar": "مستخدم زائر (Guest User)",
+            "en": "Guest User"
+          },
+          "cells": ["partial", "none", "none", "none", "none", "none", "none", "none", "none"]
+        },
+        {
+          "label": {
+            "ar": "مالك المتجر (Shop Owner)",
+            "en": "Shop Owner"
+          },
+          "cells": ["full", "full", "full", "full", "full", "full", "full", "full", "full"]
+        },
+        {
+          "label": {
+            "ar": "الإدارة/العمليات (Admin/Operations)",
+            "en": "Admin / Operations"
+          },
+          "cells": ["partial", "full", "partial", "partial", "full", "none", "partial", "none", "full"]
+        },
+        {
+          "label": {
+            "ar": "مسؤول المخزون (Inventory Manager)",
+            "en": "Inventory Manager"
+          },
+          "cells": ["partial", "partial", "full", "none", "none", "none", "none", "none", "none"]
+        },
+        {
+          "label": {
+            "ar": "مسؤول اللوجستيات (Logistics Manager)",
+            "en": "Logistics Manager"
+          },
+          "cells": ["none", "partial", "partial", "full", "none", "none", "none", "none", "partial"]
+        },
+        {
+          "label": {
+            "ar": "الفني (Technician)",
+            "en": "Technician"
+          },
+          "cells": ["none", "none", "none", "none", "partial", "partial", "none", "none", "partial"]
+        },
+        {
+          "label": {
+            "ar": "مسؤول نظام IoT (IoT System Admin)",
+            "en": "IoT System Admin"
+          },
+          "cells": ["none", "none", "none", "none", "none", "full", "partial", "none", "partial"]
+        }
+      ],
+      "legend": [
+        {
+          "symbol": "●",
+          "meaning": {
+            "ar": "صلاحية كاملة — إنشاء/تعديل/اعتماد ضمن النطاق",
+            "en": "Full — create/edit/approve within scope"
+          }
+        },
+        {
+          "symbol": "◐",
+          "meaning": {
+            "ar": "صلاحية جزئية — قراءة أو إجراء محدود أو ضمن مهام مسندة",
+            "en": "Partial — read-only, limited action, or scoped to assigned jobs"
+          }
+        },
+        {
+          "symbol": "○",
+          "meaning": {
+            "ar": "لا صلاحية",
+            "en": "No access"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "مصفوفة صلاحيات RBAC للأدوار الثمانية عبر تسع قدرات وظيفية (SEC-001). القيم الجزئية موضّحة في جدول نطاق البيانات أدناه.",
+        "en": "RBAC permission matrix for the eight roles across nine functional capabilities (SEC-001). Partial values are clarified in the data-scope table below."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "توضيح القيم الجزئية",
+        "en": "Clarifying partial values"
+      },
+      "text": {
+        "ar": "صلاحية الإدارة/العمليات على «المالية/التقارير» جزئية لأنها تقتصر على عرض حالة الدفع والمرتجعات دون اعتماد المبالغ المستردة (BR-004) أو التسويات المالية، وهي حكر على المالك. وصلاحية اللوجستيات على «الطلبات» جزئية لأنها تحدّث حالة التسليم فقط دون تعديل عناصر الطلب أو تسعيره. وصلاحية الفني على «IoT» جزئية لأنها تقتصر على تفعيل الأجهزة عند تركيبها ضمن مهمة مسندة.",
+        "en": "Admin/Operations access to Finance/Reports is partial because it is limited to viewing payment and return status without approving refunds (BR-004) or financial reconciliation, which are reserved for the owner. Logistics access to Orders is partial because it only updates delivery status without editing order items or pricing. Technician access to IoT is partial because it is limited to activating devices during installation within an assigned job."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نطاق رؤية البيانات (الحد الأدنى من الامتيازات)",
+        "en": "Data Visibility & Scope (Least Privilege)"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "لا تكفي صلاحية الإجراء وحدها؛ فوفق SEC-012 يُقيَّد كل دور بنطاق البيانات التي يراها فعليًا. يوضّح الجدول التالي حدود رؤية كل دور، بما يمنع تسرّب بيانات العملاء أو المالية أو التلمترية خارج الحاجة التشغيلية المباشرة.",
+        "en": "Action permission alone is insufficient; under SEC-012 each role is bound to the scope of data it can actually see. The table below defines each role's visibility boundary, preventing leakage of customer, financial, or telemetry data beyond direct operational need."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الدور",
+          "en": "Role"
+        },
+        {
+          "ar": "نطاق البيانات المرئية",
+          "en": "Visible Data Scope"
+        },
+        {
+          "ar": "بيانات محجوبة",
+          "en": "Data Withheld"
+        },
+        {
+          "ar": "المرجع",
+          "en": "Reference"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "العميل (Customer)",
+            "en": "Customer"
+          },
+          {
+            "ar": "بياناته الشخصية وعناوينه وطلباته وتذاكره وأجهزته المرتبطة فقط",
+            "en": "Only own profile, addresses, orders, tickets, and linked devices"
+          },
+          {
+            "ar": "بيانات أي عميل آخر أو أي بيانات إدارية أو مالية للمتجر",
+            "en": "Any other customer's data, and all shop admin/financial data"
+          },
+          {
+            "ar": "SEC-012 / BR-011",
+            "en": "SEC-012 / BR-011"
+          }
+        ],
+        [
+          {
+            "ar": "مستخدم زائر (Guest User)",
+            "en": "Guest User"
+          },
+          {
+            "ar": "بيانات الكتالوج العامة فقط (فئات، منتجات، أسعار معروضة)",
+            "en": "Public catalog data only (categories, products, listed prices)"
+          },
+          {
+            "ar": "لا بيانات شخصية أو طلبات — لا جلسة مصادَق عليها",
+            "en": "No personal or order data — no authenticated session"
+          },
+          {
+            "ar": "FR-005 / SEC-009",
+            "en": "FR-005 / SEC-009"
+          }
+        ],
+        [
+          {
+            "ar": "مالك المتجر (Shop Owner)",
+            "en": "Shop Owner"
+          },
+          {
+            "ar": "كل بيانات المتجر: العملاء، الطلبات، المخزون، المالية، الأجهزة، السجلات",
+            "en": "All shop data: customers, orders, inventory, finance, devices, logs"
+          },
+          {
+            "ar": "لا شيء ضمن نطاق المتجر (باستثناء بيانات بطاقات الدفع — لا تُخزَّن مطلقًا)",
+            "en": "Nothing within shop scope (except card data — never stored)"
+          },
+          {
+            "ar": "SEC-002 / SEC-005",
+            "en": "SEC-002 / SEC-005"
+          }
+        ],
+        [
+          {
+            "ar": "الإدارة/العمليات (Admin/Operations)",
+            "en": "Admin / Operations"
+          },
+          {
+            "ar": "الطلبات والعملاء والتذاكر والخدمات على مستوى التشغيل + حالة الدفع",
+            "en": "Orders, customers, tickets, services at operational level + payment status"
+          },
+          {
+            "ar": "التسويات المالية، إعدادات النظام، وإدارة الأدوار",
+            "en": "Financial reconciliation, system config, and role management"
+          },
+          {
+            "ar": "SEC-012 / BR-004",
+            "en": "SEC-012 / BR-004"
+          }
+        ],
+        [
+          {
+            "ar": "مسؤول المخزون (Inventory Manager)",
+            "en": "Inventory Manager"
+          },
+          {
+            "ar": "بيانات المخزون والحركات والأرقام التسلسلية لمستودعه/فرعه فقط",
+            "en": "Stock, movements, and serials for own warehouse/branch only"
+          },
+          {
+            "ar": "بيانات العملاء الشخصية، المالية، وأسعار البيع الحساسة",
+            "en": "Customer PII, financial data, and sensitive sale prices"
+          },
+          {
+            "ar": "SEC-012 / BR-006",
+            "en": "SEC-012 / BR-006"
+          }
+        ],
+        [
+          {
+            "ar": "مسؤول اللوجستيات (Logistics Manager)",
+            "en": "Logistics Manager"
+          },
+          {
+            "ar": "بيانات الشحن والعناوين والمندوبين وحالة التسليم للطلبات النشطة",
+            "en": "Shipping, addresses, couriers, and delivery status for active orders"
+          },
+          {
+            "ar": "قيم الطلب المالية، بيانات الدفع، وتفاصيل المنتجات التسعيرية",
+            "en": "Order monetary values, payment data, and product pricing details"
+          },
+          {
+            "ar": "SEC-012 / BR-010",
+            "en": "SEC-012 / BR-010"
+          }
+        ],
+        [
+          {
+            "ar": "الفني (Technician)",
+            "en": "Technician"
+          },
+          {
+            "ar": "المهام المسندة إليه فقط: العميل، العنوان، الجهاز، قائمة التحقق",
+            "en": "Only assigned jobs: customer, address, device, checklist"
+          },
+          {
+            "ar": "كل الطلبات والعملاء والأجهزة خارج المهام المسندة",
+            "en": "All orders, customers, and devices outside assigned jobs"
+          },
+          {
+            "ar": "SEC-012 / BR-013",
+            "en": "SEC-012 / BR-013"
+          }
+        ],
+        [
+          {
+            "ar": "مسؤول نظام IoT (IoT System Admin)",
+            "en": "IoT System Admin"
+          },
+          {
+            "ar": "سجل الأجهزة، خرائط المستشعرات، القياسات، والعتبات والتنبيهات",
+            "en": "Device registry, sensor maps, telemetry, thresholds, and alerts"
+          },
+          {
+            "ar": "الطلبات، المالية، وبيانات العملاء التجارية غير المرتبطة بالأجهزة",
+            "en": "Orders, finance, and commercial customer data unrelated to devices"
+          },
+          {
+            "ar": "SEC-008 / SEC-012",
+            "en": "SEC-008 / SEC-012"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "نطاق رؤية البيانات لكل دور وفق مبدأ الحد الأدنى من الامتيازات وتقسيم النطاقات (SEC-012).",
+        "en": "Per-role data visibility scope under least-privilege and data scoping (SEC-012)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": {
+        "ar": "الضوابط الحساسة والتدقيق",
+        "en": "Sensitive controls & audit"
+      },
+      "text": {
+        "ar": "تُسجَّل كل الإجراءات الحساسة في سجل تدقيق غير قابل للتعديل (ENT-018 AuditLog) وفق FR-036 وSEC-006، ويشمل ذلك: تغيير الأسعار والخصومات والمخزون الحساس (BR-008)، اعتماد المبالغ المستردة (BR-004)، تعديل الأدوار والصلاحيات (FR-034)، تجاوز المالك لعتبات IoT (BR-009)، وإغلاق الطلبات. يسجّل كل قيد: المستخدِم، الدور، الإجراء، القيمة قبل/بعد، والطابع الزمني. يتطلب اعتماد التسعير الحساس موافقة صريحة من المالك، وتُفرض MFA على كل الأدوار الإدارية (SEC-002).",
+        "en": "Every sensitive action is written to an immutable audit log (ENT-018 AuditLog) per FR-036 and SEC-006, including: changes to prices, discounts, and sensitive stock (BR-008), refund approvals (BR-004), role and permission edits (FR-034), owner overrides of IoT thresholds (BR-009), and order closures. Each entry records the user, role, action, before/after value, and timestamp. Sensitive pricing approvals require explicit owner sign-off, and MFA is enforced on all administrative roles (SEC-002)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار تصميمي: الفصل بين الأدوار المرحلية",
+        "en": "Design decision: phased role activation"
+      },
+      "text": {
+        "ar": "تُفعَّل أدوار الفني (المرحلة 2) ومسؤول نظام IoT (المرحلة 3) ضمن التسليم المرحلي للمنصة، بينما تُبنى تعريفات صلاحياتها في نموذج RBAC منذ الإصدار الأول لتجنّب إعادة الهيكلة لاحقًا. حتى تفعيلها، تظل مقاعد هذه الأدوار غير مُسندة، ويتولى المالك أو الإدارة/العمليات مهامها يدويًا عند الحاجة.",
+        "en": "The Technician (Phase 2) and IoT System Admin (Phase 3) roles are activated as part of the platform's phased delivery, while their permission definitions are built into the RBAC model from the first release to avoid later re-architecture. Until they are activated, these role seats remain unassigned, and the owner or Admin/Operations handles their tasks manually as needed."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض: بنية الفروع",
+        "en": "Assumption: branch structure"
+      },
+      "text": {
+        "ar": "صُمِّم نطاق مسؤول المخزون على أساس تقييد الرؤية بمستوى المستودع/الفرع. يبقى ما إذا كان المتجر أحادي الفرع أم متعدد الفروع سؤالًا مفتوحًا يؤثر في دقة تقسيم النطاق، ويُحسم في مرحلة الاكتشاف RM-001 قبل تثبيت قواعد رؤية المخزون.",
+        "en": "The Inventory Manager scope was designed on the basis of restricting visibility to the warehouse/branch level. Whether the shop is single-branch or multi-branch remains an open question that affects the precision of scope partitioning; it will be resolved during the RM-001 discovery phase before inventory-visibility rules are finalized."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير القبول للتحكم في الوصول (RBAC)",
+        "en": "RBAC acceptance criteria"
+      },
+      "items": [
+        {
+          "ar": "كل صلاحية تُمنح عبر دور وليس لمستخدم فردي، ويمكن للمالك إنشاء/تعديل الأدوار (FR-034 / TC-026).",
+          "en": "Every permission is granted via a role, never an individual; the owner can create/edit roles (FR-034 / TC-026)."
+        },
+        {
+          "ar": "محاولة دور الوصول إلى قدرة مُعلَّمة ○ تُرفض وتُسجَّل كمحاولة وصول غير مصرّح.",
+          "en": "A role attempting a capability marked ○ is denied and logged as an unauthorized access attempt."
+        },
+        {
+          "ar": "الفني لا يرى إلا مهامه المسندة، ولا يمكنه إغلاق مهمة دون صور وملاحظات (BR-013).",
+          "en": "A technician sees only assigned jobs and cannot close one without photos and notes (BR-013)."
+        },
+        {
+          "ar": "اعتماد المبالغ المستردة وتغيير الأسعار الحساسة يتطلبان موافقة المالك ويُسجَّلان في التدقيق (BR-004 / BR-008 / TC-027).",
+          "en": "Refund approvals and sensitive price changes require owner approval and are audit-logged (BR-004 / BR-008 / TC-027)."
+        },
+        {
+          "ar": "تُفرض MFA على تسجيل دخول كل الأدوار الإدارية (SEC-002).",
+          "en": "MFA is enforced on login for all administrative roles (SEC-002)."
+        },
+        {
+          "ar": "كل قيد في سجل التدقيق يحتوي المستخدِم والدور والإجراء والقيمة قبل/بعد والطابع الزمني (FR-036 / TC-028).",
+          "en": "Every audit-log entry records user, role, action, before/after value, and timestamp (FR-036 / TC-028)."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related pages"
+      },
+      "links": ["security", "srs", "journey"]
+    }
+  ]
+}

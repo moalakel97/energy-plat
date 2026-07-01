@@ -1,0 +1,763 @@
+{
+  "slug": "architecture",
+  "code": "ARCH",
+  "order": 9,
+  "category": "technical",
+  "icon": "layers",
+  "title": {
+    "ar": "معمارية النظام",
+    "en": "System Architecture"
+  },
+  "subtitle": {
+    "ar": "المكوّنات وكيف تتكامل وتتوسّع بأمان.",
+    "en": "Components and how they integrate and scale safely."
+  },
+  "summary": {
+    "ar": "رؤى C4، حاويات النظام، خط أنابيب إنترنت الأشياء، والتكامل.",
+    "en": "C4 views, containers, IoT pipeline, and integration map."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تُبنى منصة متجر الطاقة على معمارية معيارية (Modular) تفصل بوضوح بين قنوات العملاء (تطبيق الجوال) وقناة التشغيل (لوحة الإدارة) وطبقة الخدمات الخلفية عبر واجهات REST تحت المسار /api/v1 مؤمّنة بـ JWT. تعتمد أهم قرارات المعمارية على مبدأ فصل مسار إنترنت الأشياء (IoT) عن المسار التجاري لضمان قابلية التوسّع المستقلة (NFR-002) وعدم تأثّر عمليات البيع بحِمل القياسات اللحظية. هذه الصفحة تعرض المنصة عبر مستويات نموذج C4 (السياق ثم الحاويات) وتوثّق خط أنابيب القياسات، وخريطة التكامل الخارجي، وقرارات التوسّع والمرونة، مع تمييز واضح للبنود المؤجّلة (TBD) للحسم مع العميل.",
+        "en": "The Energy Shop Platform is built on a modular architecture that cleanly separates the customer channel (mobile app), the operations channel (admin web panel), and a backend service layer exposed through REST interfaces under /api/v1 and secured with JWT. The most consequential design decision is isolating the IoT telemetry pipeline from the commerce path, enabling independent scalability (NFR-002) and ensuring high-frequency sensor load never degrades sales operations. This page presents the platform through C4 model levels (context, then containers), documents the telemetry pipeline, the external integration map, and the scalability and resilience decisions — explicitly flagging deferred items (TBD) for confirmation with the client."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رؤية السياق (C4 — المستوى 1)",
+        "en": "Context View (C4 — Level 1)"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "على مستوى السياق، تمثّل \"منصة متجر الطاقة\" النظام المركزي الذي يتفاعل مع خمس فئات من المتعاملين الخارجيين: (1) العملاء والزوّار عبر تطبيق الجوال (iOS/Android)؛ (2) فريق المتجر (المالك، العمليات، مدير المخزون، مدير اللوجستيات، الفنيّ، ومسؤول أنظمة IoT) عبر لوحة الإدارة الويب؛ (3) أجهزة إنترنت الأشياء المركّبة لدى العملاء والتي تُرسل القياسات عبر MQTT/HTTP؛ (4) الأنظمة الخارجية المتكاملة (بوابة الدفع، مزوّد الرسائل SMS/WhatsApp، الخرائط، واجهة شركة الشحن)؛ (5) طاقم الدعم والإشراف. يتبادل النظام مع هذه الأطراف الطلبات والمدفوعات والإشعارات والقياسات، مع الحفاظ على حدود واضحة للمسؤولية والأمان بين كل قناة.",
+        "en": "At the context level, the Energy Shop Platform is the central system interacting with five categories of external actors: (1) customers and guests via the mobile app (iOS/Android); (2) the shop team (Owner, Operations, Inventory Manager, Logistics Manager, Technician, and IoT System Admin) via the admin web panel; (3) customer-installed IoT devices that push telemetry over MQTT/HTTP; (4) integrated external systems (payment gateway, SMS/WhatsApp provider, maps, courier API); and (5) support and supervisory staff. The system exchanges orders, payments, notifications, and telemetry with these parties while maintaining clear responsibility and security boundaries across each channel."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رؤية الحاويات (C4 — المستوى 2)",
+        "en": "Container View (C4 — Level 2)"
+      }
+    },
+    {
+      "type": "architecture",
+      "layers": [
+        {
+          "name": {
+            "ar": "تطبيقات العملاء والقنوات",
+            "en": "Client Apps & Channels"
+          },
+          "description": {
+            "ar": "واجهات المستخدم النهائية للعميل ولفريق المتجر، تعمل بنمط ثنائي اللغة AR/EN مع دعم RTL/LTR (NFR-005/NFR-010).",
+            "en": "End-user interfaces for customers and the shop team, bilingual AR/EN with RTL/LTR support (NFR-005/NFR-010)."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "تطبيق الجوال (iOS/Android)",
+                "en": "Mobile App (iOS/Android)"
+              },
+              "note": {
+                "ar": "Flutter أو React Native (TBD) — التصفّح، السلة، الطلبات، التتبّع، الدعم، لوحة IoT للعميل.",
+                "en": "Flutter or React Native (TBD) — browse, cart, orders, tracking, support, customer IoT dashboard."
+              }
+            },
+            {
+              "name": {
+                "ar": "لوحة الإدارة الويب",
+                "en": "Admin Web Panel"
+              },
+              "note": {
+                "ar": "Next.js/React (TBD) — العمليات، الكتالوج، المخزون، اللوجستيات، التقارير، RBAC.",
+                "en": "Next.js/React (TBD) — operations, catalog, inventory, logistics, reports, RBAC."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "بوّابة الـ API والخدمات الخلفية",
+            "en": "API Gateway & Backend Services"
+          },
+          "description": {
+            "ar": "طبقة الخدمات المعيارية التي تنفّذ منطق الأعمال وتفرض RBAC ودورة حياة JWT، وتُعرّض مجموعات الـ API تحت /api/v1.",
+            "en": "Modular service layer implementing business logic, enforcing RBAC and JWT lifecycle, exposing API groups under /api/v1."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "بوّابة API + المصادقة",
+                "en": "API Gateway + Auth"
+              },
+              "note": {
+                "ar": "توجيه، JWT (SEC-011)، تحديد المعدّل (SEC-014)، فرض الصلاحيات (SEC-001) — API-001/API-002.",
+                "en": "Routing, JWT (SEC-011), rate limiting (SEC-014), authorization enforcement (SEC-001) — API-001/API-002."
+              }
+            },
+            {
+              "name": {
+                "ar": "خدمات المجال التجاري",
+                "en": "Commerce Domain Services"
+              },
+              "note": {
+                "ar": "الكتالوج، السلة، الطلبات، المخزون، اللوجستيات، المدفوعات — API-003..API-010, API-017.",
+                "en": "Catalog, Cart, Orders, Inventory, Logistics, Payments — API-003..API-010, API-017."
+              }
+            },
+            {
+              "name": {
+                "ar": "خدمات الخدمة والدعم",
+                "en": "Service & Support Services"
+              },
+              "note": {
+                "ar": "حجز الخدمات، مهام الفنيّين، التذاكر، الاشتراكات — API-011/API-012/API-015/API-018.",
+                "en": "Service booking, technician jobs, tickets, subscriptions — API-011/API-012/API-015/API-018."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "طبقة البيانات والتخزين",
+            "en": "Data & Storage Layer"
+          },
+          "description": {
+            "ar": "التخزين المُعتمد لسلامة البيانات ومنع البيع الزائد (NFR-006/BR-001) مع تخزين كائني آمن للوسائط والوثائق.",
+            "en": "Authoritative storage ensuring data integrity and no-oversell (NFR-006/BR-001), with secure object storage for media and documents."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "قاعدة بيانات علائقية",
+                "en": "Relational Database"
+              },
+              "note": {
+                "ar": "PostgreSQL/MySQL (TBD) — الكيانات ENT-001..ENT-020، حجز المخزون، سجلّ التدقيق.",
+                "en": "PostgreSQL/MySQL (TBD) — entities ENT-001..ENT-020, stock reservation, audit log."
+              }
+            },
+            {
+              "name": {
+                "ar": "تخزين كائني آمن",
+                "en": "Secure Object Storage"
+              },
+              "note": {
+                "ar": "صور المنتجات، أدلة إثبات التسليم POD، صور إتمام الخدمة — SEC-013.",
+                "en": "Product images, proof-of-delivery (POD), service completion photos — SEC-013."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "المراسلة والإشعارات",
+            "en": "Messaging & Notifications"
+          },
+          "description": {
+            "ar": "قناة إخراج الإشعارات للعملاء وفريق المتجر عبر Push وSMS/WhatsApp — API-016.",
+            "en": "Notification egress channel for customers and staff via Push and SMS/WhatsApp — API-016."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "خدمة الإشعارات",
+                "en": "Notification Service"
+              },
+              "note": {
+                "ar": "Push (FR-022)، OTP، تنبيهات الحالة والتسليم والتنبيهات الحرجة — ENT-019 Notification.",
+                "en": "Push (FR-022), OTP, status/delivery/critical alerts — ENT-019 Notification."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "بوّابة الدفع",
+            "en": "Payment Gateway"
+          },
+          "description": {
+            "ar": "تكامل خارجي معتمد لمعالجة المدفوعات دون تخزين بيانات البطاقة إطلاقًا (SEC-005/BR-015).",
+            "en": "Certified external integration for payment processing with zero card-data storage (SEC-005/BR-015)."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "تكامل بوّابة الدفع",
+                "en": "Payment Gateway Integration"
+              },
+              "note": {
+                "ar": "دفع أونلاين/تحويل بنكي/نقدي عند الاستلام، استرداد وتسوية مُدقّقة — API-008/FR-035/BR-004.",
+                "en": "Online/bank transfer/cash-on-delivery, audited refunds & reconciliation — API-008/FR-035/BR-004."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "استيعاب إنترنت الأشياء",
+            "en": "IoT Ingestion"
+          },
+          "description": {
+            "ar": "مسار منفصل تمامًا عن المسار التجاري لاستقبال القياسات وتوسيعه بمعزل عن حِمل البيع (NFR-002).",
+            "en": "A pipeline fully separated from the commerce path to receive telemetry and scale independently of sales load (NFR-002)."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "وسيط MQTT + مُستقبِل HTTP",
+                "en": "MQTT Broker + HTTP Ingest"
+              },
+              "note": {
+                "ar": "استقبال القياسات مع مصادقة الجهاز وتشفير النقل (SEC-008) — FR-024/API-014.",
+                "en": "Telemetry intake with device auth and encrypted transport (SEC-008) — FR-024/API-014."
+              }
+            },
+            {
+              "name": {
+                "ar": "معالجة القياسات ومحرّك التنبيهات",
+                "en": "Telemetry Processing & Alert Engine"
+              },
+              "note": {
+                "ar": "تطبيق عتبات التنبيه لكل نوع جهاز وتوليد تذكرة صيانة — FR-025/BR-009/ENT-014 Alert.",
+                "en": "Applies per-device-type alert thresholds and raises maintenance tickets — FR-025/BR-009/ENT-014 Alert."
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "ar": "التحليلات والتقارير",
+            "en": "Analytics & Reporting"
+          },
+          "description": {
+            "ar": "طبقة تجميع بيانات التشغيل والقياسات لإنتاج لوحات مؤشّرات الأداء الإدارية (BG-005).",
+            "en": "Aggregation layer over operational and telemetry data producing management KPI dashboards (BG-005)."
+          },
+          "components": [
+            {
+              "name": {
+                "ar": "محرّك التقارير والمؤشّرات",
+                "en": "Reporting & KPI Engine"
+              },
+              "note": {
+                "ar": "لوحات المبيعات والمخزون والتسليم والخدمة والأجهزة النشطة — API-019/FR-027/FR-033.",
+                "en": "Sales, inventory, delivery, service, and active-device dashboards — API-019/FR-027/FR-033."
+              }
+            }
+          ]
+        }
+      ],
+      "caption": {
+        "ar": "رؤية الحاويات وفق نموذج C4 (المستوى 2) — المكوّنات الرئيسية للمنصة وملاحظات كل مكوّن.",
+        "en": "C4 container view (Level 2) — the platform's principal containers with per-component notes."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خط أنابيب قياسات إنترنت الأشياء",
+        "en": "IoT Telemetry Pipeline"
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "تدفّق القياسات من الجهاز إلى لوحة العميل",
+        "en": "Telemetry flow from device to customer dashboard"
+      },
+      "orientation": "vertical",
+      "steps": [
+        {
+          "title": {
+            "ar": "الجهاز يرسل القياس",
+            "en": "Device emits telemetry"
+          },
+          "text": {
+            "ar": "جهاز IoT مربوط (عدّاد/مستشعر/بوّابة) يرسل قراءات دورية — يدعم المرونة دون اتصال بتخزين محلّي مؤقّت عند انقطاع الشبكة (NFR-008).",
+            "en": "A linked IoT device (meter/sensor/gateway) sends periodic readings — offline resilience buffers locally during connectivity loss (NFR-008)."
+          },
+          "actor": {
+            "ar": "ENT-012 IoTDevice",
+            "en": "ENT-012 IoTDevice"
+          }
+        },
+        {
+          "title": {
+            "ar": "المصادقة والتشفير",
+            "en": "Device auth & encryption"
+          },
+          "text": {
+            "ar": "التحقّق من هويّة الجهاز ورفض غير المصرّح به، مع تشفير النقل من الطرف للطرف (SEC-008).",
+            "en": "Verify device identity and reject unauthorized devices, with end-to-end transport encryption (SEC-008)."
+          },
+          "actor": {
+            "ar": "طبقة أمان IoT",
+            "en": "IoT Security Layer"
+          }
+        },
+        {
+          "title": {
+            "ar": "الاستيعاب عبر MQTT/HTTP",
+            "en": "Ingest via MQTT/HTTP"
+          },
+          "text": {
+            "ar": "استقبال القياسات عبر وسيط MQTT (للتدفّق اللحظي) أو HTTP، ضمن مسار منفصل قابل للتوسّع مستقلًّا (NFR-002) — FR-024.",
+            "en": "Readings received via MQTT broker (streaming) or HTTP, on a separate independently-scalable pipeline (NFR-002) — FR-024."
+          },
+          "actor": {
+            "ar": "API-014 Telemetry",
+            "en": "API-014 Telemetry"
+          }
+        },
+        {
+          "title": {
+            "ar": "المعالجة وتطبيق القواعد",
+            "en": "Processing & rule evaluation"
+          },
+          "text": {
+            "ar": "تطبيع القراءات وتقييم عتبات التنبيه لكل نوع جهاز مع إمكانية تجاوز المسؤول (BR-009).",
+            "en": "Normalize readings and evaluate per-device-type alert thresholds with admin override (BR-009)."
+          },
+          "actor": {
+            "ar": "محرّك المعالجة",
+            "en": "Processing Engine"
+          }
+        },
+        {
+          "title": {
+            "ar": "توليد التنبيه والتذكرة",
+            "en": "Alert & ticket generation"
+          },
+          "text": {
+            "ar": "عند تجاوز العتبة يُنشأ تنبيه (ENT-014) وتُفتح تذكرة صيانة تلقائيًّا — FR-025/ENT-015 Ticket.",
+            "en": "On threshold breach, an Alert (ENT-014) is raised and a maintenance ticket is opened automatically — FR-025/ENT-015 Ticket."
+          },
+          "actor": {
+            "ar": "محرّك التنبيهات",
+            "en": "Alert Engine"
+          }
+        },
+        {
+          "title": {
+            "ar": "التخزين (خام + مُجمّع)",
+            "en": "Storage (raw + aggregate)"
+          },
+          "text": {
+            "ar": "حفظ القراءة الخام (ENT-013) وتوليد تجميعات زمنية تخدم التحليلات دون إثقال الاستعلام اللحظي.",
+            "en": "Persist the raw reading (ENT-013) and derive time-based aggregates for analytics without burdening live queries."
+          },
+          "actor": {
+            "ar": "ENT-013 TelemetryReading",
+            "en": "ENT-013 TelemetryReading"
+          }
+        },
+        {
+          "title": {
+            "ar": "العرض على اللوحة",
+            "en": "Dashboard presentation"
+          },
+          "text": {
+            "ar": "عرض القياسات والتنبيهات على لوحة IoT للعميل (تُتاح فقط للأجهزة المربوطة/المشترَكة) — BR-011/FR-026.",
+            "en": "Render telemetry and alerts on the customer IoT dashboard (only for linked/subscribed devices) — BR-011/FR-026."
+          },
+          "actor": {
+            "ar": "FEAT-008 Customer IoT Dashboard",
+            "en": "FEAT-008 Customer IoT Dashboard"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "خط أنابيب القياسات — مسار مستقل عن المسار التجاري لضمان التوسّع (NFR-002) والمرونة دون اتصال (NFR-008).",
+        "en": "Telemetry pipeline — decoupled from the commerce path to ensure scalability (NFR-002) and offline resilience (NFR-008)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خريطة التكامل الخارجي",
+        "en": "External Integration Map"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "النظام الخارجي",
+          "en": "External System"
+        },
+        {
+          "ar": "الغرض",
+          "en": "Purpose"
+        },
+        {
+          "ar": "الاتجاه",
+          "en": "Direction"
+        },
+        {
+          "ar": "الحالة",
+          "en": "Status"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "بوّابة الدفع",
+            "en": "Payment Gateway"
+          },
+          {
+            "ar": "معالجة الدفع والاسترداد والتسوية دون تخزين بيانات البطاقة — API-008/SEC-005.",
+            "en": "Payment, refund, and reconciliation without storing card data — API-008/SEC-005."
+          },
+          {
+            "ar": "ثنائي الاتجاه (طلب + Webhook)",
+            "en": "Bidirectional (request + webhook)"
+          },
+          {
+            "ar": "المزوّد TBD",
+            "en": "Provider TBD"
+          }
+        ],
+        [
+          {
+            "ar": "مزوّد SMS / WhatsApp",
+            "en": "SMS / WhatsApp Provider"
+          },
+          {
+            "ar": "إرسال OTP والإشعارات المعاملاتية — API-016/FR-001/FR-022.",
+            "en": "Sending OTP and transactional notifications — API-016/FR-001/FR-022."
+          },
+          {
+            "ar": "صادر",
+            "en": "Outbound"
+          },
+          {
+            "ar": "المزوّد TBD",
+            "en": "Provider TBD"
+          }
+        ],
+        [
+          {
+            "ar": "خدمة الخرائط",
+            "en": "Maps Service"
+          },
+          {
+            "ar": "العناوين، الجغرافيا، وتتبّع مسار التسليم — FR-004/FR-016.",
+            "en": "Addresses, geolocation, and delivery-route tracking — FR-004/FR-016."
+          },
+          {
+            "ar": "صادر",
+            "en": "Outbound"
+          },
+          {
+            "ar": "افتراض",
+            "en": "Assumption"
+          }
+        ],
+        [
+          {
+            "ar": "واجهة شركة الشحن / المندوب",
+            "en": "Courier API"
+          },
+          {
+            "ar": "تعيين المندوب وحالة التسليم وإثبات الاستلام POD — API-010/FR-031.",
+            "en": "Courier assignment, delivery status, and proof of delivery (POD) — API-010/FR-031."
+          },
+          {
+            "ar": "ثنائي الاتجاه",
+            "en": "Bidirectional"
+          },
+          {
+            "ar": "أسطول داخلي أو مزوّد TBD",
+            "en": "Internal fleet or provider TBD"
+          }
+        ],
+        [
+          {
+            "ar": "أجهزة إنترنت الأشياء",
+            "en": "IoT Devices"
+          },
+          {
+            "ar": "استيعاب القياسات عبر MQTT/HTTP مع مصادقة الجهاز — API-014/FR-024/SEC-008.",
+            "en": "Telemetry ingestion via MQTT/HTTP with device auth — API-014/FR-024/SEC-008."
+          },
+          {
+            "ar": "وارد",
+            "en": "Inbound"
+          },
+          {
+            "ar": "البروتوكولات TBD (المرحلة 3)",
+            "en": "Protocols TBD (Phase 3)"
+          }
+        ],
+        [
+          {
+            "ar": "تخزين كائني / وسائط",
+            "en": "Object Storage / Media"
+          },
+          {
+            "ar": "تخزين الصور وأدلة POD وصور إتمام الخدمة — API-020/SEC-013.",
+            "en": "Store images, POD evidence, and service-completion photos — API-020/SEC-013."
+          },
+          {
+            "ar": "ثنائي الاتجاه",
+            "en": "Bidirectional"
+          },
+          {
+            "ar": "المزوّد TBD",
+            "en": "Provider TBD"
+          }
+        ],
+        [
+          {
+            "ar": "المحاسبة / ERP",
+            "en": "Accounting / ERP"
+          },
+          {
+            "ar": "مزامنة مالية محتملة مستقبلًا (توقيت التكامل سؤال مفتوح).",
+            "en": "Potential future financial sync (integration timing is an open question)."
+          },
+          {
+            "ar": "ثنائي الاتجاه",
+            "en": "Bidirectional"
+          },
+          {
+            "ar": "مؤجّل / مستقبلي",
+            "en": "Deferred / Future"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "الأنظمة الخارجية المتكاملة مع المنصة وأغراضها واتجاه التدفّق وحالتها التعاقدية.",
+        "en": "External systems integrated with the platform, their purpose, data-flow direction, and contractual status."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قرارات التوسّع والمرونة",
+        "en": "Scalability & Resilience Decisions"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "فصل مسار إنترنت الأشياء",
+            "en": "Separate IoT Pipeline"
+          },
+          "text": {
+            "ar": "خط استيعاب القياسات معزول عن الخدمات التجارية ليتوسّع بشكل مستقل ويحمي عمليات البيع من ذروات التدفّق اللحظي — NFR-002.",
+            "en": "The telemetry ingestion path is isolated from commerce services so it scales independently and shields sales operations from streaming load spikes — NFR-002."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "قرار معماري",
+              "en": "Architecture Decision"
+            },
+            "status": "decision"
+          }
+        },
+        {
+          "title": {
+            "ar": "معمارية معيارية",
+            "en": "Modular Architecture"
+          },
+          "text": {
+            "ar": "تقسيم الخدمات حسب المجال (تجارة، خدمة، لوجستيات، IoT) يسهّل الصيانة والتطوير المرحلي دون تأثير متبادل — NFR-007.",
+            "en": "Splitting services by domain (commerce, service, logistics, IoT) eases maintenance and phased delivery with minimal cross-impact — NFR-007."
+          },
+          "icon": "layers",
+          "badge": {
+            "label": {
+              "ar": "مبدأ تصميم",
+              "en": "Design Principle"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "المرونة دون اتصال",
+            "en": "Offline Resilience"
+          },
+          "text": {
+            "ar": "مواقع IoT قد تفقد الاتصال؛ تُخزَّن القراءات محلّيًا وتُزامَن لاحقًا لمنع فقدان البيانات — NFR-008.",
+            "en": "IoT sites may lose connectivity; readings are buffered locally and synced later to prevent data loss — NFR-008."
+          },
+          "icon": "bolt",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3",
+              "en": "Phase 3"
+            },
+            "status": "phase3"
+          }
+        },
+        {
+          "title": {
+            "ar": "سلامة البيانات ومنع البيع الزائد",
+            "en": "Data Integrity & No-Oversell"
+          },
+          "text": {
+            "ar": "قاعدة البيانات العلائقية هي المصدر المعتمد لحجز المخزون عند تأكيد الطلب لمنع البيع الزائد — NFR-006/BR-001.",
+            "en": "The relational database is the authoritative source for stock reservation at order confirmation to prevent oversell — NFR-006/BR-001."
+          },
+          "icon": "database",
+          "badge": {
+            "label": {
+              "ar": "MVP",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "الأمان بالتصميم",
+            "en": "Security by Design"
+          },
+          "text": {
+            "ar": "JWT وRBAC وتحديد المعدّل وتشفير النقل وسجلّ تدقيق شامل مطبَّقة عبر الطبقات — SEC-001/SEC-011/SEC-014.",
+            "en": "JWT, RBAC, rate limiting, transport encryption, and comprehensive audit logging applied across layers — SEC-001/SEC-011/SEC-014."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "MVP",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "قابلية الملاحظة والتدقيق",
+            "en": "Observability & Audit"
+          },
+          "text": {
+            "ar": "تسجيل مركزي وسجلّ تدقيق للتغييرات الحسّاسة (السعر/المخزون) والاستردادات لدعم التتبّع والامتثال — NFR-009/SEC-006/BR-008.",
+            "en": "Centralized logging and an audit trail for sensitive changes (price/stock) and refunds to support traceability and compliance — NFR-009/SEC-006/BR-008."
+          },
+          "icon": "chart",
+          "badge": {
+            "label": {
+              "ar": "MVP",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار معماري محوري: عزل خط إنترنت الأشياء",
+        "en": "Pivotal Decision: Isolate the IoT Pipeline"
+      },
+      "text": {
+        "ar": "يُعتمد فصل خط استيعاب القياسات (MQTT/HTTP + المعالجة + التخزين) عن الخدمات التجارية لضمان التوسّع المستقل ومنع تأثير حِمل القياسات اللحظية على تجربة الشراء (NFR-002). يدعم هذا الاتجاه التوسّع في تبنّي رقمنة الطاقة وإنترنت الأشياء في المرافق [S3][S4][S5]، ويُثبَّت رسميًّا قبل انطلاق تطوير المرحلة 3.",
+        "en": "We adopt separating the telemetry ingestion path (MQTT/HTTP + processing + storage) from commerce services to enable independent scaling and prevent live sensor load from affecting the buying experience (NFR-002). This aligns with the growing digitalisation of energy and utility IoT adoption [S3][S4][S5], and will be formally ratified before Phase 3 development begins."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tbd",
+      "title": {
+        "ar": "قرارات تقنية مؤجّلة (TBD)",
+        "en": "Deferred Technical Decisions (TBD)"
+      },
+      "text": {
+        "ar": "المكدّس التقني النهائي لم يُثبَّت بعد: إطار الجوال (Flutter/React Native)، لوحة الإدارة (Next.js/React)، الخلفية (Node.js-NestJS/Laravel/Django/.NET)، قاعدة البيانات (PostgreSQL/MySQL)، منصّة IoT ووسيط MQBroker والتخزين الزمني، بوّابة الدفع، ومزوّد الرسائل. تُحسم هذه البنود في مرحلة الاكتشاف RM-001 قبل التطوير.",
+        "en": "The final technical stack is not yet fixed: mobile framework (Flutter/React Native), admin panel (Next.js/React), backend (Node.js-NestJS/Laravel/Django/.NET), database (PostgreSQL/MySQL), IoT platform / MQTT broker / time-series storage, payment gateway, and messaging provider. These are resolved in Discovery (RM-001) before build."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رؤية النشر (Deployment)",
+        "en": "Deployment View"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "نموذج النشر النهائي مؤجّل للحسم مع العميل (سحابة مُدارة أو استضافة محلّية). أيًّا كان الخيار، تلتزم المعمارية بمتطلّبات التوافّرية (99.5% كافتراض — NFR-003) والنسخ الاحتياطي والاسترداد (RPO 24 ساعة / RTO 4 ساعات كافتراض — NFR-011/SEC-007). فيما يلي مبادئ النشر المقترحة بمعزل عن المزوّد:",
+        "en": "The final deployment model is deferred for confirmation with the client (managed cloud or on-premise/local hosting). Whichever is chosen, the architecture upholds availability (99.5% as an assumption — NFR-003) and backup/recovery (RPO 24h / RTO 4h as an assumption — NFR-011/SEC-007). The following deployment principles are proposed independently of the provider:"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "بيئات منفصلة: تطوير، اختبار/UAT، وإنتاج، مع ترقية مضبوطة بين البيئات (RM-005).",
+          "en": "Separate environments: development, staging/UAT, and production, with controlled promotion between them (RM-005)."
+        },
+        {
+          "ar": "عزل شبكي بين خدمات التجارة وخط IoT، مع تشفير النقل (TLS) على كل القنوات — SEC-003.",
+          "en": "Network isolation between commerce services and the IoT pipeline, with transport encryption (TLS) on all channels — SEC-003."
+        },
+        {
+          "ar": "قابلية التوسّع الأفقي المستقل لخط استيعاب القياسات عن الخدمات التجارية — NFR-002.",
+          "en": "Independent horizontal scalability of the telemetry ingestion path from commerce services — NFR-002."
+        },
+        {
+          "ar": "نسخ احتياطي دوري واختبار استرداد مُوثَّق ضمن هدفَي RPO/RTO المفترَضَين — NFR-011.",
+          "en": "Scheduled backups and documented recovery testing within the assumed RPO/RTO targets — NFR-011."
+        },
+        {
+          "ar": "مراقبة وتنبيه شامل (صحّة الخدمات، الأداء، رصد الشذوذ الأمني) — NFR-009/SEC-015.",
+          "en": "Comprehensive monitoring and alerting (service health, performance, security anomaly detection) — NFR-009/SEC-015."
+        },
+        {
+          "ar": "تخزين كائني آمن للوسائط والأدلّة منفصل عن قاعدة البيانات التشغيلية — SEC-013.",
+          "en": "Secure object storage for media and evidence, separate from the operational database — SEC-013."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات النشر والتوافّرية",
+        "en": "Deployment & Availability Assumptions"
+      },
+      "text": {
+        "ar": "أهداف التوافّرية (99.5%) والنسخ الاحتياطي (RPO 24 ساعة / RTO 4 ساعات) هي افتراضات أوّلية قابلة للمراجعة حسب اتفاقية مستوى الخدمة التي يعتمدها العميل. كذلك اختيار السحابة المُدارة مقابل الاستضافة المحلّية سؤال مفتوح يؤثّر على التكلفة والتشغيل ويُحسَم في الاكتشاف RM-001.",
+        "en": "Availability (99.5%) and backup targets (RPO 24h / RTO 4h) are preliminary assumptions, revisable per the SLA the client adopts. The choice of managed cloud versus local hosting is an open question affecting cost and operations, resolved in Discovery (RM-001)."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "database",
+        "api",
+        "security"
+      ]
+    }
+  ]
+}

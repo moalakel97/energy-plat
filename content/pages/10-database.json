@@ -1,0 +1,477 @@
+{
+  "slug": "database",
+  "code": "DB",
+  "order": 10,
+  "category": "technical",
+  "icon": "database",
+  "title": {
+    "ar": "تصميم قاعدة البيانات",
+    "en": "Database Design"
+  },
+  "subtitle": {
+    "ar": "الكيانات والعلاقات ودورة حياة البيانات.",
+    "en": "Entities, relationships, and data lifecycle."
+  },
+  "summary": {
+    "ar": "نموذج ERD، الكيانات الأساسية، الفهارس، والاحتفاظ بالبيانات.",
+    "en": "ERD model, core entities, indexes, and data retention."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يعرض هذا المستند نموذج البيانات المنطقي لمنصة متجر الطاقة، ويغطي تسعة عشر كياناً أساسياً (ENT-001 حتى ENT-019) وعلاقاتها ودورة حياتها. النموذج مصمم لدعم مسارات التجارة والمخزون واللوجستيات والخدمة الميدانية ومراقبة إنترنت الأشياء عبر ثلاث مراحل. المبدأ الحاكم هو حجز المخزون عند التأكيد لمنع البيع الزائد (BR-001)، وفصل مسار قياسات إنترنت الأشياء (TelemetryReading) عالي الحجم عن قاعدة البيانات التشغيلية لضمان القابلية للتوسّع (NFR-002). جميع الجداول الحساسة تحمل حقول تدقيق كاملة وتُسجَّل في AuditLog (SEC-006).",
+        "en": "This document presents the logical data model for the Energy Shop Platform, covering nineteen core entities (ENT-001 through ENT-019), their relationships, and lifecycle. The model is designed to support the commerce, inventory, logistics, field-service, and IoT monitoring flows across three phases. The governing principle is stock reservation at order confirmation to prevent overselling (BR-001), and isolation of the high-volume IoT telemetry stream (TelemetryReading) from the operational database to guarantee scalability (NFR-002). All sensitive tables carry full audit fields and are recorded in AuditLog (SEC-006)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الهدف والقيمة التصميمية",
+        "en": "Purpose and Design Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يهدف نموذج البيانات إلى توفير مصدر حقيقة واحد للمنتجات والمخزون والطلبات والمدفوعات وبيانات إنترنت الأشياء، بما يخدم أهداف العمل: مركزة العمليات وتقليل العمل اليدوي (BG-002)، وتعزيز الثقة عبر تتبّع دقيق وسلامة بيانات المخزون (BG-003)، وتمكين لوحات المؤشرات الإدارية (BG-005). المخطط معياري (normalized) لضمان سلامة البيانات (NFR-006) مع فهارس مدروسة لأداء الاستعلامات المتكررة (NFR-001).",
+        "en": "The data model provides a single source of truth for products, inventory, orders, payments, and IoT data, serving the business goals: centralizing operations and cutting manual work (BG-002), building trust through accurate tracking and stock integrity (BG-003), and enabling management dashboards (BG-005). The schema is normalized to guarantee data integrity (NFR-006) with purpose-built indexes for high-frequency queries (NFR-001)."
+      }
+    },
+    {
+      "type": "erd",
+      "entities": [
+        {
+          "name": "User",
+          "code": "ENT-001",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "phone", "type": "string" },
+            { "name": "email", "type": "string" },
+            { "name": "role", "type": "enum" },
+            { "name": "password_hash", "type": "string" },
+            { "name": "created_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Address",
+          "code": "ENT-002",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "line1", "type": "string" },
+            { "name": "city", "type": "string" },
+            { "name": "geo", "type": "point" },
+            { "name": "is_default", "type": "boolean" }
+          ]
+        },
+        {
+          "name": "Category",
+          "code": "ENT-003",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "parent_id", "type": "uuid", "key": "FK" },
+            { "name": "name_ar", "type": "string" },
+            { "name": "name_en", "type": "string" },
+            { "name": "slug", "type": "string" }
+          ]
+        },
+        {
+          "name": "Product",
+          "code": "ENT-004",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "category_id", "type": "uuid", "key": "FK" },
+            { "name": "name", "type": "string" },
+            { "name": "type", "type": "enum" },
+            { "name": "warranty_months", "type": "int" },
+            { "name": "pricing_mode", "type": "enum" }
+          ]
+        },
+        {
+          "name": "ProductVariant",
+          "code": "ENT-005",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "product_id", "type": "uuid", "key": "FK" },
+            { "name": "sku", "type": "string" },
+            { "name": "price", "type": "decimal" },
+            { "name": "attributes", "type": "jsonb" }
+          ]
+        },
+        {
+          "name": "StockMovement",
+          "code": "ENT-006",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "variant_id", "type": "uuid", "key": "FK" },
+            { "name": "branch_id", "type": "uuid", "key": "FK" },
+            { "name": "type", "type": "enum" },
+            { "name": "qty", "type": "int" },
+            { "name": "serial_no", "type": "string" },
+            { "name": "created_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Order",
+          "code": "ENT-007",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "address_id", "type": "uuid", "key": "FK" },
+            { "name": "status", "type": "enum" },
+            { "name": "total", "type": "decimal" },
+            { "name": "coupon_id", "type": "uuid", "key": "FK" },
+            { "name": "created_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "OrderItem",
+          "code": "ENT-008",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "order_id", "type": "uuid", "key": "FK" },
+            { "name": "variant_id", "type": "uuid", "key": "FK" },
+            { "name": "qty", "type": "int" },
+            { "name": "unit_price", "type": "decimal" }
+          ]
+        },
+        {
+          "name": "Payment",
+          "code": "ENT-009",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "order_id", "type": "uuid", "key": "FK" },
+            { "name": "method", "type": "enum" },
+            { "name": "status", "type": "enum" },
+            { "name": "amount", "type": "decimal" },
+            { "name": "gateway_ref", "type": "string" }
+          ]
+        },
+        {
+          "name": "Delivery",
+          "code": "ENT-010",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "order_id", "type": "uuid", "key": "FK" },
+            { "name": "courier_id", "type": "uuid", "key": "FK" },
+            { "name": "status", "type": "enum" },
+            { "name": "pod_url", "type": "string" },
+            { "name": "delivered_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "ServiceBooking",
+          "code": "ENT-011",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "technician_id", "type": "uuid", "key": "FK" },
+            { "name": "scheduled_at", "type": "timestamptz" },
+            { "name": "status", "type": "enum" }
+          ]
+        },
+        {
+          "name": "IoTDevice",
+          "code": "ENT-012",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "serial_no", "type": "string" },
+            { "name": "device_type", "type": "enum" },
+            { "name": "status", "type": "enum" }
+          ]
+        },
+        {
+          "name": "TelemetryReading",
+          "code": "ENT-013",
+          "fields": [
+            { "name": "id", "type": "bigserial", "key": "PK" },
+            { "name": "device_id", "type": "uuid", "key": "FK" },
+            { "name": "metric", "type": "string" },
+            { "name": "value", "type": "double" },
+            { "name": "ts", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Alert",
+          "code": "ENT-014",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "device_id", "type": "uuid", "key": "FK" },
+            { "name": "ticket_id", "type": "uuid", "key": "FK" },
+            { "name": "severity", "type": "enum" },
+            { "name": "raised_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Ticket",
+          "code": "ENT-015",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "order_id", "type": "uuid", "key": "FK" },
+            { "name": "status", "type": "enum" },
+            { "name": "priority", "type": "enum" }
+          ]
+        },
+        {
+          "name": "Subscription",
+          "code": "ENT-016",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "plan", "type": "enum" },
+            { "name": "status", "type": "enum" },
+            { "name": "renews_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Coupon",
+          "code": "ENT-017",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "code", "type": "string" },
+            { "name": "discount_type", "type": "enum" },
+            { "name": "value", "type": "decimal" },
+            { "name": "expires_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "AuditLog",
+          "code": "ENT-018",
+          "fields": [
+            { "name": "id", "type": "bigserial", "key": "PK" },
+            { "name": "actor_id", "type": "uuid", "key": "FK" },
+            { "name": "entity", "type": "string" },
+            { "name": "action", "type": "string" },
+            { "name": "before_after", "type": "jsonb" },
+            { "name": "created_at", "type": "timestamptz" }
+          ]
+        },
+        {
+          "name": "Notification",
+          "code": "ENT-019",
+          "fields": [
+            { "name": "id", "type": "uuid", "key": "PK" },
+            { "name": "user_id", "type": "uuid", "key": "FK" },
+            { "name": "channel", "type": "enum" },
+            { "name": "payload", "type": "jsonb" },
+            { "name": "sent_at", "type": "timestamptz" }
+          ]
+        }
+      ],
+      "relationships": [
+        { "from": "User", "to": "Address", "label": { "ar": "يملك عناوين", "en": "has addresses" }, "cardinality": "1..*" },
+        { "from": "User", "to": "Order", "label": { "ar": "ينشئ طلبات", "en": "places orders" }, "cardinality": "1..*" },
+        { "from": "Order", "to": "OrderItem", "label": { "ar": "يحتوي بنوداً", "en": "contains items" }, "cardinality": "1..*" },
+        { "from": "Order", "to": "Payment", "label": { "ar": "له دفعة", "en": "has payment" }, "cardinality": "1..1" },
+        { "from": "Order", "to": "Delivery", "label": { "ar": "له توصيلة", "en": "has delivery" }, "cardinality": "1..1" },
+        { "from": "Product", "to": "ProductVariant", "label": { "ar": "له متغيرات", "en": "has variants" }, "cardinality": "1..*" },
+        { "from": "ProductVariant", "to": "StockMovement", "label": { "ar": "له حركات مخزون", "en": "has stock movements" }, "cardinality": "1..*" },
+        { "from": "User", "to": "IoTDevice", "label": { "ar": "يملك أجهزة", "en": "owns devices" }, "cardinality": "1..*" },
+        { "from": "IoTDevice", "to": "TelemetryReading", "label": { "ar": "يولّد قياسات", "en": "generates readings" }, "cardinality": "1..*" },
+        { "from": "IoTDevice", "to": "Alert", "label": { "ar": "يطلق تنبيهات", "en": "raises alerts" }, "cardinality": "1..*" },
+        { "from": "User", "to": "Ticket", "label": { "ar": "يفتح تذاكر", "en": "opens tickets" }, "cardinality": "1..*" },
+        { "from": "Alert", "to": "Ticket", "label": { "ar": "يولّد تذكرة صيانة", "en": "generates maintenance ticket" }, "cardinality": "1..1" },
+        { "from": "Category", "to": "Category", "label": { "ar": "فئة أب (ذاتية)", "en": "self parent" }, "cardinality": "1..*" }
+      ],
+      "caption": {
+        "ar": "مخطط العلاقات بين الكيانات (ENT-001 حتى ENT-019). أسماء الكيانات والحقول بالإنجليزية فقط. المفاتيح الأساسية PK والأجنبية FK موضّحة على مستوى الحقل.",
+        "en": "Entity-relationship diagram (ENT-001 through ENT-019). Entity and field names are in English only. Primary keys (PK) and foreign keys (FK) are annotated at field level."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الكيانات الأساسية",
+        "en": "Core Entities"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الكيان", "en": "Entity" },
+        { "ar": "الرمز", "en": "Code" },
+        { "ar": "الغرض", "en": "Purpose" },
+        { "ar": "الحقول الرئيسية", "en": "Key Fields" }
+      ],
+      "rows": [
+        [
+          { "ar": "User", "en": "User" },
+          { "ar": "ENT-001", "en": "ENT-001" },
+          { "ar": "حساب موحّد للعملاء والموظفين حسب الدور (RBAC).", "en": "Unified account for customers and staff by role (RBAC)." },
+          { "ar": "id (PK)، phone، role، password_hash", "en": "id (PK), phone, role, password_hash" }
+        ],
+        [
+          { "ar": "Product", "en": "Product" },
+          { "ar": "ENT-004", "en": "ENT-004" },
+          { "ar": "المنتج التجاري (متجدد/غير متجدد/ذكي/خدمة) مع الضمان ووضع التسعير.", "en": "Commercial product (renewable/non-renewable/smart/service) with warranty and pricing mode." },
+          { "ar": "id (PK)، category_id (FK)، pricing_mode", "en": "id (PK), category_id (FK), pricing_mode" }
+        ],
+        [
+          { "ar": "ProductVariant", "en": "ProductVariant" },
+          { "ar": "ENT-005", "en": "ENT-005" },
+          { "ar": "متغيّر قابل للبيع يحمل SKU والسعر والخصائص.", "en": "Sellable variant carrying SKU, price, and attributes." },
+          { "ar": "id (PK)، product_id (FK)، sku، price", "en": "id (PK), product_id (FK), sku, price" }
+        ],
+        [
+          { "ar": "StockMovement", "en": "StockMovement" },
+          { "ar": "ENT-006", "en": "ENT-006" },
+          { "ar": "سجل حركات المخزون (استلام/حجز/بيع/تسوية) لكل فرع مع الأرقام التسلسلية.", "en": "Ledger of stock movements (receive/reserve/sell/adjust) per branch with serials." },
+          { "ar": "id (PK)، variant_id (FK)، type، qty، serial_no", "en": "id (PK), variant_id (FK), type, qty, serial_no" }
+        ],
+        [
+          { "ar": "Order", "en": "Order" },
+          { "ar": "ENT-007", "en": "ENT-007" },
+          { "ar": "رأس الطلب مع الحالة والإجمالي والكوبون المطبّق.", "en": "Order header with status, total, and applied coupon." },
+          { "ar": "id (PK)، user_id (FK)، status، total", "en": "id (PK), user_id (FK), status, total" }
+        ],
+        [
+          { "ar": "Payment", "en": "Payment" },
+          { "ar": "ENT-009", "en": "ENT-009" },
+          { "ar": "دفعة مرتبطة بالطلب (أونلاين/نقد/تحويل بنكي) مع مرجع البوابة؛ لا تُخزَّن بيانات البطاقة.", "en": "Order-linked payment (online/cash/bank transfer) with gateway reference; no card data stored." },
+          { "ar": "id (PK)، order_id (FK)، method، gateway_ref", "en": "id (PK), order_id (FK), method, gateway_ref" }
+        ],
+        [
+          { "ar": "IoTDevice", "en": "IoTDevice" },
+          { "ar": "ENT-012", "en": "ENT-012" },
+          { "ar": "جهاز إنترنت أشياء مرتبط بالعميل ومصدر لقياسات التتبّع.", "en": "IoT device linked to a customer and source of telemetry." },
+          { "ar": "id (PK)، user_id (FK)، serial_no، device_type", "en": "id (PK), user_id (FK), serial_no, device_type" }
+        ],
+        [
+          { "ar": "TelemetryReading", "en": "TelemetryReading" },
+          { "ar": "ENT-013", "en": "ENT-013" },
+          { "ar": "قراءة قياس زمنية عالية الحجم؛ تُخزَّن في مسار سلاسل زمنية منفصل.", "en": "High-volume time-series reading; stored in a separate time-series pipeline." },
+          { "ar": "id (PK)، device_id (FK)، metric، value، ts", "en": "id (PK), device_id (FK), metric, value, ts" }
+        ],
+        [
+          { "ar": "AuditLog", "en": "AuditLog" },
+          { "ar": "ENT-018", "en": "ENT-018" },
+          { "ar": "سجل تدقيق لكل تغيير حسّاس (سعر/مخزون/استرداد/صلاحيات).", "en": "Audit trail for every sensitive change (price/stock/refund/roles)." },
+          { "ar": "id (PK)، actor_id (FK)، entity، action، before_after", "en": "id (PK), actor_id (FK), entity, action, before_after" }
+        ]
+      ],
+      "caption": {
+        "ar": "أبرز الكيانات الأساسية وأغراضها وحقولها الرئيسية. القائمة الكاملة (ENT-001 حتى ENT-019) موثّقة في مخطط ERD أعلاه.",
+        "en": "Highlighted core entities with purpose and key fields. The full set (ENT-001 through ENT-019) is documented in the ERD above."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "قاعدة حجز المخزون",
+        "en": "Stock Reservation Rule"
+      },
+      "text": {
+        "ar": "عند تأكيد الطلب تُنشأ حركة حجز في StockMovement بنوع reserve ضمن معاملة ذرّية (transaction)، فلا يُباع أكثر من المتوفر (BR-001، NFR-006). يُحسب المتاح = مجموع الاستلام − (المحجوز + المباع). التسوية أو الإلغاء يعيد الكمية عبر حركة عكسية، ولا يُحذف أي سجل تاريخي.",
+        "en": "On order confirmation, a reserve-type movement is written to StockMovement inside an atomic transaction, so no more than available stock can be sold (BR-001, NFR-006). Available = sum(received) − (reserved + sold). Cancellation or return posts a reversing movement; no historical record is ever deleted."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الفهارس والأداء",
+        "en": "Indexes and Performance"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        { "ar": "فهرس فريد على ProductVariant.sku لضمان عدم التكرار وتسريع البحث عن المنتج والاستيراد المجمّع (FR-028).", "en": "Unique index on ProductVariant.sku to enforce uniqueness and speed up product lookup and bulk import (FR-028)." },
+        { "ar": "فهرس على Order.status (وعلى (user_id, created_at)) لتسريع لوحات العمليات وتاريخ الطلبات وتصفية سير الحالة (FR-029).", "en": "Index on Order.status (and on (user_id, created_at)) to accelerate operations dashboards, order history, and status-flow filtering (FR-029)." },
+        { "ar": "فهرس مركّب على TelemetryReading(device_id, ts) لدعم استعلامات النطاق الزمني لكل جهاز في لوحة إنترنت الأشياء (FR-026).", "en": "Composite index on TelemetryReading(device_id, ts) to support per-device time-range queries in the IoT dashboard (FR-026)." },
+        { "ar": "فهرس جزئي لتنبيهات نقص المخزون على المتغيّرات التي تحت حد إعادة الطلب لدعم BR-007 وتنبيهات المخزون المنخفض.", "en": "Partial index for low-stock alerts on variants below reorder threshold, supporting BR-007 and low-stock alerting." },
+        { "ar": "فهرس فريد على Payment.gateway_ref و Coupon.code لمنع الازدواجية والمطابقة المالية (FR-035).", "en": "Unique index on Payment.gateway_ref and Coupon.code to prevent duplication and support financial reconciliation (FR-035)." },
+        { "ar": "فهرس على StockMovement(variant_id, branch_id, created_at) لحساب الرصيد المتاح لكل فرع بسرعة.", "en": "Index on StockMovement(variant_id, branch_id, created_at) for fast per-branch available-balance computation." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "دورة حياة البيانات والاحتفاظ",
+        "en": "Data Lifecycle and Retention"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "فئة البيانات", "en": "Data Class" },
+        { "ar": "التخزين", "en": "Storage" },
+        { "ar": "مدة الاحتفاظ", "en": "Retention" },
+        { "ar": "السياسة", "en": "Policy" }
+      ],
+      "rows": [
+        [
+          { "ar": "قياسات إنترنت الأشياء الخام (TelemetryReading)", "en": "Raw IoT telemetry (TelemetryReading)" },
+          { "ar": "مسار سلاسل زمنية منفصل", "en": "Separate time-series pipeline" },
+          { "ar": "قصيرة الأجل (مثال 30–90 يوماً — افتراض)", "en": "Short-term (e.g. 30–90 days — Assumption)" },
+          { "ar": "تقسيم زمني (partitioning) وحذف تلقائي بعد التجميع (NFR-002).", "en": "Time partitioning and auto-purge after aggregation (NFR-002)." }
+        ],
+        [
+          { "ar": "قياسات مجمّعة (ساعي/يومي)", "en": "Aggregated readings (hourly/daily)" },
+          { "ar": "جداول تجميع / rollups", "en": "Rollup / aggregate tables" },
+          { "ar": "طويلة الأجل (12–24 شهراً — افتراض)", "en": "Long-term (12–24 months — Assumption)" },
+          { "ar": "تُغذّي لوحات التحليلات واتجاهات الاستهلاك (FR-033).", "en": "Feed analytics dashboards and consumption trends (FR-033)." }
+        ],
+        [
+          { "ar": "سجلات التدقيق (AuditLog)", "en": "Audit logs (AuditLog)" },
+          { "ar": "تخزين للقراءة فقط (append-only)", "en": "Append-only store" },
+          { "ar": "احتفاظ ممتد (مثال 12 شهراً+ — TBD)", "en": "Extended retention (e.g. 12 months+ — TBD)" },
+          { "ar": "غير قابلة للتعديل أو الحذف؛ للامتثال والتحقيق (SEC-006).", "en": "Immutable and non-deletable; for compliance and investigation (SEC-006)." }
+        ],
+        [
+          { "ar": "بيانات المعاملات (Order/Payment/Delivery)", "en": "Transactional data (Order/Payment/Delivery)" },
+          { "ar": "قاعدة البيانات التشغيلية", "en": "Operational database" },
+          { "ar": "دائمة مع أرشفة", "en": "Permanent with archival" },
+          { "ar": "نسخ احتياطي دوري (RPO 24س / RTO 4س — افتراض) (NFR-011).", "en": "Periodic backup (RPO 24h / RTO 4h — Assumption) (NFR-011)." }
+        ]
+      ],
+      "caption": {
+        "ar": "سياسة دورة حياة البيانات والاحتفاظ عبر فئات البيانات، بمرجعية NFR-002 (القابلية للتوسّع) و NFR-011 (النسخ الاحتياطي والاستعادة).",
+        "en": "Data lifecycle and retention policy across data classes, referencing NFR-002 (scalability) and NFR-011 (backup and recovery)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "حقول التدقيق القياسية",
+        "en": "Standard Audit Fields"
+      },
+      "text": {
+        "ar": "تحمل جميع الجداول التشغيلية حقول التدقيق: created_at و updated_at و actor (المُنشئ/المُعدِّل). أي تغيير حسّاس على السعر أو المخزون أو الصلاحيات أو الاسترداد يُسجَّل إضافياً في AuditLog مع لقطة قبل/بعد (SEC-006، BR-004، BR-008).",
+        "en": "All operational tables carry audit fields: created_at, updated_at, and actor (creator/modifier). Any sensitive change to price, stock, roles, or refunds is additionally recorded in AuditLog with a before/after snapshot (SEC-006, BR-004, BR-008)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tbd",
+      "title": {
+        "ar": "قرارات مؤجلة",
+        "en": "Pending Decisions"
+      },
+      "text": {
+        "ar": "نظام قاعدة البيانات (PostgreSQL أو MySQL) ومنصة السلاسل الزمنية لإنترنت الأشياء لم تُثبَّت بعد. مدد الاحتفاظ الفعلية ونسبة الإتاحة و RPO/RTO افتراضات مبدئية تخضع للتأكيد مع العميل. تُثبَّت هذه القرارات في مرحلة الاكتشاف (RM-001) وقبل تطوير مسار إنترنت الأشياء (RM-004).",
+        "en": "The database engine (PostgreSQL or MySQL) and the IoT time-series platform are not yet fixed. Actual retention windows, availability percentage, and RPO/RTO are working assumptions pending client confirmation. These decisions are locked during Discovery (RM-001) and before IoT development (RM-004)."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["architecture", "api", "srs"]
+    }
+  ]
+}

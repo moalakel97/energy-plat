@@ -1,0 +1,967 @@
+{
+  "slug": "brand",
+  "code": "BRAND",
+  "order": 16,
+  "category": "design",
+  "icon": "palette",
+  "title": {
+    "ar": "الهوية البصرية ونظام التصميم",
+    "en": "Brand Identity & Design System"
+  },
+  "subtitle": {
+    "ar": "العلامة تعبّر عن الموثوقية والتقنية والطاقة.",
+    "en": "A brand expressing reliability, technology, and energy."
+  },
+  "summary": {
+    "ar": "اتجاه الشعار، الألوان، الطباعة، الرموز، ونبرة الصوت.",
+    "en": "Logo direction, colors, typography, tokens, and tone of voice."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يُعرّف هذا المستند الهوية البصرية ونظام التصميم لمنصة Energy Shop، بحيث تتكامل تجربة تطبيق العميل (iOS و Android) ولوحة الإدارة (Admin Web Panel) تحت لغة بصرية واحدة تعبّر عن ثلاث قيم جوهرية: الموثوقية والتقنية والطاقة. النظام مبني على رموز تصميم (Design Tokens) قابلة لإعادة الاستخدام — ألوان، وطباعة، ومسافات، وأنصاف أقطار، ومكوّنات — تدعم الاتجاهين RTL/EN طبقًا لـ NFR-005 و NFR-010، ووضعي الإضاءة الفاتح والداكن، لتوحيد الظهور عبر جميع المنتجات وتسريع التطوير وضمان الاتساق.",
+        "en": "This document defines the brand identity and design system for the Energy Shop Platform, unifying the Customer Mobile App (iOS + Android) and the Admin Web Panel under a single visual language expressing three core values: reliability, technology, and energy. The system is built on reusable Design Tokens — colors, typography, spacing, radii, and components — supporting bilingual RTL/LTR per NFR-005 and NFR-010, plus light and dark modes, to guarantee consistency across products, accelerate delivery, and protect brand equity."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "القيمة والغرض من الهوية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "الهوية البصرية ليست تجميلًا فحسب، بل أداة تشغيلية تخدم أهداف العمل مباشرة: تعزيز ثقة العميل (BG-003) عبر مظهر احترافي متسق يوحي بالأمان والوضوح، ودعم قناة البيع الرقمية (BG-001) بواجهات جذّابة ترفع معدل التحويل من التصفح إلى الشراء، وتمكين لوحات الإدارة (BG-005) بنظام مكوّنات موحّد يسرّع البناء ويقلّل الأخطاء. نظام الرموز (Tokens) يقلّل الديون التقنية ويدعم قابلية الصيانة والنمطية (NFR-007).",
+        "en": "Brand identity is an operational asset, not mere decoration. It directly serves business goals: reinforcing customer trust (BG-003) through a consistent, professional appearance that signals safety and clarity; supporting the digital sales channel (BG-001) with compelling interfaces that lift the browse-to-purchase conversion rate; and enabling management dashboards (BG-005) with a unified component library that speeds delivery and reduces defects. A token-based system lowers technical debt and reinforces maintainability and modularity (NFR-007)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "اتجاه الشعار",
+        "en": "Logo Direction"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "المفهوم البصري للشعار",
+        "en": "Logo Visual Concept"
+      },
+      "text": {
+        "ar": "الاتجاه المقترح: رمز يجمع بين ومضة الطاقة (bolt) والورقة/الاستدامة داخل شكل هندسي متوازن يوحي بالثبات والموثوقية، مع نمط لفظي (wordmark) بخط هندسي واضح ثنائي اللغة. يجب أن يعمل الشعار على ثلاثة مستويات: النسخة الكاملة (رمز + اسم)، الأيقونة المفردة (App Icon لمتجري iOS/Android)، والنسخة أحادية اللون. المساحة الآمنة (clear space) لا تقل عن ارتفاع الرمز ÷ 2، والحد الأدنى للحجم 24px للأيقونة الرقمية. الاختيار النهائي بين مفهومين يُعتمد في مرحلة RM-002 (UX/UI Design).",
+        "en": "Proposed direction: a mark uniting an energy bolt with a leaf/sustainability motif inside a balanced geometric form conveying stability and reliability, paired with a clear geometric bilingual wordmark. The logo must work at three levels: full lockup (mark + name), standalone icon (App Icon for iOS/Android stores), and single-color version. Minimum clear space equals mark height ÷ 2; minimum digital icon size is 24px. Final selection between two concepts is approved during RM-002 (UX/UI Design)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض بشأن أصول العلامة",
+        "en": "Brand Assets Assumption"
+      },
+      "text": {
+        "ar": "يفترض هذا المستند أن العميل يزوّدنا باسم المتجر النهائي وأي أصول موجودة (شعار سابق، ألوان مفضّلة) إن وُجدت. في حال عدم توفّرها، يُبنى الشعار من الصفر ضمن مرحلة التصميم RM-002 على أساس الاتجاه المذكور أعلاه.",
+        "en": "This document assumes the client provides the final shop name and any existing assets (prior logo, preferred colors) if available. If none exist, the logo is built from scratch during design phase RM-002 based on the direction above."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نظام الألوان",
+        "en": "Color System"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "لوحة الألوان مبنية على أربعة ألوان أساسية يعبّر كلٌّ منها عن قيمة من قيم العلامة. جميع الأزواج اللونية (نص/خلفية) يجب أن تحقق الحد الأدنى لتباين WCAG AA (4.5:1 للنص العادي) دعمًا لإمكانية الوصول (NFR-005). تُستخدم القيم الست عشرية (HEX) التالية كمصدر واحد للحقيقة عبر التطبيق ولوحة الإدارة.",
+        "en": "The palette is built on four primary colors, each expressing a brand value. Every text/background pairing must meet the minimum WCAG AA contrast ratio (4.5:1 for normal text) to support accessibility (NFR-005). The following HEX values serve as the single source of truth across the mobile app and the admin panel."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 4,
+      "items": [
+        {
+          "title": {
+            "ar": "الكحلي — الموثوقية",
+            "en": "Navy — Trust"
+          },
+          "text": {
+            "ar": "#0B1F33 — اللون الأساسي للعلامة. يُستخدم للأشرطة العلوية، والعناوين الرئيسية، ونصوص العرض، والخلفيات الداكنة. يعبّر عن الأمان والاحترافية والثبات المؤسسي.",
+            "en": "#0B1F33 — the brand's anchor. Used for top bars, primary headings, display text, and dark surfaces. Conveys safety, professionalism, and institutional stability."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "Primary"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "الأزرق — التقنية",
+            "en": "Blue — Technology"
+          },
+          "text": {
+            "ar": "#2563EB — لون الإجراء (Action). يُستخدم للأزرار الأساسية، والروابط، وحالات التركيز (focus)، ومؤشرات التفاعل. يعبّر عن الابتكار والذكاء الرقمي و IoT.",
+            "en": "#2563EB — the action color. Used for primary buttons, links, focus states, and interactive indicators. Conveys innovation, digital intelligence, and IoT."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "إجراء",
+              "en": "Action"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "الأخضر — المتجدّدة",
+            "en": "Green — Renewable"
+          },
+          "text": {
+            "ar": "#2A9D8F الأساسي و #16A34A للنجاح. يُستخدم لمنتجات الطاقة المتجددة، وشارات التوفّر في المخزون، وحالات النجاح والتأكيد. يعبّر عن الاستدامة والطاقة النظيفة.",
+            "en": "#2A9D8F primary and #16A34A for success. Used for renewable-energy products, in-stock badges, and success/confirmation states. Conveys sustainability and clean energy."
+          },
+          "icon": "sparkles",
+          "badge": {
+            "label": {
+              "ar": "نجاح",
+              "en": "Success"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "الكهرماني — الطاقة",
+            "en": "Amber — Energy"
+          },
+          "text": {
+            "ar": "#EF8A17 — لون التنبيه والتمييز. يُستخدم للعروض، وشارات المخزون المنخفض، والتنبيهات التحذيرية غير الحرجة (low-stock, warning). يعبّر عن الحيوية والطاقة والحركة.",
+            "en": "#EF8A17 — the accent and alert color. Used for offers, low-stock badges, and non-critical warning states. Conveys vitality, energy, and momentum."
+          },
+          "icon": "bolt",
+          "badge": {
+            "label": {
+              "ar": "تمييز",
+              "en": "Accent"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الدور اللوني (Token)",
+          "en": "Color Role (Token)"
+        },
+        {
+          "ar": "القيمة HEX",
+          "en": "HEX Value"
+        },
+        {
+          "ar": "الاستخدام",
+          "en": "Usage"
+        },
+        {
+          "ar": "ملاحظة الوصول",
+          "en": "Accessibility Note"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "color.primary (Navy)",
+            "en": "color.primary (Navy)"
+          },
+          {
+            "ar": "#0B1F33",
+            "en": "#0B1F33"
+          },
+          {
+            "ar": "الأشرطة، العناوين، النص على خلفية فاتحة",
+            "en": "Bars, headings, text on light surfaces"
+          },
+          {
+            "ar": "نص أبيض عليه يحقق AAA",
+            "en": "White text on it passes AAA"
+          }
+        ],
+        [
+          {
+            "ar": "color.action (Blue)",
+            "en": "color.action (Blue)"
+          },
+          {
+            "ar": "#2563EB",
+            "en": "#2563EB"
+          },
+          {
+            "ar": "الأزرار الأساسية، الروابط، التركيز",
+            "en": "Primary buttons, links, focus"
+          },
+          {
+            "ar": "نص أبيض عليه يحقق AA",
+            "en": "White text on it passes AA"
+          }
+        ],
+        [
+          {
+            "ar": "color.renewable (Teal)",
+            "en": "color.renewable (Teal)"
+          },
+          {
+            "ar": "#2A9D8F",
+            "en": "#2A9D8F"
+          },
+          {
+            "ar": "تصنيف الطاقة المتجددة، وسوم",
+            "en": "Renewable category, tags"
+          },
+          {
+            "ar": "يفضّل للأسطح والوسوم لا النص الدقيق",
+            "en": "Prefer surfaces/tags over fine text"
+          }
+        ],
+        [
+          {
+            "ar": "color.success (Green)",
+            "en": "color.success (Green)"
+          },
+          {
+            "ar": "#16A34A",
+            "en": "#16A34A"
+          },
+          {
+            "ar": "متوفّر بالمخزون، نجاح، تأكيد",
+            "en": "In-stock, success, confirmation"
+          },
+          {
+            "ar": "يقترن بأيقونة لا باللون وحده",
+            "en": "Pair with icon, not color alone"
+          }
+        ],
+        [
+          {
+            "ar": "color.energy (Amber)",
+            "en": "color.energy (Amber)"
+          },
+          {
+            "ar": "#EF8A17",
+            "en": "#EF8A17"
+          },
+          {
+            "ar": "عروض، مخزون منخفض، تحذير",
+            "en": "Offers, low-stock, warning"
+          },
+          {
+            "ar": "نص داكن #0B1F33 عليه للتباين",
+            "en": "Use dark #0B1F33 text on it"
+          }
+        ],
+        [
+          {
+            "ar": "color.danger",
+            "en": "color.danger"
+          },
+          {
+            "ar": "#DC2626",
+            "en": "#DC2626"
+          },
+          {
+            "ar": "أخطاء، نفاد المخزون، إلغاء، تنبيه IoT حرج",
+            "en": "Errors, out-of-stock, cancel, critical IoT alert"
+          },
+          {
+            "ar": "لا يُستخدم مع الأخضر بلا نص/أيقونة",
+            "en": "Never with green sans text/icon"
+          }
+        ],
+        [
+          {
+            "ar": "color.neutral (Slate)",
+            "en": "color.neutral (Slate)"
+          },
+          {
+            "ar": "#64748B",
+            "en": "#64748B"
+          },
+          {
+            "ar": "نص ثانوي، حدود، عناصر معطّلة",
+            "en": "Secondary text, borders, disabled"
+          },
+          {
+            "ar": "درجات 50–900 للوضعين الفاتح/الداكن",
+            "en": "Scale 50–900 for light/dark modes"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "خريطة الأدوار اللونية (Semantic Color Tokens) — مصدر واحد للحقيقة عبر المنتجات.",
+        "en": "Semantic color token map — a single source of truth across products."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "الوضع الداكن (Dark Mode)",
+        "en": "Dark Mode"
+      },
+      "text": {
+        "ar": "يدعم النظام الوضعين الفاتح والداكن عبر رموز دلالية (semantic tokens) لا قيم ثابتة. في الوضع الداكن يصبح color.primary خلفية داكنة عميقة (مشتقة من #0B1F33) مع رفع درجات الأزرق والأخضر قليلًا لضمان التباين. يظل الكهرماني #EF8A17 لون التمييز مع مراقبة التباين على الأسطح الداكنة.",
+        "en": "The system supports light and dark modes through semantic tokens rather than fixed values. In dark mode, color.primary becomes a deep dark surface (derived from #0B1F33), with blue and green slightly lightened to preserve contrast. Amber #EF8A17 remains the accent, with contrast monitored on dark surfaces."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الطباعة",
+        "en": "Typography"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تعتمد المنصة نظام خطوط ثنائي اللغة يوازن بين وضوح العربية (RTL) والإنجليزية (LTR). للعربية: Cairo كخط أساسي مع Tajawal كبديل، وكلاهما هندسي واضح يقرأ جيدًا على الشاشات الصغيرة. للإنجليزية والأرقام والمعرّفات التقنية: Inter. مقياس الأحجام (Type Scale) موحّد عبر التطبيق ولوحة الإدارة لضمان الاتساق (NFR-005/NFR-010).",
+        "en": "The platform adopts a bilingual type system balancing Arabic (RTL) legibility with English (LTR). Arabic: Cairo as primary with Tajawal as fallback — both geometric, clear, and readable on small screens. English, numerals, and technical identifiers: Inter. A unified type scale spans the mobile app and admin panel to ensure consistency (NFR-005/NFR-010)."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المستوى (Token)",
+          "en": "Level (Token)"
+        },
+        {
+          "ar": "الخط العربي",
+          "en": "Arabic Font"
+        },
+        {
+          "ar": "الخط الإنجليزي",
+          "en": "English Font"
+        },
+        {
+          "ar": "الحجم / الوزن",
+          "en": "Size / Weight"
+        },
+        {
+          "ar": "الاستخدام",
+          "en": "Usage"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "text.display",
+            "en": "text.display"
+          },
+          {
+            "ar": "Cairo",
+            "en": "Cairo"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "32px / 700",
+            "en": "32px / 700"
+          },
+          {
+            "ar": "شاشات العرض والبطل (Hero)",
+            "en": "Hero and splash displays"
+          }
+        ],
+        [
+          {
+            "ar": "text.h1",
+            "en": "text.h1"
+          },
+          {
+            "ar": "Cairo",
+            "en": "Cairo"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "24px / 700",
+            "en": "24px / 700"
+          },
+          {
+            "ar": "عناوين الصفحات الرئيسية",
+            "en": "Primary page titles"
+          }
+        ],
+        [
+          {
+            "ar": "text.h2",
+            "en": "text.h2"
+          },
+          {
+            "ar": "Cairo",
+            "en": "Cairo"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "20px / 600",
+            "en": "20px / 600"
+          },
+          {
+            "ar": "عناوين الأقسام",
+            "en": "Section headings"
+          }
+        ],
+        [
+          {
+            "ar": "text.body",
+            "en": "text.body"
+          },
+          {
+            "ar": "Tajawal",
+            "en": "Tajawal"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "16px / 400",
+            "en": "16px / 400"
+          },
+          {
+            "ar": "النص الأساسي والفقرات",
+            "en": "Body copy and paragraphs"
+          }
+        ],
+        [
+          {
+            "ar": "text.label",
+            "en": "text.label"
+          },
+          {
+            "ar": "Tajawal",
+            "en": "Tajawal"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "14px / 500",
+            "en": "14px / 500"
+          },
+          {
+            "ar": "تسميات الأزرار والحقول والشارات",
+            "en": "Button, field, and badge labels"
+          }
+        ],
+        [
+          {
+            "ar": "text.caption",
+            "en": "text.caption"
+          },
+          {
+            "ar": "Tajawal",
+            "en": "Tajawal"
+          },
+          {
+            "ar": "Inter",
+            "en": "Inter"
+          },
+          {
+            "ar": "12px / 400",
+            "en": "12px / 400"
+          },
+          {
+            "ar": "التلميحات، الطوابع الزمنية، الملاحظات",
+            "en": "Hints, timestamps, notes"
+          }
+        ],
+        [
+          {
+            "ar": "text.mono",
+            "en": "text.mono"
+          },
+          {
+            "ar": "Inter / monospace",
+            "en": "Inter / monospace"
+          },
+          {
+            "ar": "monospace",
+            "en": "monospace"
+          },
+          {
+            "ar": "13px / 500",
+            "en": "13px / 500"
+          },
+          {
+            "ar": "المعرّفات: SKU، Serial، /api/v1/*",
+            "en": "Identifiers: SKU, Serial, /api/v1/*"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "مقياس الطباعة الثنائي اللغة (Type Scale) — Cairo/Tajawal للعربية، Inter للإنجليزية والأرقام.",
+        "en": "Bilingual type scale — Cairo/Tajawal for Arabic, Inter for English and numerals."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رموز المسافات وأنصاف الأقطار",
+        "en": "Spacing & Radius Tokens"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الرمز (Token)",
+          "en": "Token"
+        },
+        {
+          "ar": "القيمة",
+          "en": "Value"
+        },
+        {
+          "ar": "التطبيق",
+          "en": "Application"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "space.xs",
+            "en": "space.xs"
+          },
+          {
+            "ar": "4px",
+            "en": "4px"
+          },
+          {
+            "ar": "فراغ بين الأيقونة والنص",
+            "en": "Icon-to-text gap"
+          }
+        ],
+        [
+          {
+            "ar": "space.sm",
+            "en": "space.sm"
+          },
+          {
+            "ar": "8px",
+            "en": "8px"
+          },
+          {
+            "ar": "حشو داخلي للشارات والوسوم",
+            "en": "Badge/tag inner padding"
+          }
+        ],
+        [
+          {
+            "ar": "space.md",
+            "en": "space.md"
+          },
+          {
+            "ar": "16px",
+            "en": "16px"
+          },
+          {
+            "ar": "حشو البطاقات وهوامش الحقول",
+            "en": "Card padding and field margins"
+          }
+        ],
+        [
+          {
+            "ar": "space.lg",
+            "en": "space.lg"
+          },
+          {
+            "ar": "24px",
+            "en": "24px"
+          },
+          {
+            "ar": "فواصل بين الأقسام",
+            "en": "Section separation"
+          }
+        ],
+        [
+          {
+            "ar": "space.xl",
+            "en": "space.xl"
+          },
+          {
+            "ar": "32px",
+            "en": "32px"
+          },
+          {
+            "ar": "هوامش الشاشة والحاويات",
+            "en": "Screen and container margins"
+          }
+        ],
+        [
+          {
+            "ar": "radius.sm",
+            "en": "radius.sm"
+          },
+          {
+            "ar": "6px",
+            "en": "6px"
+          },
+          {
+            "ar": "الحقول، الشارات، الوسوم",
+            "en": "Fields, badges, tags"
+          }
+        ],
+        [
+          {
+            "ar": "radius.md",
+            "en": "radius.md"
+          },
+          {
+            "ar": "12px",
+            "en": "12px"
+          },
+          {
+            "ar": "الأزرار والبطاقات",
+            "en": "Buttons and cards"
+          }
+        ],
+        [
+          {
+            "ar": "radius.lg",
+            "en": "radius.lg"
+          },
+          {
+            "ar": "20px",
+            "en": "20px"
+          },
+          {
+            "ar": "الصفائح السفلية (Bottom Sheets) والنوافذ",
+            "en": "Bottom sheets and modals"
+          }
+        ],
+        [
+          {
+            "ar": "radius.full",
+            "en": "radius.full"
+          },
+          {
+            "ar": "9999px",
+            "en": "9999px"
+          },
+          {
+            "ar": "الأزرار الدائرية، الصور الرمزية، مؤشرات الحالة",
+            "en": "Pill buttons, avatars, status dots"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "رموز المسافات وأنصاف الأقطار مبنية على شبكة 4px لضمان إيقاع بصري متسق.",
+        "en": "Spacing and radius tokens built on a 4px grid for consistent visual rhythm."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رموز المكوّنات",
+        "en": "Component Tokens"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "الأزرار (Buttons): أساسي (Blue #2563EB نص أبيض)، ثانوي (حدود Navy نص Navy)، خطر (Danger #DC2626)، نص فقط (Ghost)؛ radius.md، ارتفاع 44px كحد أدنى للمس، حالات hover/pressed/disabled/loading.",
+          "en": "Buttons: primary (Blue #2563EB, white text), secondary (Navy border, Navy text), danger (#DC2626), ghost (text-only); radius.md, 44px minimum touch target, hover/pressed/disabled/loading states."
+        },
+        {
+          "ar": "البطاقات (Cards): خلفية سطح (surface)، حشو space.md، radius.md، ظل خفيف (elevation-1)؛ تُستخدم لبطاقات المنتج، الطلب، الجهاز IoT، وتذكرة الدعم.",
+          "en": "Cards: surface background, space.md padding, radius.md, subtle shadow (elevation-1); used for product, order, IoT device, and support ticket cards."
+        },
+        {
+          "ar": "الشارات (Badges): متوفّر (Green)، مخزون منخفض (Amber)، نفاد/غير متوفّر (Danger)، طلب مسبق/عرض سعر فقط (Neutral/Blue)؛ radius.full، text.caption — تعكس مباشرة FR-009 وحالات التوفّر.",
+          "en": "Badges: in-stock (Green), low-stock (Amber), out-of-stock (Danger), preorder/quote-only (Neutral/Blue); radius.full, text.caption — directly reflect FR-009 availability states."
+        },
+        {
+          "ar": "الجداول (Tables): تُستخدم في لوحة الإدارة للطلبات والمخزون والتقارير؛ صفوف متناوبة، رأس ثابت (sticky header)، محاذاة الأرقام يمينًا في LTR، ودعم كامل لـ RTL.",
+          "en": "Tables: used in the admin panel for orders, inventory, and reports; zebra rows, sticky header, right-aligned numerals in LTR, full RTL support."
+        },
+        {
+          "ar": "ألوان الحالة (Status Colors): مُنجز/مؤكّد (Green)، قيد التنفيذ (Blue)، بانتظار/معلّق دفع (Amber)، ملغى/مرفوض (Danger)، مسودّة (Neutral) — تُطبّق على حالات الطلب (FR-029) والدفع (BR-012) وتذاكر الدعم.",
+          "en": "Status colors: done/confirmed (Green), in-progress (Blue), pending/payment-pending (Amber), cancelled/rejected (Danger), draft (Neutral) — applied to order states (FR-029), payments (BR-012), and support tickets."
+        },
+        {
+          "ar": "الحقول والنماذج (Inputs): radius.sm، حالة تركيز بحلقة Blue، رسائل خطأ بلون Danger مع أيقونة ونص (لا لون وحده)، دعم إدخال OTP والعناوين والبحث.",
+          "en": "Inputs/forms: radius.sm, Blue focus ring, Danger error messages with icon plus text (never color alone), supporting OTP, address, and search entry."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نبرة الصوت",
+        "en": "Tone of Voice"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "واضح وموجز",
+            "en": "Clear & Concise"
+          },
+          "text": {
+            "ar": "لغة مباشرة خالية من المصطلحات الغامضة. أخبِر العميل بما يحدث الآن وما الخطوة التالية — خاصة في تتبّع الطلب (FR-016)، وحالة الدفع (BR-012)، وتنبيهات المخزون.",
+            "en": "Direct language, free of jargon. Tell the customer what is happening now and what comes next — especially in order tracking (FR-016), payment status (BR-012), and stock alerts."
+          },
+          "icon": "check",
+          "badge": {
+            "label": {
+              "ar": "مبدأ",
+              "en": "Principle"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "موثوق ومطمئن",
+            "en": "Reliable & Reassuring"
+          },
+          "text": {
+            "ar": "نبرة تبعث على الثقة (BG-003)، خصوصًا حول الأمان والدفع والضمان. تجنّب المبالغة؛ قدّم حقائق دقيقة (توفّر، رسوم، مواعيد تسليم) وتعامل مع الأخطاء بلطف وحلول واضحة.",
+            "en": "A tone that builds trust (BG-003), especially around safety, payments, and warranty. Avoid hype; state precise facts (availability, fees, delivery windows) and handle errors gracefully with clear resolutions."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "مبدأ",
+              "en": "Principle"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "احترافي وودّي",
+            "en": "Professional & Warm"
+          },
+          "text": {
+            "ar": "عربية خليجية مهنية محترمة دون تكلّف، وإنجليزية استشارية واضحة. لهجة موحّدة عبر التطبيق والإشعارات (FR-022) والدعم (FR-021) تحترم ثقافة السوق في MENA/الخليج.",
+            "en": "Respectful, professional Gulf Arabic without stiffness, and clear consulting-grade English. A unified voice across the app, notifications (FR-022), and support (FR-021) that respects MENA/Gulf market culture."
+          },
+          "icon": "headset",
+          "badge": {
+            "label": {
+              "ar": "مبدأ",
+              "en": "Principle"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "افعل ولا تفعل",
+        "en": "Do & Don't"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الموضوع",
+          "en": "Topic"
+        },
+        {
+          "ar": "افعل",
+          "en": "Do"
+        },
+        {
+          "ar": "لا تفعل",
+          "en": "Don't"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "الألوان",
+            "en": "Color"
+          },
+          {
+            "ar": "استخدم الرموز الدلالية (semantic tokens) وحقّق تباين WCAG AA.",
+            "en": "Use semantic tokens and meet WCAG AA contrast."
+          },
+          {
+            "ar": "لا تدخل قيم HEX يدويًا أو تنقل المعنى باللون وحده.",
+            "en": "Don't hard-code HEX values or convey meaning by color alone."
+          }
+        ],
+        [
+          {
+            "ar": "الطباعة",
+            "en": "Typography"
+          },
+          {
+            "ar": "التزم بمقياس الأحجام و Cairo/Tajawal للعربية و Inter للإنجليزية.",
+            "en": "Follow the type scale; Cairo/Tajawal for Arabic, Inter for English."
+          },
+          {
+            "ar": "لا تخلط خطوطًا خارج النظام أو تستخدم أكثر من وزنين في المكوّن الواحد.",
+            "en": "Don't mix off-system fonts or use more than two weights per component."
+          }
+        ],
+        [
+          {
+            "ar": "الاتجاه RTL/LTR",
+            "en": "RTL/LTR"
+          },
+          {
+            "ar": "اعكس التخطيط والأيقونات الاتجاهية في RTL، وأبقِ المعرّفات التقنية LTR.",
+            "en": "Mirror layout and directional icons in RTL; keep technical identifiers LTR."
+          },
+          {
+            "ar": "لا تعكس الأرقام أو الشعارات أو مسارات /api/v1/* أو رموز SKU.",
+            "en": "Don't mirror numerals, logos, /api/v1/* paths, or SKU codes."
+          }
+        ],
+        [
+          {
+            "ar": "الشعار",
+            "en": "Logo"
+          },
+          {
+            "ar": "احترم المساحة الآمنة والحد الأدنى للحجم واستخدم النسخة أحادية اللون عند الحاجة.",
+            "en": "Respect clear space, minimum size, and use the mono version when needed."
+          },
+          {
+            "ar": "لا تمطّط الشعار أو تدوّره أو تضعه على خلفية منخفضة التباين.",
+            "en": "Don't stretch, rotate, or place the logo on low-contrast backgrounds."
+          }
+        ],
+        [
+          {
+            "ar": "المكوّنات",
+            "en": "Components"
+          },
+          {
+            "ar": "أعد استخدام مكوّنات النظام وحافظ على 44px كحد أدنى للمس.",
+            "en": "Reuse system components; keep a 44px minimum touch target."
+          },
+          {
+            "ar": "لا تبنِ مكوّنات موازية أو تتجاوز رموز المسافات والأنصاف.",
+            "en": "Don't build parallel components or override spacing/radius tokens."
+          }
+        ],
+        [
+          {
+            "ar": "نبرة الصوت",
+            "en": "Tone"
+          },
+          {
+            "ar": "اكتب بوضوح واحترام وقدّم الخطوة التالية للمستخدم.",
+            "en": "Write clearly and respectfully; give the user a next step."
+          },
+          {
+            "ar": "لا تستخدم مصطلحات تقنية غامضة أو نبرة مبالغة في التسويق.",
+            "en": "Don't use opaque jargon or an over-hyped marketing tone."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "قواعد الاستخدام السريعة لحماية اتساق العلامة عبر الفرق والمراحل.",
+        "en": "Quick usage rules to protect brand consistency across teams and phases."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة التحقق من جاهزية نظام التصميم",
+        "en": "Design System Readiness Checklist"
+      },
+      "items": [
+        {
+          "ar": "اعتماد الشعار النهائي بمستوياته الثلاثة (كامل، أيقونة، أحادي اللون).",
+          "en": "Final logo approved at three levels (full, icon, single-color)."
+        },
+        {
+          "ar": "توثيق جميع الرموز الدلالية للألوان مع فحص تباين WCAG AA.",
+          "en": "All semantic color tokens documented with WCAG AA contrast checks."
+        },
+        {
+          "ar": "تركيب خطوط Cairo/Tajawal/Inter مع مقياس الأحجام في التطبيق ولوحة الإدارة.",
+          "en": "Cairo/Tajawal/Inter installed with the type scale in app and admin panel."
+        },
+        {
+          "ar": "التحقق من عمل النظام في الوضعين الفاتح والداكن واتجاهي RTL/LTR.",
+          "en": "System verified in light/dark modes and RTL/LTR directions."
+        },
+        {
+          "ar": "مكتبة مكوّنات موحّدة (أزرار، بطاقات، شارات، جداول، حقول) بحالاتها.",
+          "en": "Unified component library (buttons, cards, badges, tables, inputs) with states."
+        },
+        {
+          "ar": "دليل نبرة الصوت وقواعد افعل/لا تفعل معتمد ومتاح للفرق.",
+          "en": "Tone-of-voice guide and Do/Don't rules approved and available to teams."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tbd",
+      "title": {
+        "ar": "قيد التأكيد",
+        "en": "To Be Confirmed"
+      },
+      "text": {
+        "ar": "الاسم التجاري النهائي والاختيار بين مفهومي الشعار قيد التأكيد مع العميل في مرحلة RM-002. أوزان/تراخيص الخطوط النهائية وأي أصول علامة موجودة تُؤكَّد قبل بدء تطوير الواجهات في RM-003.",
+        "en": "The final trade name and the choice between the two logo concepts are TBD with the client in RM-002. Final font weights/licenses and any existing brand assets are confirmed before UI development begins in RM-003."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["ui-ux-guide", "wireframes", "prototype"]
+    }
+  ]
+}

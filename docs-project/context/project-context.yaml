@@ -1,0 +1,96 @@
+// project-context.yaml — Project Knowledge Base (structured)
+// Maturity mode: Specification mode (client provided a detailed brief document).
+project:
+  client_name: "Personal Energy Shop (owner-operated retail business)"
+  project_name: "Energy Shop Platform"
+  document_version: "1.0"
+  date: "2026-07"
+  maturity_mode: "specification"
+  package_type: "full-enterprise-specification"
+  primary_audience: ["executives", "product-owner", "operations", "developers", "qa"]
+  languages: { primary: "ar", secondary: "en" }
+  assumption_policy: "Unconfirmed items tagged Assumption / TBD / Open Question; never presented as confirmed."
+
+business:
+  problem: >
+    A personal energy shop sells renewable and non-renewable energy products and needs a
+    branded digital platform to sell online, centralize operations, track inventory and
+    delivery, manage after-sales service, and introduce IoT-enabled energy services.
+  outcomes:
+    - "Direct digital sales channel (BG-001)"
+    - "Centralized order/inventory/logistics operations (BG-002)"
+    - "Higher customer trust via tracking, clear info, payment visibility, support (BG-003)"
+    - "Recurring revenue via IoT monitoring, services, subscriptions (BG-004)"
+    - "Management dashboards across sales, stock, ops, logistics, IoT (BG-005)"
+
+product:
+  type: ["mobile-app", "admin-panel", "backend-api", "iot-platform"]
+  platforms: ["iOS", "Android", "Admin Web", "REST API", "IoT ingestion (MQTT/HTTP)"]
+  core_modules:
+    - "Customer mobile commerce (catalog, cart, checkout, orders, tracking)"
+    - "Service booking & technician workflow"
+    - "Admin operations (catalog, orders, inventory, logistics, customers, finance)"
+    - "IoT energy services (device registry, telemetry, alerts, dashboards)"
+  commercial_models:
+    ["product-sale", "service-booking", "bundle-sale", "subscription", "b2b-quote-request"]
+
+users_roles:
+  ["Customer", "Guest", "Shop Owner", "Admin/Operations", "Inventory Manager",
+   "Logistics Manager", "Technician", "IoT System Admin"]
+
+product_categories:
+  - "Renewable energy products (solar panels, controllers, inverters, batteries, mounting kits, solar lights, EV chargers)"
+  - "Non-renewable energy products (fuel generators, engine oils, spare parts, cables, industrial accessories)"
+  - "Smart energy / IoT products (smart meters, sensors, gateways, monitoring kits, smart plugs, controllers)"
+  - "Services (installation, inspection, maintenance, IoT setup, energy consultation, warranty repair)"
+
+non_functional:
+  performance: "Fast catalog & responsive checkout under retail load (NFR-001)"
+  scalability: "Separate IoT telemetry pipeline from ecommerce (NFR-002)"
+  availability: "High uptime; target 99.5% (Assumption) (NFR-003)"
+  security: "RBAC, TLS, hashing, PCI via gateway, audit logs (NFR-004, SEC-*)"
+  usability_accessibility: "Simple UX, bilingual AR/EN, RTL, high contrast (NFR-005)"
+  data_integrity: "Stock reservation prevents overselling (NFR-006, BR-001)"
+  maintainability: "Modular services, documented APIs (NFR-007)"
+  offline_resilience: "Tolerate unstable IoT-site connectivity (NFR-008)"
+  observability: "Monitoring, logging, audit (NFR-009)"
+  localization: "AR/EN, currency, RTL/LTR (NFR-010)"
+  backup_recovery: "RPO/RTO defined; RPO 24h / RTO 4h (Assumption) (NFR-011)"
+  compatibility: "iOS/Android supported versions; modern browsers (NFR-012)"
+
+technology_direction:
+  status: "TBD — confirm after budget, team skills, order volume, IoT device types"
+  mobile: ["Flutter", "React Native"]
+  admin: ["Next.js", "React"]
+  backend: ["Node.js/NestJS", "Laravel", "Django", ".NET"]
+  database: ["PostgreSQL", "MySQL"]
+  iot: ["MQTT broker", "time-series storage", "managed IoT platform at scale"]
+  integrations: ["payment gateway", "maps", "SMS/WhatsApp", "courier API", "accounting (optional)"]
+
+roadmap_phases:
+  - { id: RM-001, name: "Discovery & Requirements", weeks: 2 }
+  - { id: RM-002, name: "UX/UI Design", weeks: 3 }
+  - { id: RM-003, name: "MVP Development", weeks: "8-10" }
+  - { id: RM-004, name: "IoT Pilot", weeks: "4-6" }
+  - { id: RM-005, name: "UAT & Launch", weeks: 2 }
+
+branding:
+  tone: "reliability, safety, technology, energy expertise"
+  colors: "navy (trust), blue (technology), green (renewable), amber/orange (power/energy)"
+  typography: "clean modern Arabic/English-compatible, high readability"
+
+assumptions:
+  - "Client provides product list, prices, images, specs, warranty terms, stock quantities."
+  - "Client confirms delivery areas/pricing and internal-vs-third-party couriers."
+  - "Client confirms payment methods and payment gateway."
+  - "IoT devices/protocols confirmed before IoT development starts."
+  - "First release is a controlled MVP."
+  - "Currency/VAT, SLA %, RPO/RTO, final stack are TBD."
+
+open_questions:
+  - "Target country/currency/VAT and compliance jurisdiction?"
+  - "Which payment gateway (local-market support)?"
+  - "Internal fleet or third-party courier at launch?"
+  - "Which IoT device models/protocols for pilot?"
+  - "Single or multi-branch at launch?"
+  - "Accounting/ERP integration at MVP or later?"

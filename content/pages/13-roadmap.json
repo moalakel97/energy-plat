@@ -1,0 +1,774 @@
+{
+  "slug": "roadmap",
+  "code": "RM",
+  "order": 13,
+  "category": "delivery",
+  "icon": "calendar",
+  "title": {
+    "ar": "خارطة طريق المشروع",
+    "en": "Project Roadmap"
+  },
+  "subtitle": {
+    "ar": "المراحل والمعالم والاعتماديات وبوابات التسليم.",
+    "en": "Phases, milestones, dependencies, and delivery gates."
+  },
+  "summary": {
+    "ar": "خمس مراحل من الاكتشاف حتى الإطلاق مع مخرجات كل مرحلة.",
+    "en": "Five phases from discovery to launch with per-phase deliverables."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تنقسم خارطة طريق منصة متجر الطاقة إلى خمس مراحل متتابعة (RM-001 حتى RM-005) تبدأ من الاكتشاف والمتطلبات وتنتهي باختبار القبول والإطلاق. النطاق الأساسي للإصدار الأول هو نسخة MVP مضبوطة تغطي التجارة وإدارة العمليات والمخزون (المرحلة 1)، على أن يُبنى تتبع اللوجستيات (المرحلة 2) ومراقبة إنترنت الأشياء والتحليلات (المرحلة 3) فوق نواة مستقرة. مدة التنفيذ التقديرية 19 إلى 25 أسبوعًا، مع بوابات تسليم واضحة تحكم الانتقال بين المراحل ومنع بدء تجربة إنترنت الأشياء قبل استقرار النواة التجارية.",
+        "en": "The Energy Shop Platform roadmap is organized into five sequential phases (RM-001 through RM-005), from Discovery & Requirements to UAT & Launch. The first release scope is a controlled MVP covering commerce, admin operations, and inventory (Phase 1), with logistics tracking (Phase 2) and IoT monitoring & analytics (Phase 3) layered on top of a stable core. Indicative duration is 19–25 weeks, governed by explicit delivery gates that control phase transitions and prevent the IoT pilot from starting before the commerce core is proven."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة الأعمالية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تربط خارطة الطريق كل مرحلة تنفيذ بأهداف العمل المعتمدة: فتح قناة بيع رقمية مباشرة (BG-001)، ومركزة العمليات وتقليل العمل اليدوي (BG-002)، وتعزيز ثقة العميل عبر التتبع ووضوح المعلومات والدفع (BG-003)، وتمكين الإيراد المتكرر عبر مراقبة إنترنت الأشياء والخدمات والاشتراكات (BG-004)، وتوفير لوحات مؤشرات إدارية (BG-005). النهج تدرّجي بحيث تُحقَّق قيمة تشغيلية قابلة للبيع في نهاية المرحلة الأولى قبل الاستثمار في القدرات المتقدمة.",
+        "en": "The roadmap ties every delivery phase to approved business goals: open a direct digital sales channel (BG-001), centralize operations and cut manual work (BG-002), strengthen customer trust through tracking, clear information, and payment visibility (BG-003), enable recurring revenue via IoT monitoring, services, and subscriptions (BG-004), and provide management dashboards (BG-005). The approach is incremental so that sellable operational value is realized at the end of Phase 1 before investing in advanced capabilities."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المراحل الزمنية للتسليم",
+        "en": "Delivery Phases Timeline"
+      }
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "phase": {
+            "ar": "RM-001 — الاكتشاف والمتطلبات",
+            "en": "RM-001 — Discovery & Requirements"
+          },
+          "duration": {
+            "ar": "أسبوعان",
+            "en": "2 weeks"
+          },
+          "detail": {
+            "ar": "تثبيت النطاق والأدوار وقواعد العمل وأولويات الميزات، وإغلاق الأسئلة المفتوحة (الدولة/العملة/الضريبة، بوابة الدفع، نموذج التوصيل)، واعتماد وثائق BRD وSOW وSRS.",
+            "en": "Lock scope, roles, business rules, and feature priorities; close open questions (country/currency/VAT, payment gateway, delivery model); baseline BRD, SOW, and SRS."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 1",
+              "en": "Phase 1"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "phase": {
+            "ar": "RM-002 — تصميم تجربة وواجهة المستخدم",
+            "en": "RM-002 — UX/UI Design"
+          },
+          "duration": {
+            "ar": "3 أسابيع",
+            "en": "3 weeks"
+          },
+          "detail": {
+            "ar": "رحلات المستخدم والإطارات السلكية والنموذج التفاعلي ونظام التصميم ثنائي اللغة (AR/EN, RTL) للتطبيق ولوحة الإدارة، بما يغطي المسارات الأساسية MVP قبل التطوير.",
+            "en": "User journeys, wireframes, interactive prototype, and a bilingual (AR/EN, RTL) design system for the mobile app and admin panel, covering core MVP flows before development."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 1",
+              "en": "Phase 1"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "phase": {
+            "ar": "RM-003 — تطوير النسخة الأساسية MVP",
+            "en": "RM-003 — MVP Development"
+          },
+          "duration": {
+            "ar": "8 إلى 10 أسابيع",
+            "en": "8–10 weeks"
+          },
+          "detail": {
+            "ar": "بناء نواة التجارة والعمليات والمخزون: المصادقة، الكتالوج والبحث، السلة والدفع، تتبع الطلب، لوحة عمليات الإدارة، إدارة الطلبات والمخزون بحجز المخزون، المدفوعات، وصلاحيات RBAC.",
+            "en": "Build the commerce, operations, and inventory core: authentication, catalog and search, cart and checkout, order tracking, admin operations dashboard, order and inventory management with stock reservation, payments, and RBAC."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 1",
+              "en": "Phase 1"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "phase": {
+            "ar": "RM-004 — تجربة إنترنت الأشياء التجريبية",
+            "en": "RM-004 — IoT Pilot"
+          },
+          "duration": {
+            "ar": "4 إلى 6 أسابيع",
+            "en": "4–6 weeks"
+          },
+          "detail": {
+            "ar": "بوابة مسيّجة بعد استقرار النواة: تسجيل الأجهزة وربطها، استقبال القياسات (MQTT/HTTP)، عتبات التنبيه المولّدة لتذاكر الصيانة، ولوحة إنترنت الأشياء للعميل — على نطاق تجريبي محدود.",
+            "en": "A gated track after the core stabilizes: device registration and linking, telemetry ingestion (MQTT/HTTP), alert thresholds generating maintenance tickets, and the customer IoT dashboard — at a limited pilot scale."
+          },
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3 — تجريبي",
+              "en": "Phase 3 — Pilot"
+            },
+            "status": "phase3"
+          }
+        },
+        {
+          "phase": {
+            "ar": "RM-005 — اختبار القبول والإطلاق",
+            "en": "RM-005 — UAT & Launch"
+          },
+          "duration": {
+            "ar": "أسبوعان",
+            "en": "2 weeks"
+          },
+          "detail": {
+            "ar": "تنفيذ حالات اختبار القبول (TC-001..TC-028)، تدقيق الأمان والأداء، تهيئة البيانات الأولية، تدريب المشغّل، ثم الإطلاق المضبوط ومراقبة ما بعد الإطلاق.",
+            "en": "Execute acceptance test cases (TC-001..TC-028), security and performance checks, seed data, operator training, controlled go-live, and post-launch monitoring."
+          },
+          "badge": {
+            "label": {
+              "ar": "الإطلاق",
+              "en": "Launch"
+            },
+            "status": "confirmed"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "المدة الإجمالية التقديرية 19–25 أسبوعًا؛ تتداخل المرحلة 2 (اللوجستيات) داخل تطوير MVP وتُستكمل قبل الإطلاق.",
+        "en": "Indicative total duration 19–25 weeks; Phase 2 (logistics) is folded into MVP development and completed before launch."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مخرجات كل مرحلة",
+        "en": "Per-Phase Deliverables"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المرحلة",
+          "en": "Phase"
+        },
+        {
+          "ar": "المدة",
+          "en": "Duration"
+        },
+        {
+          "ar": "المخرجات الرئيسية",
+          "en": "Main Deliverables"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "RM-001 الاكتشاف والمتطلبات",
+            "en": "RM-001 Discovery & Requirements"
+          },
+          {
+            "ar": "أسبوعان",
+            "en": "2 weeks"
+          },
+          {
+            "ar": "وثائق BRD/SOW/SRS معتمدة، مصفوفة الأدوار (RBAC)، سجل الأسئلة المفتوحة والافتراضات، أولويات الميزات (FEAT-001..FEAT-021).",
+            "en": "Approved BRD/SOW/SRS, RBAC role matrix, open-questions and assumptions log, feature priorities (FEAT-001..FEAT-021)."
+          }
+        ],
+        [
+          {
+            "ar": "RM-002 تصميم UX/UI",
+            "en": "RM-002 UX/UI Design"
+          },
+          {
+            "ar": "3 أسابيع",
+            "en": "3 weeks"
+          },
+          {
+            "ar": "رحلات المستخدم، الإطارات السلكية، النموذج التفاعلي، نظام التصميم والهوية ثنائي اللغة (RTL/LTR)، مواصفات المكوّنات.",
+            "en": "User journeys, wireframes, interactive prototype, bilingual design system and brand (RTL/LTR), component specifications."
+          }
+        ],
+        [
+          {
+            "ar": "RM-003 تطوير MVP",
+            "en": "RM-003 MVP Development"
+          },
+          {
+            "ar": "8–10 أسابيع",
+            "en": "8–10 weeks"
+          },
+          {
+            "ar": "تطبيق العميل (المسارات الأساسية) + لوحة الإدارة، مجموعات API-001..API-010/017/019/020، منطق حجز المخزون (BR-001)، تكامل بوابة الدفع، إثبات التوصيل (POD).",
+            "en": "Customer app (core flows) + admin panel, API groups API-001..API-010/017/019/020, stock reservation logic (BR-001), payment gateway integration, proof-of-delivery (POD)."
+          }
+        ],
+        [
+          {
+            "ar": "RM-004 تجربة إنترنت الأشياء",
+            "en": "RM-004 IoT Pilot"
+          },
+          {
+            "ar": "4–6 أسابيع",
+            "en": "4–6 weeks"
+          },
+          {
+            "ar": "خط أنابيب القياسات المنفصل، تسجيل الأجهزة (FEAT-019)، لوحة إنترنت الأشياء للعميل (FEAT-008)، قواعد التنبيه→تذكرة صيانة (FR-025)، تقرير نتائج التجربة.",
+            "en": "Separate telemetry pipeline, device registration (FEAT-019), customer IoT dashboard (FEAT-008), alert→maintenance-ticket rules (FR-025), pilot outcomes report."
+          }
+        ],
+        [
+          {
+            "ar": "RM-005 اختبار القبول والإطلاق",
+            "en": "RM-005 UAT & Launch"
+          },
+          {
+            "ar": "أسبوعان",
+            "en": "2 weeks"
+          },
+          {
+            "ar": "تقرير تنفيذ TC-001..TC-028، تدقيق الأمان (OWASP)، خطة النسخ الاحتياطي والاستعادة، دليل المشغّل والتدريب، حزمة الإطلاق ومراقبة ما بعد الإطلاق.",
+            "en": "TC-001..TC-028 execution report, security audit (OWASP), backup and recovery plan, operator runbook and training, launch package and post-launch monitoring."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "كل مخرج يخضع لبوابة تسليم قبل الانتقال إلى المرحلة التالية.",
+        "en": "Each deliverable passes a delivery gate before proceeding to the next phase."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خريطة الاعتماديات",
+        "en": "Dependency Map"
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "التسلسل والاعتماديات بين المراحل",
+        "en": "Phase Sequence & Dependencies"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": {
+            "ar": "الاكتشاف",
+            "en": "Discovery"
+          },
+          "text": {
+            "ar": "تثبيت النطاق والقرارات المفتوحة قبل التصميم.",
+            "en": "Lock scope and open decisions before design."
+          },
+          "actor": {
+            "ar": "RM-001",
+            "en": "RM-001"
+          }
+        },
+        {
+          "title": {
+            "ar": "التصميم",
+            "en": "Design"
+          },
+          "text": {
+            "ar": "لا يبدأ إلا بعد اعتماد المتطلبات وأولويات الميزات.",
+            "en": "Starts only after requirements and feature priorities are approved."
+          },
+          "actor": {
+            "ar": "RM-002",
+            "en": "RM-002"
+          }
+        },
+        {
+          "title": {
+            "ar": "تطوير MVP",
+            "en": "MVP Dev"
+          },
+          "text": {
+            "ar": "يعتمد على النموذج التفاعلي ونظام التصميم المعتمدين.",
+            "en": "Depends on the approved prototype and design system."
+          },
+          "actor": {
+            "ar": "RM-003",
+            "en": "RM-003"
+          }
+        },
+        {
+          "title": {
+            "ar": "تجربة إنترنت الأشياء",
+            "en": "IoT Pilot"
+          },
+          "text": {
+            "ar": "مسيّجة — لا تبدأ إلا بعد استقرار النواة التجارية وتأكيد أجهزة/بروتوكولات IoT.",
+            "en": "Gated — starts only after the commerce core stabilizes and IoT devices/protocols are confirmed."
+          },
+          "actor": {
+            "ar": "RM-004",
+            "en": "RM-004"
+          }
+        },
+        {
+          "title": {
+            "ar": "القبول والإطلاق",
+            "en": "UAT & Launch"
+          },
+          "text": {
+            "ar": "يعتمد على اجتياز حالات الاختبار وبوابة الأمان.",
+            "en": "Depends on passing test cases and the security gate."
+          },
+          "actor": {
+            "ar": "RM-005",
+            "en": "RM-005"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "المسار حرج ومتتابع؛ تجربة إنترنت الأشياء مسيّجة خلف نواة تجارية مستقرة ولا تعطّل مسار الإطلاق الأساسي.",
+        "en": "The path is critical and sequential; the IoT pilot is gated behind a stable commerce core and does not block the primary launch path."
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "تعتمد المرحلة 2 (تتبع اللوجستيات — FEAT-015) على اكتمال تدفق حالة الطلب (FR-029) في نواة MVP.",
+          "en": "Phase 2 (logistics tracking — FEAT-015) depends on the order status flow (FR-029) being complete in the MVP core."
+        },
+        {
+          "ar": "تعتمد تجربة إنترنت الأشياء (RM-004) على تأكيد العميل لطرازات الأجهزة والبروتوكولات قبل بدء التطوير (افتراض).",
+          "en": "The IoT pilot (RM-004) depends on the client confirming device models and protocols before development begins (assumption)."
+        },
+        {
+          "ar": "تعتمد المدفوعات والتسوية (FR-035) على اختيار بوابة الدفع، وهي قرار مفتوح يجب إغلاقه في RM-001.",
+          "en": "Payments and reconciliation (FR-035) depend on selecting the payment gateway, an open decision that must close in RM-001."
+        },
+        {
+          "ar": "تعتمد بوابة الإطلاق على اجتياز حالات القبول الحرجة، خصوصًا TC-023 (حجز المخزون دون بيع زائد) وTC-027 (الاسترداد مع سجل تدقيق).",
+          "en": "The launch gate depends on passing critical acceptance tests, especially TC-023 (stock reservation, no oversell) and TC-027 (refund with audit)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "بوابات التسليم",
+        "en": "Delivery Gates"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "البوابة",
+          "en": "Gate"
+        },
+        {
+          "ar": "معايير الدخول",
+          "en": "Entry Criteria"
+        },
+        {
+          "ar": "معايير الخروج",
+          "en": "Exit Criteria"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "G1 — اعتماد المتطلبات",
+            "en": "G1 — Requirements Sign-off"
+          },
+          {
+            "ar": "اكتمال ورش الاكتشاف وجمع مدخلات العميل (المنتجات/الأسعار/مناطق التوصيل).",
+            "en": "Discovery workshops complete and client inputs (products/prices/delivery areas) gathered."
+          },
+          {
+            "ar": "اعتماد BRD/SOW/SRS وإغلاق القرارات الحرجة (العملة/الضريبة، بوابة الدفع، نموذج التوصيل).",
+            "en": "BRD/SOW/SRS approved and critical decisions closed (currency/VAT, payment gateway, delivery model)."
+          }
+        ],
+        [
+          {
+            "ar": "G2 — تجميد التصميم",
+            "en": "G2 — Design Freeze"
+          },
+          {
+            "ar": "اكتمال الإطارات السلكية والنموذج التفاعلي لمسارات MVP.",
+            "en": "Wireframes and interactive prototype complete for MVP flows."
+          },
+          {
+            "ar": "موافقة العميل على النموذج ونظام التصميم ثنائي اللغة (RTL/LTR) ومواصفات المكوّنات.",
+            "en": "Client approval of the prototype, bilingual design system (RTL/LTR), and component specs."
+          }
+        ],
+        [
+          {
+            "ar": "G3 — جاهزية النواة (Core Ready)",
+            "en": "G3 — Core Ready"
+          },
+          {
+            "ar": "اكتمال بناء نواة التجارة والعمليات والمخزون واختبار الوحدة/التكامل.",
+            "en": "Commerce, operations, and inventory core built with unit/integration tests passing."
+          },
+          {
+            "ar": "نجاح المسارات الأساسية (طلب→دفع→تتبع) واجتياز TC-023 لحجز المخزون دون بيع زائد.",
+            "en": "Core flows (order→pay→track) succeed and TC-023 passes for stock reservation without oversell."
+          }
+        ],
+        [
+          {
+            "ar": "G4 — بوابة تجربة IoT",
+            "en": "G4 — IoT Pilot Gate"
+          },
+          {
+            "ar": "استقرار النواة (G3 مجتازة) وتأكيد أجهزة/بروتوكولات IoT من العميل.",
+            "en": "Core stable (G3 passed) and IoT devices/protocols confirmed by the client."
+          },
+          {
+            "ar": "نجاح استقبال القياسات وتوليد التنبيه→التذكرة وعرض لوحة IoT للعميل على نطاق تجريبي.",
+            "en": "Telemetry ingestion, alert→ticket generation, and the customer IoT dashboard succeed at pilot scale."
+          }
+        ],
+        [
+          {
+            "ar": "G5 — جاهزية الإطلاق",
+            "en": "G5 — Launch Readiness"
+          },
+          {
+            "ar": "اكتمال UAT وتنفيذ TC-001..TC-028 وتدقيق الأمان.",
+            "en": "UAT complete, TC-001..TC-028 executed, and security audit done."
+          },
+          {
+            "ar": "صفر عيوب حرجة، اعتماد خطة النسخ الاحتياطي والاستعادة، اكتمال تدريب المشغّل، وموافقة الإطلاق.",
+            "en": "Zero critical defects, backup/recovery plan approved, operator training complete, and go-live sign-off."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "لا يُسمح بالانتقال بين المراحل إلا بعد استيفاء معايير الخروج من البوابة السابقة.",
+        "en": "Phase transitions are permitted only after the prior gate's exit criteria are satisfied."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الموارد والفريق",
+        "en": "Resourcing & Team"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "مدير المشروع (PM)",
+            "en": "Project Manager (PM)"
+          },
+          "text": {
+            "ar": "إدارة النطاق والجدول والاعتماديات والبوابات، والتواصل مع مالك المتجر، وإغلاق القرارات والأسئلة المفتوحة. حاضر عبر كل المراحل.",
+            "en": "Owns scope, schedule, dependencies, and gates; liaises with the shop owner; closes decisions and open questions. Present across all phases."
+          },
+          "icon": "compass",
+          "badge": {
+            "label": {
+              "ar": "كل المراحل",
+              "en": "All Phases"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "مصمم UX/UI",
+            "en": "UX/UI Designer"
+          },
+          "text": {
+            "ar": "رحلات المستخدم والإطارات السلكية والنموذج التفاعلي ونظام التصميم ثنائي اللغة (RTL). التركيز في RM-002 مع دعم أثناء التطوير.",
+            "en": "User journeys, wireframes, prototype, and the bilingual (RTL) design system. Focused in RM-002 with support during development."
+          },
+          "icon": "palette",
+          "badge": {
+            "label": {
+              "ar": "RM-002",
+              "en": "RM-002"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مطوّر تطبيق الموبايل",
+            "en": "Mobile Developer"
+          },
+          "text": {
+            "ar": "بناء تطبيق العميل (iOS/Android): المصادقة، الكتالوج، السلة والدفع، التتبع، الإشعارات، ولاحقًا لوحة IoT للعميل.",
+            "en": "Builds the customer app (iOS/Android): authentication, catalog, cart and checkout, tracking, notifications, and later the customer IoT dashboard."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "RM-003+",
+              "en": "RM-003+"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مطوّر الخلفية (Backend)",
+            "en": "Backend Developer"
+          },
+          "text": {
+            "ar": "مجموعات API-001..API-020، منطق الأعمال (حجز المخزون، المدفوعات، RBAC)، وخط أنابيب القياسات المنفصل لإنترنت الأشياء.",
+            "en": "API groups API-001..API-020, business logic (stock reservation, payments, RBAC), and the separate IoT telemetry pipeline."
+          },
+          "icon": "api",
+          "badge": {
+            "label": {
+              "ar": "RM-003+",
+              "en": "RM-003+"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مهندس الجودة (QA)",
+            "en": "QA Engineer"
+          },
+          "text": {
+            "ar": "تصميم وتنفيذ حالات الاختبار TC-001..TC-028، اختبار الانحدار، والتحقق من قواعد العمل الحرجة (عدم البيع الزائد، الاسترداد والتدقيق).",
+            "en": "Designs and executes TC-001..TC-028, regression testing, and validation of critical business rules (no oversell, refund and audit)."
+          },
+          "icon": "check",
+          "badge": {
+            "label": {
+              "ar": "RM-003 وRM-005",
+              "en": "RM-003 & RM-005"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "مهندس DevOps",
+            "en": "DevOps Engineer"
+          },
+          "text": {
+            "ar": "البنية التحتية والنشر، خطوط CI/CD، المراقبة والقابلية للرصد، النسخ الاحتياطي والاستعادة (RPO/RTO)، وتهيئة وسيط MQTT لإنترنت الأشياء.",
+            "en": "Infrastructure and deployment, CI/CD pipelines, monitoring and observability, backup/recovery (RPO/RTO), and MQTT broker setup for IoT."
+          },
+          "icon": "shield",
+          "badge": {
+            "label": {
+              "ar": "RM-003+",
+              "en": "RM-003+"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار مطلوب — تسييج تجربة إنترنت الأشياء",
+        "en": "Decision Required — Gating the IoT Pilot"
+      },
+      "text": {
+        "ar": "تُعامَل مراقبة إنترنت الأشياء (RM-004) كتجربة مسيّجة تبدأ فقط بعد اجتياز بوابة جاهزية النواة (G3) وتأكيد العميل لطرازات الأجهزة والبروتوكولات (MQTT/HTTP). يمنع هذا القرار خلط مخاطر خط بيانات القياسات بمخاطر نواة التجارة، ويسمح بإطلاق الإصدار الأول دون انتظار نضج إنترنت الأشياء.",
+        "en": "IoT monitoring (RM-004) is treated as a gated pilot that starts only after the Core Ready gate (G3) passes and the client confirms device models and protocols (MQTT/HTTP). This decision isolates telemetry-pipeline risk from commerce-core risk and allows the first release to launch without waiting for IoT maturity."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات التخطيط الزمني",
+        "en": "Scheduling Assumptions"
+      },
+      "text": {
+        "ar": "المدد التقديرية تفترض توافر مدخلات العميل في الوقت المناسب (قائمة المنتجات والأسعار والصور والمواصفات والمخزون)، وإغلاق القرارات المفتوحة (العملة/الضريبة، بوابة الدفع، نموذج التوصيل داخلي أم شركة شحن) خلال RM-001، وأن الإصدار الأول نسخة MVP مضبوطة أحادية الفرع. أي تأخير في هذه المدخلات يزيح الجدول بالتناسب.",
+        "en": "Indicative durations assume timely client inputs (product list, prices, images, specs, stock), closure of open decisions (currency/VAT, payment gateway, internal-fleet vs. courier) during RM-001, and that the first release is a controlled single-branch MVP. Delays to these inputs shift the schedule proportionally."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المخاطر وإجراءات التخفيف",
+        "en": "Risks & Mitigations"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المخاطرة",
+          "en": "Risk"
+        },
+        {
+          "ar": "الأثر",
+          "en": "Impact"
+        },
+        {
+          "ar": "إجراء التخفيف",
+          "en": "Mitigation"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "تأخر إغلاق القرارات المفتوحة (بوابة الدفع، العملة/الضريبة)",
+            "en": "Delayed closure of open decisions (payment gateway, currency/VAT)"
+          },
+          {
+            "ar": "انزلاق جدول RM-003 وإعادة عمل في الدفع والفوترة",
+            "en": "RM-003 slippage and rework in payments and invoicing"
+          },
+          {
+            "ar": "جعل الإغلاق شرط خروج للبوابة G1؛ تصميم طبقة دفع مجرّدة قابلة للتبديل.",
+            "en": "Make closure an exit criterion for gate G1; design an abstracted, swappable payment layer."
+          }
+        ],
+        [
+          {
+            "ar": "عدم توفر أجهزة/بروتوكولات IoT في الوقت المناسب",
+            "en": "IoT devices/protocols not available on time"
+          },
+          {
+            "ar": "تعطّل RM-004 أو تنفيذ غير واقعي للقياسات",
+            "en": "RM-004 blocked or unrealistic telemetry implementation"
+          },
+          {
+            "ar": "تسييج RM-004 خلف G4؛ فصل مسار الإطلاق الأساسي عن نضج IoT.",
+            "en": "Gate RM-004 behind G4; decouple the primary launch path from IoT maturity."
+          }
+        ],
+        [
+          {
+            "ar": "زحف النطاق داخل MVP بإضافة ميزات مؤجلة",
+            "en": "Scope creep into the MVP with deferred features"
+          },
+          {
+            "ar": "تجاوز مدة 8–10 أسابيع وتأخير الإطلاق",
+            "en": "Overrun of the 8–10 week window and delayed launch"
+          },
+          {
+            "ar": "الالتزام بأولويات الميزات (MVP فقط) وإدارة التغيير عبر PM وبوابة G2.",
+            "en": "Enforce feature priorities (MVP only) and manage change via the PM and gate G2."
+          }
+        ],
+        [
+          {
+            "ar": "بيع زائد بسبب خلل في حجز المخزون",
+            "en": "Oversell due to a stock-reservation defect"
+          },
+          {
+            "ar": "طلبات ملغاة وفقدان ثقة العميل (تعارض مع BR-001)",
+            "en": "Cancelled orders and lost customer trust (violates BR-001)"
+          },
+          {
+            "ar": "جعل TC-023 معيار خروج إلزامي لبوابة G3 قبل أي تقدم.",
+            "en": "Make TC-023 a mandatory exit criterion for gate G3 before any progression."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "تُراجَع المخاطر في نهاية كل بوابة ويُحدَّث سجل المخاطر عند كل انتقال.",
+        "en": "Risks are reviewed at each gate and the risk register is updated on every transition."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قائمة التحقق من جاهزية الإطلاق",
+        "en": "Launch Readiness Checklist"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير القبول قبل الإطلاق (بوابة G5)",
+        "en": "Pre-Launch Acceptance Criteria (Gate G5)"
+      },
+      "items": [
+        {
+          "ar": "اجتياز جميع حالات الاختبار الحرجة TC-001..TC-028 بلا عيوب من الفئة الحرجة.",
+          "en": "All critical test cases TC-001..TC-028 pass with zero critical-severity defects."
+        },
+        {
+          "ar": "التحقق من حجز المخزون دون بيع زائد (TC-023 / BR-001) والاسترداد مع سجل تدقيق (TC-027 / BR-004).",
+          "en": "Stock reservation without oversell (TC-023 / BR-001) and refund with audit trail (TC-027 / BR-004) verified."
+        },
+        {
+          "ar": "اجتياز تدقيق الأمان (OWASP Top 10)، تفعيل TLS وMFA للإدارة، وسجلات التدقيق تعمل.",
+          "en": "Security audit (OWASP Top 10) passed, TLS and admin MFA enabled, and audit logs operational."
+        },
+        {
+          "ar": "اعتماد خطة النسخ الاحتياطي والاستعادة (RPO 24h/RTO 4h افتراض) والتحقق من استعادة نموذجية.",
+          "en": "Backup and recovery plan approved (RPO 24h/RTO 4h assumption) with a sample restore verified."
+        },
+        {
+          "ar": "تهيئة بيانات المنتجات والفئات والأسعار والمخزون الأولية من مدخلات العميل.",
+          "en": "Product, category, price, and initial stock data seeded from client inputs."
+        },
+        {
+          "ar": "اكتمال تدريب المشغّل (مالك المتجر/العمليات) وتسليم دليل التشغيل.",
+          "en": "Operator training (shop owner/operations) complete and the runbook handed over."
+        },
+        {
+          "ar": "تفعيل المراقبة والقابلية للرصد والتنبيهات لمراقبة ما بعد الإطلاق.",
+          "en": "Monitoring, observability, and alerting enabled for post-launch watch."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "sow",
+        "features",
+        "testing"
+      ]
+    }
+  ]
+}

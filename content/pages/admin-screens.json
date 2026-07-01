@@ -1,0 +1,60 @@
+{
+  "slug": "admin-screens",
+  "code": "ADMIN-UI",
+  "order": 8.6,
+  "category": "product",
+  "icon": "monitor",
+  "title": { "ar": "تصاميم لوحة التحكم", "en": "Admin Panel — UI Designs" },
+  "subtitle": {
+    "ar": "شاشات عالية الدقة للوحة الإدارة، تُعرض مباشرةً بالعربية والإنجليزية.",
+    "en": "High-fidelity admin panel screens, rendered live in Arabic and English."
+  },
+  "summary": {
+    "ar": "6 شاشات فعلية للإدارة: لوحة التحكم، المنتجات، الطلبات، المخزون، التوصيل، وأجهزة إنترنت الأشياء.",
+    "en": "6 real admin screens: dashboard, products, orders, inventory, logistics, and IoT devices."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "هذه تصاميم فعلية عالية الدقة للوحة تحكم الإدارة — مركز التشغيل الذي يدير المنتجات والطلبات والمخزون والتوصيل والعملاء وأجهزة إنترنت الأشياء. كل شاشة معروضة داخل إطار متصفّح، وتتبع اللغة والسمة الحاليتين. جرّب مبدّل اللغة والسمة في الأعلى.",
+        "en": "These are real, high-fidelity designs of the admin panel — the operations center that manages products, orders, inventory, logistics, customers, and IoT devices. Each screen is shown inside a browser frame and follows the current language and theme. Try the language and theme toggles above."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": { "ar": "كيف تقرأ هذه الصفحة", "en": "How to read this page" },
+      "text": {
+        "ar": "لوحة التحكم مصمَّمة لتكون كثيفة لكن مقروءة: مؤشرات في الأعلى، جداول بحالات ملوّنة، وإجراءات سريعة. الترقيم (B1–B6) يربط كل شاشة بالخصائص والأدوار والصلاحيات ذات الصلة.",
+        "en": "The admin panel is designed to be dense yet readable: KPIs on top, tables with color-coded statuses, and quick actions. The numbering (B1–B6) links each screen to the related features, roles, and permissions."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "شاشات لوحة التحكم", "en": "Admin Screens" }
+    },
+    { "type": "screens", "kind": "admin" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "ملاحظات التصميم", "en": "Design Notes" }
+    },
+    {
+      "type": "list",
+      "items": [
+        { "ar": "شريط جانبي ثابت مقسّم إلى مجموعات (عام، العمليات، الإدارة) مع تمييز القسم النشط.", "en": "Persistent grouped sidebar (Overview, Operations, Management) with the active section highlighted." },
+        { "ar": "لوحة معلومات بمؤشرات أداء فورية للمبيعات والطلبات والتوصيل وحالة إنترنت الأشياء.", "en": "A dashboard with live KPIs for sales, orders, delivery, and IoT status." },
+        { "ar": "جداول تشغيلية بحالات ملوّنة (تم التوصيل، قيد التجهيز، متأخر) وإجراءات سريعة.", "en": "Operational tables with color-coded statuses (delivered, packing, delayed) and quick actions." },
+        { "ar": "صلاحيات قائمة على الأدوار تتحكّم في ما تراه كل وظيفة — انظر صفحة الأدوار والصلاحيات.", "en": "Role-based permissions control what each function sees — see the Roles & Permissions page." },
+        { "ar": "دعم كامل للعربية RTL والوضع الداكن مع الحفاظ على كثافة المعلومات ووضوحها.", "en": "Full Arabic RTL and dark-mode support while preserving information density and clarity." }
+      ]
+    },
+    {
+      "type": "related",
+      "title": { "ar": "صفحات ذات صلة", "en": "Related pages" },
+      "links": ["roles", "features", "wireframes", "architecture"]
+    }
+  ]
+}

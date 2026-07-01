@@ -1,0 +1,479 @@
+{
+  "slug": "security",
+  "code": "SEC",
+  "order": 12,
+  "category": "technical",
+  "icon": "shield",
+  "title": {
+    "ar": "متطلبات الأمان",
+    "en": "Security Requirements"
+  },
+  "subtitle": {
+    "ar": "حماية الحسابات والمدفوعات والبيانات وأجهزة إنترنت الأشياء.",
+    "en": "Protecting accounts, payments, data, and IoT devices."
+  },
+  "summary": {
+    "ar": "الضوابط، المصادقة والتفويض، نموذج التهديد، والخصوصية.",
+    "en": "Controls, auth/authorization, threat model, and privacy."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يعتمد نجاح منصة Energy Shop على ثقة العميل والمالك في أن الحسابات والمدفوعات والمخزون وبيانات أجهزة إنترنت الأشياء محمية بضوابط واضحة وقابلة للتدقيق. تُعرّف هذه الصفحة إطار الأمان المعتمد (SEC-001 حتى SEC-015)، ونموذج المصادقة والتفويض القائم على RBAC وJWT وMFA للمسؤولين، ونموذج التهديد الموجّه لمخاطر العمليات الإدارية عالية الأثر مثل تغيير الأسعار والمخزون والبيع الزائد ونزاعات المدفوعات وإثبات التسليم والإنذارات الكاذبة لأجهزة إنترنت الأشياء. الأمان هنا ليس طبقة تقنية منفصلة بل مطلب تشغيلي مباشر يحمي الإيرادات والسمعة ويقلّل النزاعات.",
+        "en": "The success of the Energy Shop Platform depends on customer and owner confidence that accounts, payments, inventory, and IoT device data are protected by clear, auditable controls. This page defines the adopted security framework (SEC-001 through SEC-015), the authentication and authorization model built on RBAC, JWT, and admin MFA, and a threat model focused on high-impact operational risks such as unauthorized price/stock changes, overselling, payment disputes, delivery-proof disputes, and false IoT alerts. Security here is not a separate technical layer but a direct operational requirement that protects revenue, reputation, and reduces disputes."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التجارية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تخدم ضوابط الأمان أهداف العمل مباشرة: تحمي قناة البيع الرقمي (BG-001) عبر مصادقة موثوقة وحماية المدفوعات، وتدعم مركزية العمليات (BG-002) بالفصل الصارم بين الأدوار وسجلات التدقيق، وتعزّز ثقة العميل (BG-003) بضمان خصوصية البيانات ووضوح حالة الدفع والتسليم، وتؤمّن قناة الإيراد المتكرر (BG-004) عبر مصادقة أجهزة إنترنت الأشياء وتشفير القياسات عن بُعد. أي إخفاق أمني في هذه النقاط يتحول مباشرة إلى خسارة مالية أو نزاع أو فقدان ثقة، ولذلك تُعامَل هذه المتطلبات كمعايير قبول إلزامية للإطلاق.",
+        "en": "Security controls serve the business goals directly: they protect the digital sales channel (BG-001) through trusted authentication and payment protection, support operational centralization (BG-002) via strict role separation and audit logs, strengthen customer trust (BG-003) by ensuring data privacy and clear payment/delivery status, and secure the recurring-revenue channel (BG-004) through IoT device authentication and encrypted telemetry. Any security failure at these points translates directly into financial loss, dispute, or lost trust — therefore these requirements are treated as mandatory acceptance criteria for launch."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "النطاق",
+        "en": "Scope"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "أمان تطبيق العميل (iOS/Android): تسجيل عبر OTP، دورة حياة JWT، حماية بيانات الملف الشخصي والعناوين.",
+          "en": "Customer mobile app (iOS/Android) security: OTP registration, JWT lifecycle, protection of profile and address data."
+        },
+        {
+          "ar": "أمان لوحة الإدارة: RBAC، مصادقة متعددة العوامل للمسؤولين، أقل صلاحية، وتدقيق العمليات الحساسة.",
+          "en": "Admin panel security: RBAC, admin MFA, least privilege, and auditing of sensitive operations."
+        },
+        {
+          "ar": "أمان المدفوعات: PCI عبر بوابة الدفع دون تخزين بيانات البطاقة، والمطابقة والاسترداد المُدقَّق.",
+          "en": "Payment security: PCI via the payment gateway with no card-data storage, plus reconciliation and audited refunds."
+        },
+        {
+          "ar": "أمان إنترنت الأشياء (المرحلة 3): مصادقة الأجهزة، تشفير القياسات عبر MQTT/HTTP، وعزل مسار البيانات.",
+          "en": "IoT security (Phase 3): device authentication, encrypted telemetry over MQTT/HTTP, and data-pipeline isolation."
+        },
+        {
+          "ar": "الأمان التشغيلي والامتثال: سجلات التدقيق، النسخ الاحتياطي والاستعادة، الخصوصية، وتقليل البيانات.",
+          "en": "Operational security & compliance: audit logs, backup and recovery, privacy, and data minimization."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "ضوابط الأمان المعتمدة (SEC-001 .. SEC-015)",
+        "en": "Adopted Security Controls (SEC-001 .. SEC-015)"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "الضابط", "en": "Control" },
+        { "ar": "السبب / القيمة", "en": "Why / Value" }
+      ],
+      "rows": [
+        [
+          { "ar": "SEC-001", "en": "SEC-001" },
+          { "ar": "التحكم بالوصول حسب الدور (RBAC)", "en": "Role-Based Access Control (RBAC)" },
+          { "ar": "يمنع وصول الأدوار غير المصرّح لها إلى العمليات المالية والتسعير والمخزون؛ أساس فصل المسؤوليات.", "en": "Prevents unauthorized roles from reaching finance, pricing, and inventory operations; foundation of separation of duties." }
+        ],
+        [
+          { "ar": "SEC-002", "en": "SEC-002" },
+          { "ar": "مصادقة متعددة العوامل للمسؤولين (MFA)", "en": "Multi-Factor Authentication for admins (MFA)" },
+          { "ar": "يحمي حسابات المالك والإدارة عالية الامتياز من اختطاف بيانات الاعتماد.", "en": "Protects high-privilege owner/admin accounts from credential takeover." }
+        ],
+        [
+          { "ar": "SEC-003", "en": "SEC-003" },
+          { "ar": "تشفير النقل عبر TLS", "en": "TLS transport encryption" },
+          { "ar": "يمنع التنصّت والتلاعب بالبيانات أثناء نقلها بين التطبيق والخوادم والبوابات.", "en": "Prevents eavesdropping and tampering of data in transit between app, servers, and gateways." }
+        ],
+        [
+          { "ar": "SEC-004", "en": "SEC-004" },
+          { "ar": "تجزئة كلمات المرور وتحديد معدل طلبات OTP", "en": "Password hashing + OTP rate-limiting" },
+          { "ar": "يحمي بيانات الاعتماد المخزّنة ويحدّ من هجمات التخمين وإساءة استخدام رمز التحقق.", "en": "Protects stored credentials and limits brute-force and OTP-abuse attacks." }
+        ],
+        [
+          { "ar": "SEC-005", "en": "SEC-005" },
+          { "ar": "امتثال PCI عبر بوابة الدفع (دون تخزين البطاقة)", "en": "PCI compliance via gateway (no card storage)" },
+          { "ar": "يبقي المنصة خارج نطاق تخزين بيانات البطاقة ويقلّل المسؤولية والمخاطر المالية.", "en": "Keeps the platform out of cardholder-data storage scope, reducing liability and financial risk." }
+        ],
+        [
+          { "ar": "SEC-006", "en": "SEC-006" },
+          { "ar": "سجلات التدقيق", "en": "Audit logs" },
+          { "ar": "يوفّر أثرًا غير قابل للإنكار للتغييرات الحساسة (تسعير، مخزون، استرداد) لحل النزاعات.", "en": "Provides a non-repudiable trail of sensitive changes (pricing, stock, refunds) for dispute resolution." }
+        ],
+        [
+          { "ar": "SEC-007", "en": "SEC-007" },
+          { "ar": "النسخ الاحتياطي والاستعادة (RPO/RTO)", "en": "Backup & recovery (RPO/RTO)" },
+          { "ar": "يضمن استمرارية العمل واستعادة البيانات بعد الأعطال؛ RPO 24 ساعة / RTO 4 ساعات (افتراض).", "en": "Ensures business continuity and data recovery after failures; RPO 24h / RTO 4h (Assumption)." }
+        ],
+        [
+          { "ar": "SEC-008", "en": "SEC-008" },
+          { "ar": "مصادقة أجهزة إنترنت الأشياء وتشفير القياسات", "en": "IoT device auth + encrypted telemetry" },
+          { "ar": "يمنع حقن قياسات مزيّفة أو إنذارات كاذبة ويحمي سلامة بيانات المراقبة.", "en": "Prevents spoofed readings or false alerts and protects the integrity of monitoring data." }
+        ],
+        [
+          { "ar": "SEC-009", "en": "SEC-009" },
+          { "ar": "الخصوصية وتقليل البيانات", "en": "Privacy & data minimization" },
+          { "ar": "يجمع الحد الأدنى الضروري من البيانات الشخصية ويقلّل أثر أي تسريب محتمل.", "en": "Collects only the minimum necessary personal data, reducing the impact of any potential breach." }
+        ],
+        [
+          { "ar": "SEC-010", "en": "SEC-010" },
+          { "ar": "التوافق مع OWASP Top 10", "en": "OWASP Top 10 alignment" },
+          { "ar": "يعالج فئات الثغرات الأكثر شيوعًا في تطبيقات الويب والـ APIs بشكل منهجي.", "en": "Systematically addresses the most common vulnerability classes in web and API applications." }
+        ],
+        [
+          { "ar": "SEC-011", "en": "SEC-011" },
+          { "ar": "دورة حياة JWT", "en": "JWT lifecycle" },
+          { "ar": "يدير إصدار الرموز وانتهاءها وتجديدها وإبطالها لضمان جلسات آمنة قصيرة العمر.", "en": "Manages token issuance, expiry, refresh, and revocation to ensure secure short-lived sessions." }
+        ],
+        [
+          { "ar": "SEC-012", "en": "SEC-012" },
+          { "ar": "أقل صلاحية ونطاق البيانات", "en": "Least-privilege & data scoping" },
+          { "ar": "يمنح كل دور الحد الأدنى من الوصول ويقيّد رؤية البيانات على نطاق الفرع/المهمة.", "en": "Grants each role minimum access and scopes data visibility to branch/assignment level." }
+        ],
+        [
+          { "ar": "SEC-013", "en": "SEC-013" },
+          { "ar": "تخزين الكائنات الآمن", "en": "Secure object storage" },
+          { "ar": "يحمي الصور وإثباتات التسليم ووثائق الخدمة عبر روابط مؤقّتة موقّعة وصلاحيات مضبوطة.", "en": "Protects images, delivery proofs, and service documents via signed temporary URLs and controlled permissions." }
+        ],
+        [
+          { "ar": "SEC-014", "en": "SEC-014" },
+          { "ar": "تحديد معدل استدعاء الـ API", "en": "API rate limiting" },
+          { "ar": "يحدّ من إساءة الاستخدام وهجمات الحرمان من الخدمة والزحف غير المصرّح للبيانات.", "en": "Limits abuse, denial-of-service attacks, and unauthorized data scraping." }
+        ],
+        [
+          { "ar": "SEC-015", "en": "SEC-015" },
+          { "ar": "تنبيهات الشذوذ", "en": "Anomaly alerting" },
+          { "ar": "يكتشف الأنماط غير الطبيعية (محاولات دخول، إنذارات إنترنت الأشياء، تغييرات أسعار مفاجئة) مبكرًا.", "en": "Detects abnormal patterns (login attempts, IoT alerts, sudden price changes) early." }
+        ]
+      ],
+      "caption": {
+        "ar": "الضوابط الأمنية المعتمدة للمنصة مع تبرير القيمة لكل ضابط.",
+        "en": "Adopted platform security controls with value justification for each."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المصادقة والتفويض",
+        "en": "Authentication & Authorization"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يُبنى نموذج الهوية على مبدأين: التحقق من الهوية (المصادقة) وتحديد ما يُسمح به (التفويض). يسجّل العملاء عبر رقم الجوال ورمز OTP (FR-001) مع تحديد معدل الطلبات (SEC-004)، بينما يخضع المسؤولون لمصادقة متعددة العوامل إلزامية (SEC-002). تُدار الجلسات عبر رموز JWT قصيرة العمر مع رموز تجديد وإبطال (SEC-011)، ويُطبَّق التفويض عبر RBAC (SEC-001) ومبدأ أقل صلاحية ونطاق البيانات (SEC-012) بحيث يرى الفني مهامه فقط، ويرى مدير المخزون فرعه فقط، ويُحصر التسعير والمالية والأدوار في صلاحيات المالك والإدارة المعتمدة.",
+        "en": "The identity model rests on two principles: verifying who you are (authentication) and defining what you may do (authorization). Customers register via mobile number and OTP (FR-001) with rate limiting (SEC-004), while admins are subject to mandatory multi-factor authentication (SEC-002). Sessions are managed through short-lived JWTs with refresh and revocation (SEC-011), and authorization is enforced through RBAC (SEC-001) and least-privilege/data scoping (SEC-012) — so a Technician sees only their jobs, an Inventory Manager sees only their branch, and pricing, finance, and roles are restricted to the Shop Owner and authorized admins."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": { "ar": "RBAC والتفويض", "en": "RBAC & Authorization" },
+          "text": { "ar": "تسع أدوار محددة (عميل، مالك، إدارة، مخزون، لوجستيات، فني، مسؤول إنترنت الأشياء) بصلاحيات مفصّلة ونطاق بيانات مقيّد. يمنع أي دور من تجاوز حدوده التشغيلية.", "en": "Nine defined roles (Customer, Owner, Admin, Inventory, Logistics, Technician, IoT Admin, etc.) with granular permissions and scoped data. Prevents any role from crossing its operational boundary." },
+          "icon": "users",
+          "badge": { "label": { "ar": "MVP", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "MFA للمسؤولين", "en": "Admin MFA" },
+          "text": { "ar": "مصادقة متعددة العوامل إلزامية لكل حساب إداري عالي الامتياز يمسّ المالية أو التسعير أو الأدوار، لحماية الأصول الأكثر حساسية من اختطاف الحساب.", "en": "Mandatory multi-factor authentication for every high-privilege admin account touching finance, pricing, or roles, protecting the most sensitive assets from account takeover." },
+          "icon": "shield",
+          "badge": { "label": { "ar": "MVP", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "دورة حياة JWT", "en": "JWT Lifecycle" },
+          "text": { "ar": "رموز وصول قصيرة العمر عبر REST /api/v1 مع رموز تجديد وإبطال فوري عند تسجيل الخروج أو الاشتباه، ما يحدّ نافذة استغلال أي رمز مسرّب.", "en": "Short-lived access tokens over REST /api/v1 with refresh tokens and instant revocation on logout or suspicion, limiting the exploitation window of any leaked token." },
+          "icon": "api",
+          "badge": { "label": { "ar": "MVP", "en": "MVP" }, "status": "mvp" }
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نموذج التهديد ومناطق مخاطر العمليات الإدارية",
+        "en": "Threat Model & Admin Operational Risk Areas"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يركّز نموذج التهديد على المخاطر ذات الأثر التشغيلي والمالي المباشر في متجر طاقة يديره مالك واحد، حيث تتركّز الامتيازات وتقلّ الرقابة المتعددة. الجدول التالي يربط كل خطر بأثره وبالضابط المعالج له.",
+        "en": "The threat model focuses on risks with direct operational and financial impact in an owner-operated energy shop, where privileges are concentrated and multi-person oversight is limited. The table below maps each risk to its impact and the mitigating control."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الخطر", "en": "Risk" },
+        { "ar": "الأثر", "en": "Impact" },
+        { "ar": "الضابط المعالِج", "en": "Control" }
+      ],
+      "rows": [
+        [
+          { "ar": "تغيير غير مصرّح للسعر أو المخزون", "en": "Unauthorized price/stock change" },
+          { "ar": "خسارة إيراد، بيع بأسعار خاطئة، فقدان دقة المخزون وثقة الإدارة.", "en": "Revenue loss, selling at wrong prices, loss of stock accuracy and management trust." },
+          { "ar": "RBAC (SEC-001)، اعتماد التغييرات الحساسة وتدقيقها (BR-008)، سجلات التدقيق (SEC-006).", "en": "RBAC (SEC-001), approval + audit of sensitive changes (BR-008), audit logs (SEC-006)." }
+        ],
+        [
+          { "ar": "البيع الزائد للمخزون", "en": "Overselling inventory" },
+          { "ar": "طلبات لا يمكن تنفيذها، إلغاءات، تعويضات، وتضرّر ثقة العميل.", "en": "Unfulfillable orders, cancellations, refunds, and damaged customer trust." },
+          { "ar": "حجز المخزون عند التأكيد (BR-001)، سلامة البيانات (NFR-006)، حركات المخزون بالأرقام التسلسلية (FR-030).", "en": "Stock reservation at confirmation (BR-001), data integrity (NFR-006), inventory movements with serials (FR-030)." }
+        ],
+        [
+          { "ar": "نزاعات المدفوعات والاسترداد", "en": "Payment & refund disputes" },
+          { "ar": "خلاف مع العميل أو البنك، ردود مبالغ، تكاليف تسوية وسمعة.", "en": "Customer/bank disputes, chargebacks, settlement costs, and reputation risk." },
+          { "ar": "الاسترداد عبر البوابة مع تدقيق (BR-004)، عدم تخزين البطاقة (SEC-005/BR-015)، المطابقة (FR-035).", "en": "Gateway-only refunds with audit (BR-004), no card storage (SEC-005/BR-015), reconciliation (FR-035)." }
+        ],
+        [
+          { "ar": "نزاعات إثبات التسليم", "en": "Delivery-proof disputes" },
+          { "ar": "خلاف حول استلام الطلب، طلبات استرداد احتيالية، تعطّل إغلاق الطلبات.", "en": "Disputes over receipt, fraudulent refund claims, blocked order closure." },
+          { "ar": "إثبات التسليم POD (FR-031)، لا يُغلق الطلب إلا بإثبات (BR-010)، تخزين آمن للأدلة (SEC-013).", "en": "Proof of delivery POD (FR-031), order closed only with proof (BR-010), secure evidence storage (SEC-013)." }
+        ],
+        [
+          { "ar": "إنذارات كاذبة لأجهزة إنترنت الأشياء", "en": "IoT false alerts" },
+          { "ar": "تذاكر صيانة زائفة، إرهاق تشغيلي، وفقدان الثقة في المراقبة المدفوعة.", "en": "Bogus maintenance tickets, operational fatigue, and lost trust in paid monitoring." },
+          { "ar": "مصادقة الأجهزة وتشفير القياسات (SEC-008)، عتبات لكل نوع جهاز (BR-009)، تنبيهات الشذوذ (SEC-015).", "en": "Device auth + encrypted telemetry (SEC-008), per-device-type thresholds (BR-009), anomaly alerting (SEC-015)." }
+        ],
+        [
+          { "ar": "تسريب بيانات العملاء", "en": "Customer data exposure" },
+          { "ar": "انتهاك خصوصية، مسؤولية قانونية، وفقدان ثقة السوق.", "en": "Privacy breach, legal liability, and loss of market trust." },
+          { "ar": "تقليل البيانات (SEC-009)، أقل صلاحية (SEC-012)، TLS (SEC-003)، تدقيق الوصول (SEC-006).", "en": "Data minimization (SEC-009), least privilege (SEC-012), TLS (SEC-003), access audit (SEC-006)." }
+        ]
+      ],
+      "caption": {
+        "ar": "المخاطر الإدارية عالية الأثر مربوطة بالأثر والضوابط المعالِجة.",
+        "en": "High-impact admin risks mapped to impact and mitigating controls."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": {
+        "ar": "مصفوفة تقييم المخاطر",
+        "en": "Risk Assessment Matrix"
+      }
+    },
+    {
+      "type": "matrix",
+      "rowHeader": { "ar": "الخطر", "en": "Risk" },
+      "columns": [
+        { "ar": "الاحتمالية", "en": "Likelihood" },
+        { "ar": "الأثر", "en": "Impact" },
+        { "ar": "الأولوية", "en": "Priority" }
+      ],
+      "rows": [
+        {
+          "label": { "ar": "تغيير غير مصرّح للسعر/المخزون", "en": "Unauthorized price/stock change" },
+          "cells": ["partial", "full", "full"]
+        },
+        {
+          "label": { "ar": "البيع الزائد للمخزون", "en": "Overselling inventory" },
+          "cells": ["full", "full", "full"]
+        },
+        {
+          "label": { "ar": "نزاعات المدفوعات والاسترداد", "en": "Payment & refund disputes" },
+          "cells": ["partial", "full", "full"]
+        },
+        {
+          "label": { "ar": "نزاعات إثبات التسليم", "en": "Delivery-proof disputes" },
+          "cells": ["partial", "partial", "partial"]
+        },
+        {
+          "label": { "ar": "إنذارات كاذبة لأجهزة إنترنت الأشياء", "en": "IoT false alerts" },
+          "cells": ["partial", "partial", "partial"]
+        },
+        {
+          "label": { "ar": "تسريب بيانات العملاء", "en": "Customer data exposure" },
+          "cells": ["none", "full", "full"]
+        }
+      ],
+      "legend": [
+        { "symbol": "●", "meaning": { "ar": "مرتفع", "en": "High" } },
+        { "symbol": "◐", "meaning": { "ar": "متوسط", "en": "Medium" } },
+        { "symbol": "○", "meaning": { "ar": "منخفض", "en": "Low" } }
+      ],
+      "caption": {
+        "ar": "تقدير نسبي للاحتمالية والأثر والأولوية؛ يُراجع بعد UAT وبيانات التشغيل الفعلية.",
+        "en": "Relative estimate of likelihood, impact, and priority; to be revisited after UAT and real operational data."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الضوابط المتوافقة مع OWASP",
+        "en": "OWASP-Aligned Controls"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "التحكم في الوصول المعطّل: فرض RBAC (SEC-001) وأقل صلاحية ونطاق البيانات (SEC-012) على مستوى كل نقطة نهاية /api/v1.",
+          "en": "Broken access control: enforce RBAC (SEC-001) and least-privilege/data scoping (SEC-012) at every /api/v1 endpoint."
+        },
+        {
+          "ar": "إخفاقات التشفير: TLS للنقل (SEC-003)، تجزئة كلمات المرور (SEC-004)، وتشفير قياسات إنترنت الأشياء (SEC-008).",
+          "en": "Cryptographic failures: TLS in transit (SEC-003), password hashing (SEC-004), and encrypted IoT telemetry (SEC-008)."
+        },
+        {
+          "ar": "الحقن: التحقق من المدخلات والاستعلامات المعلَّمة على جميع نقاط الـ API والبحث (API-005).",
+          "en": "Injection: input validation and parameterized queries across all API and search endpoints (API-005)."
+        },
+        {
+          "ar": "فشل المصادقة والتعريف: MFA للمسؤولين (SEC-002)، دورة حياة JWT (SEC-011)، وتحديد معدل OTP (SEC-004).",
+          "en": "Identification & authentication failures: admin MFA (SEC-002), JWT lifecycle (SEC-011), and OTP rate limiting (SEC-004)."
+        },
+        {
+          "ar": "التصميم غير الآمن: قواعد عمل تمنع البيع الزائد (BR-001) والاسترداد خارج البوابة (BR-004) على مستوى المنطق لا الواجهة فقط.",
+          "en": "Insecure design: business rules preventing overselling (BR-001) and off-gateway refunds (BR-004) enforced at logic level, not just UI."
+        },
+        {
+          "ar": "إخفاقات التسجيل والمراقبة: سجلات التدقيق (SEC-006) وتنبيهات الشذوذ (SEC-015) على العمليات الحساسة.",
+          "en": "Logging & monitoring failures: audit logs (SEC-006) and anomaly alerting (SEC-015) on sensitive operations."
+        },
+        {
+          "ar": "سوء التهيئة الأمنية وإساءة الاستخدام: تحديد معدل الـ API (SEC-014) وتخزين الكائنات الآمن بروابط موقّعة (SEC-013).",
+          "en": "Security misconfiguration & abuse: API rate limiting (SEC-014) and secure object storage with signed URLs (SEC-013)."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار: الاسترداد والمدفوعات عبر البوابة حصراً",
+        "en": "Decision: Refunds & payments via gateway only"
+      },
+      "text": {
+        "ar": "تُنفَّذ جميع عمليات الاسترداد عبر بوابة الدفع مع تدقيق كامل (BR-004)، ولا تُخزَّن بيانات البطاقة إطلاقًا (SEC-005/BR-015). هذا القرار يبقي المنصة خارج نطاق تخزين بيانات حاملي البطاقات ويقلّل المسؤولية القانونية والمالية.",
+        "en": "All refunds are executed via the payment gateway with full audit (BR-004), and card data is never stored (SEC-005/BR-015). This decision keeps the platform out of cardholder-data storage scope and reduces legal and financial liability."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض: النسخ الاحتياطي والاستعادة",
+        "en": "Assumption: Backup & recovery targets"
+      },
+      "text": {
+        "ar": "تُعتمد قيم RPO 24 ساعة و RTO 4 ساعات ونسبة توفّر 99.5% كافتراضات أولية (SEC-007/NFR-003/NFR-011) إلى حين تأكيد المالك لمستوى الخدمة المطلوب وميزانية الاستضافة.",
+        "en": "RPO 24h, RTO 4h, and 99.5% availability are adopted as initial assumptions (SEC-007/NFR-003/NFR-011) until the owner confirms the required service level and hosting budget."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": {
+        "ar": "الخصوصية والمراجعة القانونية المحلية",
+        "en": "Privacy & local legal review"
+      },
+      "text": {
+        "ar": "يجب نشر سياسة خصوصية واضحة تلتزم بتقليل البيانات (SEC-009)، وتخضع لمراجعة قانونية محلية وفق دولة التشغيل والعملة وقانون حماية البيانات (سؤال مفتوح). يتوسّع دور القياس والتشغيل الرقمي للطاقة عالميًا ما يرفع سقف توقعات الخصوصية والحوكمة [S5].",
+        "en": "A clear privacy policy committed to data minimization (SEC-009) must be published and subjected to local legal review per operating country, currency, and data-protection law (open question). The role of digital metering and energy operations is expanding globally, raising expectations for privacy and governance [S5]."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قائمة قبول الأمان",
+        "en": "Security Acceptance Checklist"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير القبول قبل الإطلاق",
+        "en": "Pre-launch acceptance criteria"
+      },
+      "items": [
+        {
+          "ar": "تفعيل RBAC (SEC-001) والتحقق من فصل الأدوار عبر TC-026 دون أي تسريب صلاحيات بين الأدوار.",
+          "en": "RBAC (SEC-001) enabled and role separation verified via TC-026 with no privilege leakage between roles."
+        },
+        {
+          "ar": "فرض MFA (SEC-002) على جميع حسابات الإدارة عالية الامتياز واختبار تسجيل الدخول عبر TC-002.",
+          "en": "MFA (SEC-002) enforced on all high-privilege admin accounts and login tested via TC-002."
+        },
+        {
+          "ar": "تحديد معدل طلبات OTP (SEC-004) واختبار التسجيل عبر TC-001 دون إمكانية إساءة الاستخدام.",
+          "en": "OTP rate limiting (SEC-004) applied and registration tested via TC-001 with no abuse path."
+        },
+        {
+          "ar": "منع البيع الزائد عبر حجز المخزون (BR-001) مؤكَّد باختبار TC-023 دون أي حالة تجاوز.",
+          "en": "Overselling prevented through stock reservation (BR-001), confirmed by TC-023 with zero oversell cases."
+        },
+        {
+          "ar": "الاسترداد عبر البوابة مع تدقيق (BR-004/SEC-005) مؤكَّد عبر TC-027 ودون تخزين بيانات بطاقة.",
+          "en": "Gateway refunds with audit (BR-004/SEC-005) confirmed via TC-027 with no card data stored."
+        },
+        {
+          "ar": "سجلات التدقيق (SEC-006) تلتقط تغييرات الأسعار والمخزون والاسترداد والأدوار، ومختبرة عبر TC-028.",
+          "en": "Audit logs (SEC-006) capture price, stock, refund, and role changes, tested via TC-028."
+        },
+        {
+          "ar": "إغلاق الطلب فقط بإثبات التسليم (BR-010) وتخزين الأدلة بشكل آمن (SEC-013)، مؤكَّد عبر TC-024.",
+          "en": "Order closed only with proof of delivery (BR-010) and evidence stored securely (SEC-013), confirmed via TC-024."
+        },
+        {
+          "ar": "مصادقة أجهزة إنترنت الأشياء وتشفير القياسات (SEC-008) مؤكَّدة عبر TC-017/TC-018 قبل تجربة IoT.",
+          "en": "IoT device authentication and encrypted telemetry (SEC-008) confirmed via TC-017/TC-018 before the IoT pilot."
+        },
+        {
+          "ar": "TLS (SEC-003) وتحديد معدل الـ API (SEC-014) مفعّلان على جميع نقاط /api/v1 الإنتاجية.",
+          "en": "TLS (SEC-003) and API rate limiting (SEC-014) active on all production /api/v1 endpoints."
+        },
+        {
+          "ar": "سياسة الخصوصية منشورة وخاضعة لمراجعة قانونية محلية، وتقليل البيانات (SEC-009) مطبَّق فعليًا.",
+          "en": "Privacy policy published and under local legal review, with data minimization (SEC-009) effectively applied."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["roles", "architecture", "api"]
+    }
+  ]
+}

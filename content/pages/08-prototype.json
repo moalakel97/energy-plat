@@ -1,0 +1,612 @@
+{
+  "slug": "prototype",
+  "code": "PROTO",
+  "order": 8,
+  "category": "product",
+  "icon": "compass",
+  "title": {
+    "ar": "مواصفات النموذج التفاعلي",
+    "en": "Clickable Prototype Specification"
+  },
+  "subtitle": {
+    "ar": "كيف تتصل الشاشات وتتصرف قبل التطوير.",
+    "en": "How screens connect and behave before development."
+  },
+  "summary": {
+    "ar": "خريطة التدفق، قواعد التفاعل، التنقل، الحالات، وملاحظات التسليم.",
+    "en": "Flow map, interaction rules, navigation, states, handoff notes."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يحوّل النموذج التفاعلي القابل للنقر مخرجات تصميم الواجهات (RM-002) إلى تجربة قابلة للاختبار قبل كتابة أي سطر برمجي، بحيث نتحقق من رحلة العميل والمشغّل، ونثبّت قواعد التفاعل والتنقل والحالات، ونحصل على موافقة صاحب المتجر على السلوك المتوقع. هذه المواصفة تغطي المسارات الحرجة للنسخة الأولى (MVP): التصفح والبحث (FEAT-002/003)، السلة والدفع (FEAT-004)، تتبع الطلب (FEAT-005)، والدخول عبر OTP (FEAT-001)، مع نمط تنقل موحّد بخمسة تبويبات، وسلوك محدد لكل حالة (فارغة/تحميل/خطأ/نجاح) لتقليل مخاطر إعادة العمل في مرحلة التطوير (RM-003).",
+        "en": "The clickable prototype turns the UI design output (RM-002) into a testable experience before any code is written. It lets us validate the customer and operator journeys, lock the interaction, navigation, and state rules, and secure the Shop Owner's sign-off on expected behavior. This specification covers the MVP-critical paths: discovery and search (FEAT-002/003), cart and checkout (FEAT-004), order tracking (FEAT-005), and OTP sign-in (FEAT-001), on a unified five-tab navigation model with defined behavior for every state (empty/loading/error/success) to cut rework risk in development (RM-003)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التجارية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "النموذج التفاعلي ليس شاشات ثابتة، بل تجربة قابلة للنقر تحاكي التنقل الحقيقي وردود الفعل. الهدف هو اتخاذ قرارات التصميم مبكرًا حيث تكون تكلفة التغيير منخفضة، وتوحيد فهم الفريق التقني والتجاري لسلوك المنتج، وتوفير مرجع دقيق يعتمد عليه المطورون أثناء بناء تطبيق العميل ولوحة الإدارة. كما يخدم النموذج أهداف العمل مباشرة: تحسين معدل التحويل من التصفح إلى الشراء (BG-001)، ورفع ثقة العميل عبر وضوح التتبع والمعلومات والدفع (BG-003).",
+        "en": "The prototype is not static screens; it is a clickable experience that simulates real navigation and feedback. Its purpose is to make design decisions early, where the cost of change is low, to align the technical and commercial teams on product behavior, and to give developers a precise reference while building the customer app and admin panel. It serves business goals directly: improving the view-to-purchase conversion rate (BG-001) and raising customer trust through clear tracking, information, and payment visibility (BG-003)."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "التحقق قبل التطوير",
+            "en": "Validate Before Build"
+          },
+          "text": {
+            "ar": "اختبار المسارات الحرجة مع صاحب المتجر ومستخدمين عيّنة قبل مرحلة MVP (RM-003)، لاكتشاف مشكلات التدفق مبكرًا.",
+            "en": "Test critical paths with the Shop Owner and sample users before the MVP phase (RM-003), catching flow issues early."
+          },
+          "icon": "compass",
+          "badge": {
+            "label": {
+              "ar": "تصميم",
+              "en": "Design"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "مرجع سلوكي للمطورين",
+            "en": "Behavioral Reference"
+          },
+          "text": {
+            "ar": "قواعد تفاعل وحالات موثّقة تُترجم مباشرة إلى منطق واجهة، وتقلل الغموض والأسئلة أثناء التطوير.",
+            "en": "Documented interaction and state rules that translate directly into UI logic, reducing ambiguity and back-and-forth during development."
+          },
+          "icon": "layout",
+          "badge": {
+            "label": {
+              "ar": "أساسي",
+              "en": "MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "دعم قرار الأعمال",
+            "en": "De-risk the Investment"
+          },
+          "text": {
+            "ar": "موافقة موثّقة على التجربة تقلل مخاطر إعادة العمل وتربط النطاق بأهداف التحويل والثقة (BG-001/BG-003).",
+            "en": "Documented sign-off on the experience lowers rework risk and ties scope to conversion and trust goals (BG-001/BG-003)."
+          },
+          "icon": "check",
+          "badge": {
+            "label": {
+              "ar": "قرار",
+              "en": "Decision"
+            },
+            "status": "decision"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نطاق النموذج التفاعلي",
+        "en": "Prototype Scope"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "داخل النطاق: المسارات الحرجة لتطبيق العميل ضمن MVP — الدخول عبر OTP (FEAT-001)، الرئيسية والاكتشاف (FEAT-002)، الكتالوج والبحث (FEAT-003)، السلة والدفع (FEAT-004)، وتتبع الطلب (FEAT-005).",
+          "en": "In scope: MVP-critical customer app paths — OTP sign-in (FEAT-001), Home & Discovery (FEAT-002), Catalog & Search (FEAT-003), Cart & Checkout (FEAT-004), and Order Tracking (FEAT-005)."
+        },
+        {
+          "ar": "داخل النطاق (عرض مبدئي): مسارات مختارة من لوحة الإدارة — لوحة العمليات (FEAT-011) وإدارة الطلبات (FEAT-013) بمستوى تدفق عالٍ لإثبات المفهوم.",
+          "en": "In scope (preview): selected admin panel paths — Operations Dashboard (FEAT-011) and Order Management (FEAT-013) at a high-level flow to prove the concept."
+        },
+        {
+          "ar": "خارج النطاق للنسخة الأولى من النموذج: لوحة IoT للعميل (FEAT-008) والولاء والمحفظة (FEAT-010) وحجز الخدمة (FEAT-006) — تُنمذَج في مرحلة لاحقة حسب الترتيب المرحلي.",
+          "en": "Out of scope for the first prototype version: Customer IoT Dashboard (FEAT-008), Loyalty & Wallet (FEAT-010), and Service Booking (FEAT-006) — prototyped later per phasing."
+        },
+        {
+          "ar": "النموذج يحاكي التنقل والحالات فقط؛ لا يتضمن بيانات حقيقية أو تكاملات (دفع، رسائل، خرائط، شحن) — تُعالَج في التطوير الفعلي.",
+          "en": "The prototype simulates navigation and states only; it contains no real data or integrations (payment, SMS, maps, courier) — those are handled in actual development."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خريطة تدفق النموذج",
+        "en": "Prototype Flow Map"
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "المسار الأساسي: من الاكتشاف إلى تتبع الطلب",
+        "en": "Primary Path: From Discovery to Order Tracking"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": {
+            "ar": "الإطلاق والدخول",
+            "en": "Launch & Sign-in"
+          },
+          "text": {
+            "ar": "تصفح كضيف (FR-005) أو تسجيل عبر رقم الجوال ورمز OTP (FR-001)؛ الدخول مطلوب فقط عند إتمام الطلب.",
+            "en": "Browse as guest (FR-005) or register via mobile number and OTP (FR-001); sign-in is required only at checkout."
+          },
+          "actor": {
+            "ar": "العميل / الضيف",
+            "en": "Customer / Guest"
+          }
+        },
+        {
+          "title": {
+            "ar": "الاكتشاف والبحث",
+            "en": "Discover & Search"
+          },
+          "text": {
+            "ar": "تصفح الفئات (FR-006) والبحث والفلترة والفرز (FR-007)؛ فئات الطاقة المتجددة وغير المتجددة والذكية والخدمات.",
+            "en": "Browse categories (FR-006), search, filter, and sort (FR-007); renewable, non-renewable, smart/IoT, and services categories."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "تفاصيل المنتج",
+            "en": "Product Detail"
+          },
+          "text": {
+            "ar": "المواصفات والضمان (FR-008)، حالة التوفر (FR-009)، والإكسسوارات/الخدمات المتوافقة (FR-010)؛ منتجات عرض السعر فقط تظهر زر طلب عرض (BR-002).",
+            "en": "Specs and warranty (FR-008), availability state (FR-009), and compatible accessories/services (FR-010); quote-only products show a Request Quote action (BR-002)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "السلة والدفع",
+            "en": "Cart & Checkout"
+          },
+          "text": {
+            "ar": "تعديل الكميات (FR-011)، الكوبون والضريبة والشحن ورسوم التركيب (FR-012)، ثم الدفع (أونلاين/نقدًا/تحويل بنكي) (FR-013).",
+            "en": "Adjust quantities (FR-011), apply coupon, tax, shipping, and install fee (FR-012), then pay (online/cash/bank transfer) (FR-013)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "التأكيد والتتبع",
+            "en": "Confirm & Track"
+          },
+          "text": {
+            "ar": "تأكيد الطلب (FR-014) وحجز المخزون (BR-001)، ثم متابعة الخط الزمني لحالة الطلب حتى إثبات التسليم (FR-016).",
+            "en": "Order confirmation (FR-014) with stock reservation (BR-001), then follow the order status timeline through to proof of delivery (FR-016)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "المسار الحرج الذي يجب أن يجتازه المستخدم في النموذج دون توقف؛ كل خطوة ترتبط بمتطلب وظيفي (FR) قابل للاختبار.",
+        "en": "The critical path the user must complete in the prototype without friction; each step maps to a testable functional requirement (FR)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قواعد التفاعل",
+        "en": "Interaction Rules"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "العنصر",
+          "en": "Element"
+        },
+        {
+          "ar": "السلوك",
+          "en": "Behavior"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "زر أساسي (إضافة للسلة / إتمام الدفع)",
+            "en": "Primary button (Add to Cart / Checkout)"
+          },
+          {
+            "ar": "نقرة واحدة تؤكد الإجراء وتعطي تغذية راجعة فورية؛ يتحول لحالة تحميل ويُعطَّل أثناء المعالجة لمنع النقر المزدوج والطلب المكرر.",
+            "en": "Single tap confirms the action with instant feedback; switches to a loading state and disables during processing to prevent double taps and duplicate submissions."
+          }
+        ],
+        [
+          {
+            "ar": "شريط البحث",
+            "en": "Search bar"
+          },
+          {
+            "ar": "اقتراحات فورية أثناء الكتابة، مع دعم الفلترة والفرز (FR-007)؛ عند عدم وجود نتائج تُعرض حالة فارغة مع اقتراحات بديلة.",
+            "en": "Live suggestions while typing, with filter and sort support (FR-007); on no results, shows an empty state with alternative suggestions."
+          }
+        ],
+        [
+          {
+            "ar": "بطاقة المنتج",
+            "en": "Product card"
+          },
+          {
+            "ar": "النقر يفتح تفاصيل المنتج (FR-008)؛ تعرض شارة التوفر (متوفر/منخفض/طلب مسبق/غير متوفر/عرض سعر) بلون مميز (FR-009).",
+            "en": "Tap opens product detail (FR-008); shows an availability badge (in stock / low / preorder / out / quote-only) with a distinct color (FR-009)."
+          }
+        ],
+        [
+          {
+            "ar": "محدّد الكمية",
+            "en": "Quantity stepper"
+          },
+          {
+            "ar": "لا يتجاوز الكمية المتاحة في المخزون؛ يُعطّل الزيادة عند بلوغ الحد ويعرض رسالة \"الكمية القصوى المتاحة\" دون السماح بالبيع الزائد (NFR-006).",
+            "en": "Cannot exceed available stock; disables increment at the limit and shows a \"max available\" message, preventing oversell (NFR-006)."
+          }
+        ],
+        [
+          {
+            "ar": "حقل الإدخال (الجوال / OTP / العنوان)",
+            "en": "Input field (mobile / OTP / address)"
+          },
+          {
+            "ar": "تحقق فوري عند الخروج من الحقل؛ رسالة خطأ أسفل الحقل مباشرة، ويبقى الزر الأساسي معطّلًا حتى صحة كل الحقول المطلوبة.",
+            "en": "Inline validation on blur; error message directly below the field, and the primary button stays disabled until all required fields are valid."
+          }
+        ],
+        [
+          {
+            "ar": "منتج \"عرض سعر فقط\"",
+            "en": "\"Quote-only\" product"
+          },
+          {
+            "ar": "يُستبدل زر الإضافة للسلة بزر \"طلب عرض سعر\" (BR-002)؛ لا يظهر سعر مباشر بل نموذج طلب عرض للأعمال (B2B).",
+            "en": "The Add-to-Cart button is replaced by a \"Request Quote\" button (BR-002); no direct price shown, instead a B2B quote request form."
+          }
+        ],
+        [
+          {
+            "ar": "إشعار / تنبيه (Toast)",
+            "en": "Toast / notification"
+          },
+          {
+            "ar": "يظهر أعلى الشاشة لتأكيد النجاح أو الخطأ ويختفي تلقائيًا؛ لا يحجب الإجراء التالي ويدعم الاتجاهين RTL/LTR (NFR-010).",
+            "en": "Appears at the top to confirm success or error and auto-dismisses; never blocks the next action and supports both RTL/LTR directions (NFR-010)."
+          }
+        ],
+        [
+          {
+            "ar": "إيماءة الرجوع والتنقل",
+            "en": "Back gesture & navigation"
+          },
+          {
+            "ar": "الرجوع يحافظ على حالة الشاشة السابقة (نتائج البحث، محتوى السلة)؛ لا يفقد المستخدم تقدمه عند التنقل بين التبويبات.",
+            "en": "Back preserves the previous screen's state (search results, cart contents); the user never loses progress when moving across tabs."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "قواعد التفاعل الموحّدة تضمن سلوكًا متسقًا عبر الشاشات وتُترجم مباشرة إلى منطق واجهة أثناء التطوير.",
+        "en": "Unified interaction rules ensure consistent behavior across screens and translate directly into UI logic during development."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نموذج التنقل",
+        "en": "Navigation Model"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يعتمد تطبيق العميل على شريط تبويبات سفلي ثابت بخمسة عناصر يمثّل المهام الأساسية، بحيث يصل المستخدم إلى أي وظيفة رئيسية خلال نقرة أو نقرتين. يظهر الشريط بترتيب RTL في الواجهة العربية، ويحمل شارة عدّاد على تبويب السلة عند وجود عناصر.",
+        "en": "The customer app uses a fixed bottom tab bar with five items representing the core tasks, so any primary function is reachable in one or two taps. The bar renders in RTL order in the Arabic interface and carries a count badge on the Cart tab when items are present."
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "الرئيسية (Home): نقطة البداية للاكتشاف والعروض والفئات المميزة (FEAT-002).",
+          "en": "Home: the starting point for discovery, offers, and featured categories (FEAT-002)."
+        },
+        {
+          "ar": "الفئات (Categories): تصفح شجرة الفئات والبحث والفلترة (FEAT-003 / FR-006 / FR-007).",
+          "en": "Categories: browse the category tree, search, and filter (FEAT-003 / FR-006 / FR-007)."
+        },
+        {
+          "ar": "السلة (Cart): مراجعة العناصر والكميات والرسوم قبل الدفع، مع شارة عدّاد (FEAT-004 / FR-011).",
+          "en": "Cart: review items, quantities, and fees before checkout, with a count badge (FEAT-004 / FR-011)."
+        },
+        {
+          "ar": "الطلبات (Orders): سجل الطلبات والخط الزمني للتتبع وإثبات التسليم (FEAT-005 / FR-015 / FR-016).",
+          "en": "Orders: order history, tracking timeline, and proof of delivery (FEAT-005 / FR-015 / FR-016)."
+        },
+        {
+          "ar": "الحساب (Account): الملف الشخصي والعناوين المحفوظة والدعم والإعدادات وتبديل اللغة (FR-003 / FR-004 / FEAT-007).",
+          "en": "Account: profile, saved addresses, support, settings, and language toggle (FR-003 / FR-004 / FEAT-007)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الحالات والتحقق",
+        "en": "Validation & States"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "لكل شاشة رئيسية أربع حالات يجب أن يعالجها النموذج والتطوير: فارغة، تحميل، خطأ، ونجاح. توثيق هذه الحالات مبكرًا يمنع الثغرات في تجربة المستخدم ويوحّد السلوك عبر التطبيق ولوحة الإدارة.",
+        "en": "Each key screen has four states the prototype and development must handle: empty, loading, error, and success. Documenting these early prevents UX gaps and unifies behavior across the app and admin panel."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        },
+        {
+          "ar": "فارغة (Empty)",
+          "en": "Empty"
+        },
+        {
+          "ar": "تحميل (Loading)",
+          "en": "Loading"
+        },
+        {
+          "ar": "خطأ (Error)",
+          "en": "Error"
+        },
+        {
+          "ar": "نجاح (Success)",
+          "en": "Success"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "نتائج البحث (FR-007)",
+            "en": "Search results (FR-007)"
+          },
+          {
+            "ar": "رسالة \"لا توجد نتائج\" مع اقتراحات فئات وبحث بديل.",
+            "en": "\"No results\" message with suggested categories and alternative searches."
+          },
+          {
+            "ar": "هياكل تحميل (skeleton) لبطاقات المنتجات أثناء الجلب.",
+            "en": "Skeleton placeholders for product cards while fetching."
+          },
+          {
+            "ar": "رسالة تعذّر الاتصال مع زر \"إعادة المحاولة\".",
+            "en": "Connection-failed message with a \"Retry\" button."
+          },
+          {
+            "ar": "شبكة نتائج مع عدد النتائج وخيارات الفرز والفلترة.",
+            "en": "Results grid with result count and sort/filter options."
+          }
+        ],
+        [
+          {
+            "ar": "السلة (FR-011)",
+            "en": "Cart (FR-011)"
+          },
+          {
+            "ar": "سلة فارغة مع دعوة للتصفح وزر يعيد للرئيسية.",
+            "en": "Empty cart with a browse prompt and a button back to Home."
+          },
+          {
+            "ar": "مؤشر تحديث المجاميع عند تغيير الكمية أو الكوبون.",
+            "en": "Recalculating indicator when quantity or coupon changes."
+          },
+          {
+            "ar": "تنبيه \"عنصر لم يعد متوفرًا\" مع خيار الإزالة قبل الدفع.",
+            "en": "\"Item no longer available\" alert with a remove option before checkout."
+          },
+          {
+            "ar": "ملخص واضح للعناصر والرسوم والإجمالي وزر متابعة الدفع.",
+            "en": "Clear summary of items, fees, total, and a proceed-to-checkout button."
+          }
+        ],
+        [
+          {
+            "ar": "الدفع (FR-013)",
+            "en": "Checkout (FR-013)"
+          },
+          {
+            "ar": "طلب اختيار عنوان أو إضافة عنوان جديد قبل المتابعة (FR-004).",
+            "en": "Prompt to select or add a delivery address before proceeding (FR-004)."
+          },
+          {
+            "ar": "حالة معالجة الدفع مع تعطيل الزر لمنع الطلب المكرر.",
+            "en": "Payment processing state with the button disabled to prevent duplicate orders."
+          },
+          {
+            "ar": "رسالة فشل الدفع مع الاحتفاظ ببيانات الطلب وخيار طريقة دفع أخرى.",
+            "en": "Payment-failed message that preserves order data and offers another payment method."
+          },
+          {
+            "ar": "شاشة تأكيد الطلب برقم الطلب وحجز المخزون (FR-014 / BR-001).",
+            "en": "Order confirmation screen with order number and stock reservation (FR-014 / BR-001)."
+          }
+        ],
+        [
+          {
+            "ar": "تتبع الطلب (FR-016)",
+            "en": "Order tracking (FR-016)"
+          },
+          {
+            "ar": "لا توجد طلبات بعد؛ دعوة لبدء أول طلب.",
+            "en": "No orders yet; a prompt to place a first order."
+          },
+          {
+            "ar": "تحميل الخط الزمني وحالة آخر تحديث للطلب.",
+            "en": "Loading the timeline and the order's latest status."
+          },
+          {
+            "ar": "تعذّر تحديث الحالة مع عرض آخر حالة معروفة وزر تحديث.",
+            "en": "Status update failed, showing the last known status with a refresh button."
+          },
+          {
+            "ar": "خط زمني للحالات حتى التسليم مع إثبات التسليم (BR-010).",
+            "en": "Status timeline through to delivery with proof of delivery (BR-010)."
+          }
+        ],
+        [
+          {
+            "ar": "الدخول عبر OTP (FR-001)",
+            "en": "OTP sign-in (FR-001)"
+          },
+          {
+            "ar": "حقل رقم الجوال فارغ مع زر إرسال الرمز معطّل حتى صحة الرقم.",
+            "en": "Empty mobile field with the send-code button disabled until the number is valid."
+          },
+          {
+            "ar": "حالة إرسال الرمز ثم عدّاد لإعادة الإرسال.",
+            "en": "Sending-code state, then a countdown for resend."
+          },
+          {
+            "ar": "رسالة \"رمز غير صحيح\" مع حد لمحاولات الإدخال (SEC-004).",
+            "en": "\"Incorrect code\" message with an attempt-rate limit (SEC-004)."
+          },
+          {
+            "ar": "دخول ناجح والانتقال إلى الوجهة المقصودة (السلة/الرئيسية).",
+            "en": "Successful sign-in and navigation to the intended destination (cart/home)."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "مصفوفة الحالات لكل شاشة حرجة؛ تُعتمد كمعيار قبول للنموذج وتُنقل إلى حالات اختبار التطوير (TC-005/007/009/011).",
+        "en": "State matrix for each critical screen; adopted as prototype acceptance criteria and carried into development test cases (TC-005/007/009/011)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار: نطاق النموذج للنسخة الأولى",
+        "en": "Decision: First Prototype Scope"
+      },
+      "text": {
+        "ar": "يُبنى النموذج التفاعلي الأول حول مسارات MVP للعميل (FEAT-001 إلى FEAT-005) بالإضافة إلى معاينة تدفق إدارة الطلبات في لوحة الإدارة (FEAT-013). تُؤجَّل نمذجة لوحة IoT وحجز الخدمة والولاء إلى دورات لاحقة بما يتوافق مع الترتيب المرحلي للمشروع.",
+        "en": "The first clickable prototype is built around the customer MVP paths (FEAT-001 to FEAT-005) plus a preview of the admin Order Management flow (FEAT-013). Prototyping of the IoT dashboard, service booking, and loyalty is deferred to later cycles in line with the project phasing."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض: بيانات وأصول النموذج",
+        "en": "Assumption: Prototype Data & Assets"
+      },
+      "text": {
+        "ar": "يستخدم النموذج بيانات وصورًا نموذجية تمثيلية لحين تزويد العميل بقائمة المنتجات والأسعار والصور والمواصفات والضمان والمخزون. النموذج لا يعكس أسعارًا نهائية أو ضريبة أو رسوم شحن/تركيب فعلية، وهي تُثبَّت بعد تأكيد العملة والضريبة ونموذج الشحن.",
+        "en": "The prototype uses representative sample data and images until the client provides the product list, prices, images, specs, warranty, and stock. It does not reflect final prices, VAT, or actual shipping/install fees, which are fixed after currency, tax, and the shipping model are confirmed."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "ملاحظات التسليم (مخرَج مرحلة التصميم RM-002)",
+        "en": "Handoff Notes (RM-002 Design Deliverable)"
+      },
+      "text": {
+        "ar": "يُسلَّم النموذج التفاعلي كمخرَج معتمد لمرحلة تصميم تجربة وواجهة المستخدم (RM-002) قبل بدء تطوير MVP (RM-003). حزمة التسليم تشمل: النموذج القابل للنقر مع كل الحالات، خريطة التدفق، جدول قواعد التفاعل، نموذج التنقل، ومصفوفة الحالات كمعيار قبول. يُشترط توقيع صاحب المتجر على السلوك المتوقّع قبل تجميد النطاق البصري وبدء التطوير، وأي تغيير لاحق يُدار عبر طلب تغيير موثّق. تفاصيل نظام التصميم والمكوّنات والألوان والأيقونات مرجعها صفحتا wireframes وui-ux-guide.",
+        "en": "The clickable prototype is delivered as an approved output of the UX/UI design phase (RM-002) before MVP development begins (RM-003). The handoff package includes: the clickable prototype with all states, the flow map, the interaction-rules table, the navigation model, and the state matrix as acceptance criteria. The Shop Owner's sign-off on expected behavior is required before the visual scope is frozen and development starts; any later change is managed via a documented change request. Design-system, component, color, and icon details are referenced in the wireframes and ui-ux-guide pages."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معيار قبول النموذج التفاعلي",
+        "en": "Prototype Acceptance Checklist"
+      },
+      "items": [
+        {
+          "ar": "المسار الحرج (اكتشاف ← تفاصيل ← سلة ← دفع ← تأكيد ← تتبع) قابل للنقر من البداية للنهاية دون طرق مسدودة.",
+          "en": "The critical path (discover → detail → cart → checkout → confirm → track) is clickable end to end with no dead ends."
+        },
+        {
+          "ar": "شريط التبويبات السفلي الخمسة يعمل، ويحافظ التنقل على حالة الشاشات السابقة.",
+          "en": "The five-item bottom tab bar works, and navigation preserves prior screen state."
+        },
+        {
+          "ar": "كل شاشة حرجة تعرض الحالات الأربع (فارغة/تحميل/خطأ/نجاح) بسلوك مطابق للمصفوفة.",
+          "en": "Every critical screen shows all four states (empty/loading/error/success) matching the state matrix."
+        },
+        {
+          "ar": "قواعد التفاعل (تعطيل الأزرار، منع البيع الزائد، تحقق الحقول، عرض السعر فقط) مطبّقة كما هو موثّق.",
+          "en": "Interaction rules (button disabling, oversell prevention, field validation, quote-only) are applied as documented."
+        },
+        {
+          "ar": "النموذج يعمل بالاتجاهين RTL/LTR ويدعم تبديل اللغة العربية/الإنجليزية (NFR-010).",
+          "en": "The prototype works in both RTL/LTR and supports Arabic/English language toggle (NFR-010)."
+        },
+        {
+          "ar": "حصلنا على توقيع صاحب المتجر على السلوك المتوقع قبل تجميد النطاق البصري.",
+          "en": "The Shop Owner's sign-off on expected behavior is obtained before freezing the visual scope."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "wireframes",
+        "ui-ux-guide"
+      ]
+    }
+  ]
+}

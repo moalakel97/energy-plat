@@ -1,0 +1,724 @@
+{
+  "slug": "support",
+  "code": "SUP",
+  "order": 15,
+  "category": "delivery",
+  "icon": "headset",
+  "title": {
+    "ar": "خطة الدعم والصيانة",
+    "en": "Support & Maintenance Plan"
+  },
+  "subtitle": {
+    "ar": "مستويات الخدمة والمراقبة والاستجابة للحوادث.",
+    "en": "Service levels, monitoring, and incident response."
+  },
+  "summary": {
+    "ar": "اتفاقيات مستوى الخدمة، نوافذ الصيانة، النسخ الاحتياطي، والتحسينات.",
+    "en": "SLA tiers, maintenance windows, backup/recovery, and enhancements."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تُحدِّد هذه الخطة كيفية إبقاء منصة متجر الطاقة تعمل بثبات بعد الإطلاق عبر مسارين متمايزين من حيث الأهمية: مسار التجارة والعمليات (تطبيق العميل ولوحة الإدارة) الذي يمس الإيرادات المباشرة ورضا العملاء، ومسار إنترنت الأشياء (المراقبة والتنبيهات) الذي يبدأ كتجربة محكومة (Pilot) في المرحلة الثالثة. تُعرِّف الخطة مستويات خطورة من S1 إلى S4 مع أزمنة استجابة وحلٍّ مقترحة (افتراضية حتى الاعتماد)، ونوافذ صيانة وسياسات مراقبة ومراقبة تدقيق (NFR-009)، وإطار نسخ احتياطي واستعادة (SEC-007 / NFR-011)، ومساراً منظَّماً لطلبات التحسين، وقنوات دعم متعددة تبدأ من التذاكر داخل التطبيق (FEAT-007).",
+        "en": "This plan defines how the Energy Shop Platform stays reliable after launch across two tiers of criticality: the commerce & operations path (Customer App + Admin Panel) that directly touches revenue and customer trust, and the IoT path (monitoring & alerting) that begins as a controlled Phase 3 pilot. It sets severity levels S1–S4 with proposed response and resolution targets (Assumption until confirmed), maintenance windows and monitoring/audit posture (NFR-009), a backup & recovery framework (SEC-007 / NFR-011), a structured enhancement-request path, and multiple support channels anchored on in-app tickets (FEAT-007)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التشغيلية",
+        "en": "Purpose & Operational Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "الهدف من خطة الدعم هو حماية أهداف العمل بعد الإطلاق: استمرارية قناة البيع الرقمية (BG-001)، وتقليل العمل اليدوي عند حدوث الأعطال (BG-002)، والحفاظ على ثقة العميل عبر استجابة واضحة ومُعلَنة (BG-003)، وحماية مصادر الإيراد المتكرر من الاشتراكات ومراقبة إنترنت الأشياء (BG-004). الخطة مبنية على مبدأ تدرُّج الخطورة: العطل الذي يوقف الطلبات أو الدفع يُعامَل بأولوية أعلى بكثير من طلب تحسين تجميلي.",
+        "en": "The support plan protects post-launch business goals: keeping the digital sales channel live (BG-001), cutting manual work when failures occur (BG-002), preserving customer trust through clear, published response (BG-003), and safeguarding recurring revenue from subscriptions and IoT monitoring (BG-004). It is built on severity-based prioritization: an outage that halts orders or payments is handled at far higher priority than a cosmetic enhancement request."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نطاق الدعم",
+        "en": "Support Scope"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": {
+            "ar": "تطبيق العميل",
+            "en": "Customer Mobile App"
+          },
+          "text": {
+            "ar": "iOS و Android — التصفح، السلة، الدفع، تتبُّع الطلب، التذاكر، والإشعارات (FEAT-001..FEAT-009).",
+            "en": "iOS + Android — browse, cart, checkout, order tracking, tickets, notifications (FEAT-001..FEAT-009)."
+          },
+          "icon": "cart",
+          "badge": {
+            "label": {
+              "ar": "مشمول",
+              "en": "In scope"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "لوحة الإدارة",
+            "en": "Admin Web Panel"
+          },
+          "text": {
+            "ar": "العمليات، الطلبات، المخزون، اللوجستيك، المدفوعات، والصلاحيات (FEAT-011..FEAT-021).",
+            "en": "Operations, orders, inventory, logistics, payments, RBAC (FEAT-011..FEAT-021)."
+          },
+          "icon": "layout",
+          "badge": {
+            "label": {
+              "ar": "مشمول",
+              "en": "In scope"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "خدمات إنترنت الأشياء",
+            "en": "IoT Services"
+          },
+          "text": {
+            "ar": "استقبال القياسات (MQTT/HTTP) والتنبيهات ولوحة العميل — دعم بمستوى تجربة محكومة في المرحلة الثالثة (FEAT-008/FEAT-019).",
+            "en": "Telemetry ingest (MQTT/HTTP), alerts, customer dashboard — pilot-grade support in Phase 3 (FEAT-008/FEAT-019)."
+          },
+          "icon": "cpu",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 3 — تجربة",
+              "en": "Phase 3 Pilot"
+            },
+            "status": "phase3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "خارج نطاق الدعم القياسي",
+        "en": "Outside standard support scope"
+      },
+      "text": {
+        "ar": "تحديثات المحتوى التي يديرها المالك (الأسعار، الصور، المخزون) عبر لوحة الإدارة، وأعطال أنظمة الأطراف الثالثة (بوابة الدفع، مزوّد الرسائل، شركة الشحن، منصة إنترنت الأشياء المُدارة) تُصنَّف كاعتماديات خارجية؛ يقوم الدعم بالتصعيد والتنسيق لكنه لا يضمن أزمنة إصلاح الطرف الثالث.",
+        "en": "Owner-managed content (prices, images, stock) via the Admin Panel, and third-party outages (payment gateway, SMS/WhatsApp provider, courier, managed IoT platform) are external dependencies; support escalates and coordinates but cannot guarantee third-party fix times."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مستويات الخطورة واتفاقية مستوى الخدمة (SLA)",
+        "en": "Severity Levels & SLA"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الخطورة",
+          "en": "Severity"
+        },
+        {
+          "ar": "الوصف والأمثلة",
+          "en": "Description & Examples"
+        },
+        {
+          "ar": "زمن الاستجابة",
+          "en": "Response Time"
+        },
+        {
+          "ar": "هدف الحل",
+          "en": "Resolution Target"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "S1 — حرجة",
+            "en": "S1 — Critical"
+          },
+          {
+            "ar": "توقُّف كامل يمسّ الإيراد: تعذُّر الدفع، تعذُّر إنشاء الطلبات، أو تعطُّل لوحة الإدارة بالكامل.",
+            "en": "Full revenue-impacting outage: checkout down, orders cannot be placed, or Admin Panel fully unavailable."
+          },
+          {
+            "ar": "خلال 30 دقيقة",
+            "en": "Within 30 minutes"
+          },
+          {
+            "ar": "خلال 4 ساعات",
+            "en": "Within 4 hours"
+          }
+        ],
+        [
+          {
+            "ar": "S2 — عالية",
+            "en": "S2 — High"
+          },
+          {
+            "ar": "تعطُّل وظيفة رئيسية دون بديل: فشل تتبُّع الطلب، خطأ في حجز المخزون، أو عدم وصول الإشعارات الحرجة.",
+            "en": "Major function broken with no workaround: order tracking failing, stock reservation errors, or critical notifications not delivered."
+          },
+          {
+            "ar": "خلال ساعتين",
+            "en": "Within 2 hours"
+          },
+          {
+            "ar": "خلال يوم عمل واحد",
+            "en": "Within 1 business day"
+          }
+        ],
+        [
+          {
+            "ar": "S3 — متوسطة",
+            "en": "S3 — Medium"
+          },
+          {
+            "ar": "خلل جزئي مع وجود بديل: خطأ في فلتر البحث، بطء في تقرير، أو مشكلة عرض في شاشة ثانوية.",
+            "en": "Partial defect with a workaround: search filter bug, slow report, or display issue on a secondary screen."
+          },
+          {
+            "ar": "خلال يوم عمل واحد",
+            "en": "Within 1 business day"
+          },
+          {
+            "ar": "خلال 3–5 أيام عمل",
+            "en": "Within 3–5 business days"
+          }
+        ],
+        [
+          {
+            "ar": "S4 — منخفضة",
+            "en": "S4 — Low"
+          },
+          {
+            "ar": "استفسار، تحسين تجميلي، أو طلب توضيح لا يؤثر على التشغيل.",
+            "en": "Inquiry, cosmetic improvement, or clarification with no operational impact."
+          },
+          {
+            "ar": "خلال يومَي عمل",
+            "en": "Within 2 business days"
+          },
+          {
+            "ar": "ضمن دورة الإصدار المخطَّطة",
+            "en": "Scheduled release cycle"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "أزمنة الاستجابة والحل مقترحة وافتراضية حتى اعتماد نسبة الإتاحة وساعات التغطية من قبل المالك.",
+        "en": "Response and resolution times are proposed and Assumption-level until the availability % and coverage hours are confirmed by the owner."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراض — أزمنة SLA وساعات التغطية",
+        "en": "Assumption — SLA times & coverage hours"
+      },
+      "text": {
+        "ar": "الأزمنة أعلاه تفترض تغطية بأيام وساعات العمل (مثال 6×9) مع مناوبة استدعاء لحالات S1، ونسبة إتاحة مستهدفة 99.5% (NFR-003). أي تغطية 24×7 أو نسبة إتاحة أعلى ستتطلب اتفاقية دعم منفصلة وتكلفة إضافية. تُعتمد هذه القيم رسمياً ضمن اتفاقية الدعم قبل الإطلاق.",
+        "en": "The times above assume business-hours coverage (e.g., 6×9) with an on-call rotation for S1, and a 99.5% availability target (NFR-003). Any 24×7 coverage or higher availability requires a separate support agreement and added cost. These values are formalized in the support agreement before launch."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نوافذ الصيانة والمراقبة",
+        "en": "Maintenance Windows & Monitoring"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "نافذة صيانة دورية مُعلَنة مسبقاً في أوقات انخفاض حركة الطلبات، مع إشعار مُسبق للمالك وعبر الإشعارات داخل التطبيق للتحديثات المؤثرة (FEAT-009).",
+          "en": "A recurring, pre-announced maintenance window during low-order-traffic hours, with advance notice to the owner and in-app notifications for impactful updates (FEAT-009)."
+        },
+        {
+          "ar": "مراقبة توافر واستجابة لواجهات API (/api/v1) بما فيها المسارات الحرجة: Orders (API-007)، Payments (API-008)، Inventory (API-009)، مع تنبيهات عند تجاوز عتبات الاستجابة (NFR-001).",
+          "en": "Availability & latency monitoring for /api/v1 endpoints including critical paths: Orders (API-007), Payments (API-008), Inventory (API-009), with alerts when latency thresholds are breached (NFR-001)."
+        },
+        {
+          "ar": "مراقبة قابلية الرصد والتدقيق (NFR-009): سجلات مركزية، ومقاييس، وتتبُّع الأخطاء، وسجل تدقيق (AuditLog / ENT-018) للعمليات الحساسة كتغيير الأسعار والمخزون والمبالغ المستردة (BR-004/BR-008/SEC-006).",
+          "en": "Observability & audit monitoring (NFR-009): centralized logs, metrics, error tracking, and an AuditLog (ENT-018) for sensitive actions such as price/stock changes and refunds (BR-004/BR-008/SEC-006)."
+        },
+        {
+          "ar": "تنبيهات كشف الشذوذ ومحاولات الدخول غير الطبيعية (SEC-015) وحدود معدل الطلبات على واجهات API و OTP (SEC-014/SEC-004).",
+          "en": "Anomaly-detection alerts for abnormal access (SEC-015) and rate-limiting on APIs and OTP (SEC-014/SEC-004)."
+        },
+        {
+          "ar": "خط أنابيب إنترنت الأشياء مُراقَب بشكل مستقل (NFR-002): صحة وسيط MQTT، معدل استقبال القياسات، وصمود المواقع بلا اتصال (NFR-008) مع مزامنة عند العودة.",
+          "en": "The IoT pipeline is monitored independently (NFR-002): MQTT broker health, telemetry ingest rate, and offline-site resilience (NFR-008) with sync on reconnect."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "إدارة الحوادث",
+        "en": "Incident Management"
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "دورة حياة الحادثة",
+        "en": "Incident Lifecycle"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": {
+            "ar": "الاكتشاف",
+            "en": "Detect"
+          },
+          "text": {
+            "ar": "تنبيه آلي من المراقبة أو تذكرة عميل/مالك تُنشئ حادثة وتُسجَّل بختم زمني.",
+            "en": "An automated monitoring alert or a customer/owner ticket opens an incident with a timestamp."
+          },
+          "actor": {
+            "ar": "المراقبة / الدعم",
+            "en": "Monitoring / Support"
+          }
+        },
+        {
+          "title": {
+            "ar": "الفرز",
+            "en": "Triage"
+          },
+          "text": {
+            "ar": "تصنيف الخطورة (S1..S4)، تحديد النطاق المتأثر، وإسناد المالك المسؤول عن الحادثة.",
+            "en": "Assign severity (S1..S4), scope the impact, and designate an incident owner."
+          },
+          "actor": {
+            "ar": "قائد الدعم",
+            "en": "Support Lead"
+          }
+        },
+        {
+          "title": {
+            "ar": "الاحتواء",
+            "en": "Mitigate"
+          },
+          "text": {
+            "ar": "تطبيق حل مؤقت أو إعادة توجيه لاستعادة الخدمة وتقليل الأثر على الطلبات والدفع.",
+            "en": "Apply a workaround or reroute to restore service and reduce impact on orders and payments."
+          },
+          "actor": {
+            "ar": "الهندسة",
+            "en": "Engineering"
+          }
+        },
+        {
+          "title": {
+            "ar": "الحل",
+            "en": "Resolve"
+          },
+          "text": {
+            "ar": "إصلاح جذري، اختبار تحقُّق، ونشر عبر نافذة مناسبة مع تأكيد إغلاق الحادثة.",
+            "en": "Root-cause fix, verification test, and deploy through an appropriate window with closure confirmation."
+          },
+          "actor": {
+            "ar": "الهندسة / ضمان الجودة",
+            "en": "Engineering / QA"
+          }
+        },
+        {
+          "title": {
+            "ar": "التحليل اللاحق",
+            "en": "Post-mortem"
+          },
+          "text": {
+            "ar": "لحوادث S1/S2: تقرير سبب جذري وإجراءات وقائية لمنع التكرار.",
+            "en": "For S1/S2: a root-cause report and preventive actions to avoid recurrence."
+          },
+          "actor": {
+            "ar": "قائد الدعم",
+            "en": "Support Lead"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "يُلزَم إجراء تحليل لاحق موثَّق لكل حادثة من مستوى S1 أو S2.",
+        "en": "A documented post-mortem is mandatory for every S1 or S2 incident."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "النسخ الاحتياطي والاستعادة",
+        "en": "Backup & Recovery"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "النطاق",
+          "en": "Scope"
+        },
+        {
+          "ar": "التكرار / النسخ",
+          "en": "Frequency / Copies"
+        },
+        {
+          "ar": "RPO",
+          "en": "RPO"
+        },
+        {
+          "ar": "RTO",
+          "en": "RTO"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "قاعدة البيانات التشغيلية (الطلبات، الدفع، المخزون، المستخدمون)",
+            "en": "Operational database (Orders, Payments, Inventory, Users)"
+          },
+          {
+            "ar": "نسخ يومية مؤتمتة + احتفاظ بعدة نسخ",
+            "en": "Automated daily backups + multi-copy retention"
+          },
+          {
+            "ar": "24 ساعة (افتراض)",
+            "en": "24h (Assumption)"
+          },
+          {
+            "ar": "4 ساعات (افتراض)",
+            "en": "4h (Assumption)"
+          }
+        ],
+        [
+          {
+            "ar": "التخزين الكائني (صور المنتجات، إثبات التسليم، صور الفنيّ)",
+            "en": "Object storage (product images, POD, technician photos)"
+          },
+          {
+            "ar": "تخزين معزَّز بالنسخ حسب المزوّد (SEC-013)",
+            "en": "Redundant provider-managed storage (SEC-013)"
+          },
+          {
+            "ar": "24 ساعة (افتراض)",
+            "en": "24h (Assumption)"
+          },
+          {
+            "ar": "4 ساعات (افتراض)",
+            "en": "4h (Assumption)"
+          }
+        ],
+        [
+          {
+            "ar": "سجلات التدقيق (ENT-018)",
+            "en": "Audit logs (ENT-018)"
+          },
+          {
+            "ar": "احتفاظ للقراءة فقط مع منع الحذف",
+            "en": "Write-once / read-only retention"
+          },
+          {
+            "ar": "24 ساعة (افتراض)",
+            "en": "24h (Assumption)"
+          },
+          {
+            "ar": "4 ساعات (افتراض)",
+            "en": "4h (Assumption)"
+          }
+        ],
+        [
+          {
+            "ar": "بيانات القياسات الزمنية لإنترنت الأشياء (ENT-013)",
+            "en": "IoT time-series telemetry (ENT-013)"
+          },
+          {
+            "ar": "خط بيانات مستقل بسياسة احتفاظ منفصلة (المرحلة 3)",
+            "en": "Separate pipeline with its own retention policy (Phase 3)"
+          },
+          {
+            "ar": "يُحدَّد بعد اعتماد المنصة",
+            "en": "TBD after platform selection"
+          },
+          {
+            "ar": "يُحدَّد بعد اعتماد المنصة",
+            "en": "TBD after platform selection"
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "الإطار مرجعُه SEC-007 و NFR-011؛ قيم RPO 24h و RTO 4h افتراضية وتُعتمد نهائياً عند اختيار الاستضافة ومزوّد النسخ.",
+        "en": "Framework per SEC-007 and NFR-011; RPO 24h / RTO 4h are Assumption values, finalized once hosting and backup provider are selected."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": {
+        "ar": "اختبار الاستعادة إلزامي",
+        "en": "Restore testing is mandatory"
+      },
+      "text": {
+        "ar": "لا تُعتبر النسخة الاحتياطية صالحة ما لم تُختبر استعادتها دورياً على بيئة معزولة. يُوصى بإجراء اختبار استعادة موثَّق مرة كل ربع سنة على الأقل للتحقق من تحقيق RTO المُستهدف فعلياً.",
+        "en": "A backup is not valid until its restore is periodically tested on an isolated environment. A documented restore drill at least quarterly is recommended to verify the RTO target is actually achievable."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مسار طلبات التحسين",
+        "en": "Enhancement Request Process"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "الاستلام: يُقدَّم الطلب عبر القناة الرسمية (تذكرة أو بريد) مع وصف القيمة المرجوّة للأعمال.",
+          "en": "Intake: request submitted through the official channel (ticket or email) with the intended business value."
+        },
+        {
+          "ar": "التقييم: تحليل الأثر على النطاق والمعمارية والأمن، وتقدير الجهد والتكلفة.",
+          "en": "Assessment: analyze impact on scope, architecture, and security; estimate effort and cost."
+        },
+        {
+          "ar": "الأولوية: مواءمة الطلب مع خارطة الطريق (RM) وأهداف العمل (BG) واعتماد المالك عليه.",
+          "en": "Prioritization: align the request with the roadmap (RM) and business goals (BG), with owner approval."
+        },
+        {
+          "ar": "الجدولة: إدراج الطلب المُعتمَد ضمن دورة إصدار مخطَّطة وليس ضمن مسار إصلاح الأعطال.",
+          "en": "Scheduling: approved requests are slotted into a planned release cycle, not the bug-fix path."
+        },
+        {
+          "ar": "التسليم والتحقُّق: تطوير، اختبار قبول (TC ذات صلة)، ثم نشر وإغلاق الطلب.",
+          "en": "Delivery & validation: build, acceptance testing (relevant TCs), then deploy and close."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرار — فصل إصلاح الأعطال عن التحسينات",
+        "en": "Decision — separate bug-fixing from enhancements"
+      },
+      "text": {
+        "ar": "يُميَّز بوضوح بين إصلاح الأعطال (مشمول باتفاقية الدعم وضمن SLA) وطلبات الميزات الجديدة (تُقدَّر وتُسعَّر ضمن نطاق عمل منفصل). هذا الفصل يحمي الطرفين من تضخُّم النطاق غير المُتفق عليه.",
+        "en": "Bug fixes (covered by the support agreement and governed by SLA) are clearly distinguished from new-feature requests (estimated and priced under a separate statement of work). This separation protects both parties from unagreed scope creep."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قنوات الدعم",
+        "en": "Support Channels"
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 4,
+      "items": [
+        {
+          "title": {
+            "ar": "التذاكر داخل التطبيق",
+            "en": "In-App Tickets"
+          },
+          "text": {
+            "ar": "القناة الأساسية للعملاء عبر مركز الدعم (FEAT-007 / ENT-015)، مرتبطة بالطلب أو الجهاز مع تتبُّع الحالة.",
+            "en": "Primary customer channel via the Support Center (FEAT-007 / ENT-015), linked to the order or device with status tracking."
+          },
+          "icon": "headset",
+          "badge": {
+            "label": {
+              "ar": "أساسية",
+              "en": "Primary"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "واتساب",
+            "en": "WhatsApp"
+          },
+          "text": {
+            "ar": "قناة تواصل سريعة مناسبة لسوق الخليج، رهن اعتماد مزوّد الرسائل وربطه بنظام التذاكر.",
+            "en": "Fast, Gulf-market-friendly channel, subject to selecting the messaging provider and linking it to ticketing."
+          },
+          "icon": "bell",
+          "badge": {
+            "label": {
+              "ar": "قيد الاعتماد",
+              "en": "TBD provider"
+            },
+            "status": "tbd"
+          }
+        },
+        {
+          "title": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email"
+          },
+          "text": {
+            "ar": "قناة موثَّقة للطلبات غير العاجلة وطلبات التحسين، تُحوَّل إلى تذاكر لضمان التتبُّع.",
+            "en": "Documented channel for non-urgent and enhancement requests, converted into tickets for traceability."
+          },
+          "icon": "doc",
+          "badge": {
+            "label": {
+              "ar": "مدعومة",
+              "en": "Supported"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "text": {
+            "ar": "للتصعيد العاجل لحالات S1/S2 خلال ساعات التغطية المُعتمَدة، مع توثيق المكالمة في تذكرة.",
+            "en": "For urgent S1/S2 escalation during approved coverage hours, with each call logged into a ticket."
+          },
+          "icon": "bolt",
+          "badge": {
+            "label": {
+              "ar": "تصعيد",
+              "en": "Escalation"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة جاهزية الدعم قبل الإطلاق",
+        "en": "Pre-Launch Support Readiness Checklist"
+      },
+      "items": [
+        {
+          "ar": "اعتماد المالك لأزمنة SLA وساعات التغطية ونسبة الإتاحة المستهدفة (NFR-003).",
+          "en": "Owner sign-off on SLA times, coverage hours, and target availability (NFR-003)."
+        },
+        {
+          "ar": "تفعيل النسخ الاحتياطي المؤتمت وإجراء أول اختبار استعادة موثَّق (SEC-007 / NFR-011).",
+          "en": "Automated backups enabled and a first documented restore drill completed (SEC-007 / NFR-011)."
+        },
+        {
+          "ar": "تشغيل المراقبة والتنبيهات وسجل التدقيق للمسارات الحرجة (NFR-009 / SEC-006).",
+          "en": "Monitoring, alerting, and audit logging live for critical paths (NFR-009 / SEC-006)."
+        },
+        {
+          "ar": "تعريف مسارات التصعيد وجهات الاتصال للحوادث S1/S2.",
+          "en": "Escalation paths and contacts defined for S1/S2 incidents."
+        },
+        {
+          "ar": "توثيق دليل قنوات الدعم وربط التذاكر داخل التطبيق (FEAT-007) بنظام المتابعة.",
+          "en": "Support-channel runbook documented and in-app tickets (FEAT-007) wired to the tracking system."
+        }
+      ]
+    },
+    {
+      "type": "kpiGrid",
+      "items": [
+        {
+          "label": {
+            "ar": "زمن الاستجابة الأول للتذاكر",
+            "en": "First-response time on tickets"
+          },
+          "value": {
+            "ar": "يُقاس شهرياً",
+            "en": "Tracked monthly"
+          },
+          "target": {
+            "ar": "انخفاض مستمر",
+            "en": "Trending down"
+          }
+        },
+        {
+          "label": {
+            "ar": "زمن الاستجابة للتنبيهات الحرجة (إنترنت الأشياء)",
+            "en": "Critical-alert response time (IoT)"
+          },
+          "value": {
+            "ar": "يُقاس بعد التجربة",
+            "en": "Post-pilot"
+          },
+          "target": {
+            "ar": "انخفاض",
+            "en": "Down"
+          }
+        },
+        {
+          "label": {
+            "ar": "الالتزام بأهداف حل الحوادث",
+            "en": "Incident resolution SLA compliance"
+          },
+          "value": {
+            "ar": "نسبة مئوية",
+            "en": "Percentage"
+          },
+          "target": {
+            "ar": "≥ المستوى المُعتمَد",
+            "en": "≥ agreed level"
+          }
+        },
+        {
+          "label": {
+            "ar": "نجاح اختبارات الاستعادة",
+            "en": "Restore-drill success rate"
+          },
+          "value": {
+            "ar": "ربع سنوي",
+            "en": "Quarterly"
+          },
+          "target": {
+            "ar": "100%",
+            "en": "100%"
+          }
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "security",
+        "roadmap",
+        "testing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "slug": "proposal",
+  "code": "PROP",
+  "order": 0,
+  "category": "commercial",
+  "icon": "receipt",
+  "title": {
+    "ar": "العرض التجاري والفني والمالي",
+    "en": "Commercial, Technical & Financial Proposal"
+  },
+  "subtitle": {
+    "ar": "عرض سعر مُقدَّم من Copivo لتصميم وتطوير وتشغيل منصة متجر الطاقة المتكاملة.",
+    "en": "Copivo's quotation to design, build, integrate, and deploy the complete Energy Shop platform."
+  },
+  "summary": {
+    "ar": "نطاق التسليم، ومراحل التنفيذ، والاستثمار (150,000 ر.س)، وجدول الدفعات، والضمان.",
+    "en": "Delivery scope, phases, investment (SAR 150,000), payment schedule, and warranty."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "يسعد Copivo أن تقدّم هذا العرض لتصميم وتطوير وتكامل ونشر منصة رقمية متكاملة لمتجر الطاقة، تُمكّن العميل من بيع منتجات الطاقة المتجددة وغير المتجددة والخدمات المرتبطة بها عبر تطبيق جوال للعملاء، مع إدارة الطلبات والمخزون والخدمات اللوجستية وخدمات إنترنت الأشياء من خلال لوحة تحكم آمنة — من اكتشاف المنتج والطلب حتى التوصيل والدعم والتسليم النهائي.",
+        "en": "Copivo is pleased to present this quotation to design, develop, integrate, and deploy a complete digital platform for the energy shop — enabling the client to sell renewable and non-renewable energy products and services through a customer mobile app, while managing orders, inventory, logistics, and IoT energy services through a secure admin panel, from product discovery and ordering through delivery, support, and handover."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": { "ar": "ملخّص العرض", "en": "Proposal at a glance" },
+      "text": {
+        "ar": "مُقدَّم من Copivo · الاستثمار 150,000 ر.س (قبل الضريبة) · الإجمالي شامل ضريبة القيمة المضافة 15%: 172,500 ر.س · المدة التقديرية ~18 أسبوعاً · صالح لمدة 30 يوماً من تاريخ الإصدار · جميع الأسعار بالريال السعودي.",
+        "en": "Prepared by Copivo · Investment SAR 150,000 (excl. VAT) · Total incl. 15% VAT: SAR 172,500 · Estimated duration ~18 weeks · Valid 30 days from issue · All prices in Saudi Riyal (SAR)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "نظرة عامة على المشروع", "en": "Project Overview" }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "النظام مُصمَّم لدعم الرحلة الكاملة: اكتشاف المنتج، الطلب عبر الإنترنت، تنفيذ الطلب، تتبّع التوصيل، طلبات الخدمة، إدارة أصول إنترنت الأشياء، والتقارير، ثم التسليم. يجمع الحلّ بين تطبيق جوال للعملاء ثنائي اللغة (عربي/إنجليزي) ولوحة تحكم إدارية آمنة قائمة على الصلاحيات، مع تكامل بوابة الدفع والإشعارات وضمان الجودة والنشر والتدريب.",
+        "en": "The system is designed to support the complete journey: product discovery, online ordering, fulfillment, delivery tracking, service requests, IoT asset management, reporting, and handover. It combines a bilingual (Arabic/English) customer mobile app with a secure, role-based admin panel, plus payment gateway integration, notifications, QA, deployment, and training."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "نطاق العمل", "en": "Scope of Work" }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "ar": "تطبيق جوال للعملاء لتصفّح منتجات الطاقة المتجددة وغير المتجددة وخدمات إنترنت الأشياء، مع السلة والدفع وسجل الطلبات والإشعارات والملف الشخصي.",
+          "en": "Customer mobile app to browse renewable/non-renewable energy products and IoT services, with cart, checkout, order history, notifications, and profile."
+        },
+        {
+          "ar": "واجهة ثنائية اللغة عربي/إنجليزي مع دعم اتجاه الكتابة RTL/LTR للتطبيق ولوحة التحكم.",
+          "en": "Bilingual Arabic/English UI with RTL/LTR support for the mobile app and the admin panel."
+        },
+        {
+          "ar": "كتالوج للمنتجات والخدمات يغطّي منتجات الطاقة والملحقات وخدمات التركيب والصيانة والخدمات المرتبطة بإنترنت الأشياء.",
+          "en": "Product and service catalog covering energy products, accessories, installation, maintenance, and IoT-related services."
+        },
+        {
+          "ar": "إدارة وتتبّع الطلبات: الطلبات الجديدة، الموافقات، التنفيذ، حالة التوصيل/التركيب، الإلغاء والإرجاع، وتحديثات العميل.",
+          "en": "Order management and tracking: new orders, approvals, fulfillment, delivery/installation status, cancellations/returns, and customer updates."
+        },
+        {
+          "ar": "إدارة وتتبّع المخزون: المنتجات والمتغيرات ومستويات المخزون وسجل الحركة وتنبيهات النقص ورؤية المتجر/المستودع.",
+          "en": "Inventory management and tracking: products, variants, stock levels, movement history, low-stock alerts, and store/warehouse visibility."
+        },
+        {
+          "ar": "إدارة وتتبّع الخدمات اللوجستية: إسناد عمليات التوصيل، ومتابعة الحالة، وإثبات التسليم، وتحكّم قسم العمليات.",
+          "en": "Logistics management and tracking: assigning deliveries, monitoring status, proof of delivery, and dispatcher/operations control."
+        },
+        {
+          "ar": "وحدة خدمات الطاقة عبر إنترنت الأشياء: تسجيل الأجهزة/الأصول، طلبات الخدمة، التنبيهات، تذاكر الصيانة، ولوحات مراقبة أساسية حيثما تتوفّر بيانات/واجهات الأجهزة.",
+          "en": "IoT energy services module: device/asset registration, service requests, alerts, maintenance tickets, and basic monitoring dashboards where device APIs/data are available."
+        },
+        {
+          "ar": "لوحة تحكم إدارية بصلاحيات قائمة على الأدوار، ولوحات معلومات، وتقارير، وسجلات تدقيق، وإعدادات، وإدارة العملاء والموظفين والعمليات.",
+          "en": "Admin panel with role-based access, dashboards, reports, audit logs, configuration, and customer/staff/operations management."
+        },
+        {
+          "ar": "تكامل بوابة الدفع، وإعداد الإشعارات، وضمان الجودة، ودعم اختبار قبول المستخدم، والنشر، والتدريب، ووثائق التسليم.",
+          "en": "Payment gateway integration, notification setup, QA, UAT support, deployment, training, and handover documentation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "مراحل التنفيذ والجدول الزمني", "en": "Development Phases & Timeline" }
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "phase": { "ar": "المرحلة 1 — الاكتشاف وتجربة المستخدم", "en": "Phase 1 — Discovery & UX" },
+          "duration": { "ar": "3 أسابيع", "en": "3 weeks" },
+          "detail": {
+            "ar": "ورشة المتطلبات، اعتماد النطاق، بنية المعلومات، تصميم واجهة/تجربة المستخدم لتطبيق العميل ولوحة التحكم، وخطة قاعدة البيانات والتكامل.",
+            "en": "Requirements workshop, scope sign-off, information architecture, UI/UX design for the customer app and admin panel, and the database & integration plan."
+          }
+        },
+        {
+          "phase": { "ar": "المرحلة 2 — المنصّة الأساسية", "en": "Phase 2 — Core Platform" },
+          "duration": { "ar": "5 أسابيع", "en": "5 weeks" },
+          "detail": {
+            "ar": "أساس النظام الخلفي، حسابات المستخدمين والأدوار، كتالوج المنتجات/الخدمات، التسعير، السلة، مسار الدفع، إعدادات الإدارة، وجاهزية تكامل الدفع.",
+            "en": "Backend foundation, user accounts & roles, product/service catalog, pricing, cart, checkout flow, admin configuration, and payment integration readiness."
+          }
+        },
+        {
+          "phase": { "ar": "المرحلة 3 — وحدات العمليات", "en": "Phase 3 — Operations Modules" },
+          "duration": { "ar": "5 أسابيع", "en": "5 weeks" },
+          "detail": {
+            "ar": "إدارة الطلبات، تتبّع المخزون، تتبّع الخدمات اللوجستية، سير عمل التنفيذ، الإشعارات، تحديثات طلبات العملاء، لوحات المعلومات، والتقارير.",
+            "en": "Order management, inventory tracking, logistics tracking, fulfillment workflow, notifications, customer order updates, dashboards, and reports."
+          }
+        },
+        {
+          "phase": { "ar": "المرحلة 4 — خدمات إنترنت الأشياء والتصليب الأمني", "en": "Phase 4 — IoT Services & Hardening" },
+          "duration": { "ar": "5 أسابيع", "en": "5 weeks" },
+          "detail": {
+            "ar": "وحدة خدمات إنترنت الأشياء، سجل أصول/أجهزة العميل، شاشات مراقبة أساسية، التنبيهات/التذاكر، التصليب الأمني، ضمان الجودة، اختبار القبول، التدريب، النشر والإطلاق.",
+            "en": "IoT service module, customer asset/device registry, basic monitoring screens, alerts/tickets, security hardening, QA, UAT, training, deployment, and go-live."
+          }
+        }
+      ],
+      "caption": {
+        "ar": "المدة الإجمالية التقديرية ~18 أسبوعاً — تُؤكَّد عند انطلاق المشروع واعتماد النطاق.",
+        "en": "Total estimated duration ~18 weeks — confirmed at project kickoff and scope sign-off."
+      }
+    },
+    {
+      "type": "kpiGrid",
+      "items": [
+        {
+          "label": { "ar": "المدة الإجمالية", "en": "Total duration" },
+          "value": { "ar": "~18 أسبوعاً", "en": "~18 weeks" }
+        },
+        {
+          "label": { "ar": "عدد المراحل", "en": "Phases" },
+          "value": { "ar": "4 مراحل", "en": "4 phases" }
+        },
+        {
+          "label": { "ar": "الاستثمار (قبل الضريبة)", "en": "Investment (excl. VAT)" },
+          "value": { "ar": "150,000 ر.س", "en": "SAR 150,000" }
+        },
+        {
+          "label": { "ar": "ضمان ما بعد الإطلاق", "en": "Post-launch warranty" },
+          "value": { "ar": "30 يوماً", "en": "30 days" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "الاستثمار", "en": "Investment" }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "#", "en": "#" },
+        { "ar": "بند التطوير", "en": "Development Item" },
+        { "ar": "المبلغ", "en": "Amount" }
+      ],
+      "rows": [
+        [
+          { "ar": "1", "en": "1" },
+          { "ar": "الاكتشاف والمتطلبات وتصميم الحل — متطلبات الأعمال، رحلات المستخدم، اتجاه واجهة/تجربة الاستخدام، نموذج البيانات، وخريطة التكامل.", "en": "Discovery, Requirements & Solution Design — business requirements, user journeys, UI/UX direction, data model, and integration mapping." },
+          { "ar": "12,000 ر.س", "en": "SAR 12,000" }
+        ],
+        [
+          { "ar": "2", "en": "2" },
+          { "ar": "تطبيق الجوال للعملاء — الكتالوج، السلة، الدفع، حساب العميل، سجل الطلبات، الإشعارات، وواجهة عربي/إنجليزي.", "en": "Customer Mobile Application — catalog, cart, checkout, customer account, order history, notifications, and Arabic/English UI." },
+          { "ar": "28,000 ر.س", "en": "SAR 28,000" }
+        ],
+        [
+          { "ar": "3", "en": "3" },
+          { "ar": "طبقة التجارة الإلكترونية والدفع — التسعير، العروض/الكوبونات، حقول فاتورة ضريبة القيمة المضافة، تكامل بوابة الدفع، وتأكيد الطلب.", "en": "E-Commerce & Payment Layer — pricing, promotions/coupons, VAT invoice fields, payment gateway integration, and order confirmation." },
+          { "ar": "14,000 ر.س", "en": "SAR 14,000" }
+        ],
+        [
+          { "ar": "4", "en": "4" },
+          { "ar": "لوحة التحكم وإدارة الأدوار — لوحة المعلومات، المستخدمون/الأدوار، الصلاحيات، إدارة المحتوى، وإدارة العملاء والموظفين.", "en": "Admin Panel & Role Management — dashboard, users/roles, permissions, content management, and customer/staff management." },
+          { "ar": "18,000 ر.س", "en": "SAR 18,000" }
+        ],
+        [
+          { "ar": "5", "en": "5" },
+          { "ar": "إدارة وتتبّع الطلبات — دورة حياة الطلب، الموافقات، حالات التنفيذ، تحديثات العميل، وسير عمل الإلغاء/الإرجاع.", "en": "Order Management & Tracking — order lifecycle, approvals, fulfillment statuses, customer updates, and cancellation/return workflow." },
+          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+        ],
+        [
+          { "ar": "6", "en": "6" },
+          { "ar": "إدارة وتتبّع المخزون — التحكّم بالمخزون، المتغيرات، تنبيهات النقص، تتبّع المستودع/المتجر، وسجلات حركة المخزون.", "en": "Inventory Management & Tracking — stock control, variants, low-stock alerts, warehouse/store tracking, and stock movement logs." },
+          { "ar": "18,000 ر.س", "en": "SAR 18,000" }
+        ],
+        [
+          { "ar": "7", "en": "7" },
+          { "ar": "إدارة وتتبّع الخدمات اللوجستية — إسناد التوصيل، شاشة المُوزِّع، حالات السائق/الفني، تتبّع التوصيل، وإثبات التسليم.", "en": "Logistics Management & Tracking — delivery assignment, dispatcher view, driver/technician statuses, delivery tracking, and proof of delivery." },
+          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+        ],
+        [
+          { "ar": "8", "en": "8" },
+          { "ar": "وحدة خدمات الطاقة عبر إنترنت الأشياء — طلبات الخدمة، سجل الأصول/الأجهزة، لوحة مراقبة أساسية، التنبيهات، وتذاكر الصيانة.", "en": "IoT Energy Services Module — service requests, asset/device registry, basic monitoring dashboard, alerts, and maintenance tickets." },
+          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+        ],
+        [
+          { "ar": "9", "en": "9" },
+          { "ar": "التقارير وضمان الجودة والنشر والتسليم — التقارير، الاختبار، دعم اختبار القبول، النشر الإنتاجي، التدريب، التوثيق، والتسليم.", "en": "Reporting, QA, Deployment & Handover — reports, testing, UAT support, production deployment, training, documentation, and handover." },
+          { "ar": "12,000 ر.س", "en": "SAR 12,000" }
+        ]
+      ],
+      "caption": {
+        "ar": "المجموع الفرعي 150,000 ر.س (قبل الضريبة) — تفاصيل الإجمالي أدناه.",
+        "en": "Subtotal SAR 150,000 (excl. VAT) — totals summarized below."
+      }
+    },
+    {
+      "type": "kpiGrid",
+      "items": [
+        {
+          "label": { "ar": "المجموع الفرعي (قبل الضريبة)", "en": "Subtotal (excl. VAT)" },
+          "value": { "ar": "150,000 ر.س", "en": "SAR 150,000" }
+        },
+        {
+          "label": { "ar": "ضريبة القيمة المضافة (15%)", "en": "VAT (15%)" },
+          "value": { "ar": "22,500 ر.س", "en": "SAR 22,500" }
+        },
+        {
+          "label": { "ar": "الإجمالي (شامل الضريبة)", "en": "Total (incl. VAT)" },
+          "value": { "ar": "172,500 ر.س", "en": "SAR 172,500" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "جدول الدفعات", "en": "Payment Schedule" }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الدفعة", "en": "Milestone" },
+        { "ar": "المبلغ (شامل الضريبة)", "en": "Amount (incl. VAT)" },
+        { "ar": "المُحفِّز", "en": "Trigger" }
+      ],
+      "rows": [
+        [
+          { "ar": "40%", "en": "40%" },
+          { "ar": "69,000 ر.س", "en": "SAR 69,000" },
+          { "ar": "دفعة مقدّمة عند اعتماد العرض وانطلاق المشروع.", "en": "Advance upon sign-off and project kickoff." }
+        ],
+        [
+          { "ar": "25%", "en": "25%" },
+          { "ar": "43,125 ر.س", "en": "SAR 43,125" },
+          { "ar": "عند اعتماد تصميم الواجهة/التجربة واكتمال المعمارية الأساسية.", "en": "Upon UI/UX approval and core architecture completion." }
+        ],
+        [
+          { "ar": "25%", "en": "25%" },
+          { "ar": "43,125 ر.س", "en": "SAR 43,125" },
+          { "ar": "عند التسليم التجريبي لتطبيق الجوال ولوحة التحكم ووحدات العمليات.", "en": "Upon beta delivery of the mobile app, admin panel, and operational modules." }
+        ],
+        [
+          { "ar": "10%", "en": "10%" },
+          { "ar": "17,250 ر.س", "en": "SAR 17,250" },
+          { "ar": "عند اختبار القبول النهائي والنشر والتدريب والتسليم.", "en": "Upon final UAT, deployment, training, and handover." }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "الضمان والدعم", "en": "Warranty & Support" }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "ar": "ضمان إصلاح العيوب لمدة 30 يوماً تقويمياً بعد الإطلاق الإنتاجي، مشمول ضمن العرض.",
+          "en": "30 calendar days of post-go-live defect warranty are included after production launch."
+        },
+        {
+          "ar": "يغطّي الضمان العيوب المتعلّقة بالنطاق المعتمد؛ أما الميزات الجديدة وطلبات التغيير ومشكلات الخدمات الخارجية فمستثناة.",
+          "en": "Warranty covers defects related to the approved scope; new features, change requests, and third-party service issues are excluded."
+        },
+        {
+          "ar": "يمكن تقديم دعم وصيانة شهري اختياري بشكل منفصل بعد فترة الضمان، وفقاً لاتفاقية مستوى الخدمة والاستضافة والمراقبة واحتياجات التطوير.",
+          "en": "Optional monthly support and maintenance can be provided separately after the warranty period, depending on SLA, hosting, monitoring, and enhancement needs."
+        },
+        {
+          "ar": "يُسلَّم النظام بأمان قائم على الأدوار، واتصال HTTPS، وسجلات تدقيق، ومعمارية جاهزة للنسخ الاحتياطي، ووثائق تسليم تشغيلية.",
+          "en": "The system is delivered with role-based security, HTTPS, audit logging, backup-ready architecture, and operational handover documentation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "الافتراضات الأساسية", "en": "Key Assumptions" }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": { "ar": "افتراضات تُؤكَّد عند الانطلاق", "en": "Assumptions to confirm at kickoff" },
+      "text": {
+        "ar": "يستند هذا العرض إلى الافتراضات التالية؛ أي تغيير فيها قد يؤثّر على النطاق أو الجدول أو التكلفة.",
+        "en": "This proposal is based on the following assumptions; any change to them may affect scope, timeline, or cost."
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "ar": "يوفّر العميل أصول الهوية النهائية والمحتوى التجاري وتفاصيل المنتجات/الخدمات والأسعار وسياسات الضريبة/التجارة والنصوص القانونية المطلوبة.",
+          "en": "Client provides final branding assets, commercial content, product/service details, pricing, VAT/commercial policies, and required legal text."
+        },
+        {
+          "ar": "يُوفّر العميل أو يعتمد حساب بوابة الدفع، وبوابة الرسائل/البريد، ومزوّد الخرائط، وحساب الاستضافة/السحابة، وحسابات متاجر التطبيقات.",
+          "en": "Payment gateway, SMS/email gateway, maps provider, hosting/cloud account, and app store accounts are supplied or approved by the client."
+        },
+        {
+          "ar": "تعتمد مراقبة إنترنت الأشياء على توفّر وجودة واجهات الأجهزة، أو وصول وسيط MQTT، أو لوحة سحابية، أو تصدير بيانات من مورّدي الأجهزة.",
+          "en": "IoT monitoring depends on the availability and quality of device APIs, MQTT broker access, a cloud dashboard, or data export provided by device vendors."
+        },
+        {
+          "ar": "توريد وتركيب أجهزة إنترنت الأشياء المادية والأعمال الكهربائية واختبار الاتصال في الموقع غير مشمولة ما لم يُتفَق عليها في عرض منفصل.",
+          "en": "Physical IoT hardware supply/installation, electrical work, and on-site connectivity testing are not included unless agreed in a separate quotation."
+        },
+        {
+          "ar": "قد يُعدَّل الجدول الزمني في حال تأخّر موافقات الأطراف الثالثة، أو تفعيل بوابة الدفع، أو وصول مورّدي الأجهزة، أو دورات ملاحظات العميل.",
+          "en": "Timeline may be adjusted if third-party approvals, gateway onboarding, device-vendor access, or client feedback cycles are delayed."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "الاستثناءات", "en": "Exclusions" }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": { "ar": "غير مشمول في هذا العرض", "en": "Not included in this proposal" },
+      "text": {
+        "ar": "البنود التالية خارج نطاق هذا العرض ويمكن تقديمها بعروض أو مراحل منفصلة عند الحاجة.",
+        "en": "The following items are outside this proposal and can be provided via separate quotations or phases if needed."
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "ar": "أجهزة إنترنت الأشياء والعدّادات الذكية والحسّاسات وأجهزة الطاقة الشمسية والبطاريات والبوابات والراوترات والكابلات والأعمال الكهربائية والتركيب في الموقع.",
+          "en": "IoT hardware, smart meters, sensors, solar devices, batteries, gateways, routers, cabling, electrical work, and on-site installation."
+        },
+        {
+          "ar": "الاستضافة السحابية والنطاق وشهادة SSL والرسائل والبريد ورسوم بوابة الدفع واستخدام الخرائط ورسوم متاجر التطبيقات وتراخيص الأطراف الثالثة.",
+          "en": "Cloud hosting, domain, SSL, SMS, email gateway, payment gateway fees, maps usage, app store fees, and third-party licenses."
+        },
+        {
+          "ar": "هندسة بروتوكولات إنترنت الأشياء المتقدّمة في الوقت الفعلي بما يتجاوز واجهات/بيانات الوصول القياسية المتاحة، ما لم تُحدَّد كمرحلة تكامل منفصلة.",
+          "en": "Advanced real-time IoT protocol engineering beyond available standard APIs/data access, unless scoped as a separate integration phase."
+        },
+        {
+          "ar": "تكامل أنظمة تخطيط الموارد/المحاسبة ونقاط البيع، وسوق المورّدين، والتنبؤ المتقدّم بالذكاء الاصطناعي، وسوق الولاء، وأتمتة المستودعات الخارجية.",
+          "en": "ERP/accounting and POS integration, supplier marketplace, advanced AI forecasting, loyalty marketplace, and external warehouse automation."
+        },
+        {
+          "ar": "التعديلات غير المحدودة، والميزات خارج النطاق، وتغييرات سير العمل الجوهرية بعد الاعتماد، وأي بند غير مذكور صراحةً في هذا العرض.",
+          "en": "Unlimited revisions, out-of-scope features, major workflow changes after sign-off, and any item not explicitly listed in this proposal."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "ملاحظات هامة", "en": "Important Notes" }
+    },
+    {
+      "type": "list",
+      "items": [
+        { "ar": "جميع الأسعار مُقدّمة بالريال السعودي (SAR).", "en": "All prices are quoted in Saudi Riyal (SAR)." },
+        { "ar": "تُضاف ضريبة القيمة المضافة (15%) للفوترة النظامية في المملكة العربية السعودية.", "en": "VAT (15%) is added for statutory invoicing in the Kingdom of Saudi Arabia." },
+        { "ar": "يستند هذا العرض إلى استثمار تطوير نظام كامل بقيمة 150,000 ر.س قبل الضريبة.", "en": "This quotation is based on a full-system development investment of SAR 150,000 excluding VAT." },
+        { "ar": "المُدد تقديرات تخطيطية وتُؤكَّد عند انطلاق المشروع واعتماد النطاق.", "en": "Durations are planning estimates and will be confirmed at kickoff and scope sign-off." },
+        { "ar": "هذا العرض صالح لمدة 30 يوماً من تاريخ الإصدار.", "en": "This quotation is valid for 30 days from the date of issue." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "لماذا Copivo", "en": "Why Copivo" }
+    },
+    {
+      "type": "cards",
+      "columns": 4,
+      "items": [
+        {
+          "icon": "globe",
+          "title": { "ar": "عربي أولاً وثنائي اللغة", "en": "Arabic-first & bilingual" },
+          "text": { "ar": "تصميم يدعم RTL/LTR بجودة عالية للعميل والفريق الإداري معاً.", "en": "High-quality RTL/LTR experience for both customers and staff." }
+        },
+        {
+          "icon": "bolt",
+          "title": { "ar": "خبرة الطاقة وإنترنت الأشياء", "en": "Energy & IoT expertise" },
+          "text": { "ar": "فهم عملي لتجارة الطاقة والعمليات ومراقبة الأصول عبر إنترنت الأشياء.", "en": "Practical grasp of energy commerce, operations, and IoT asset monitoring." }
+        },
+        {
+          "icon": "shield",
+          "title": { "ar": "آمن منذ التصميم", "en": "Secure by design" },
+          "text": { "ar": "صلاحيات قائمة على الأدوار، HTTPS، سجلات تدقيق، ومعمارية جاهزة للنسخ الاحتياطي.", "en": "Role-based access, HTTPS, audit logging, and backup-ready architecture." }
+        },
+        {
+          "icon": "handshake",
+          "title": { "ar": "شريك واحد مسؤول", "en": "One accountable partner" },
+          "text": { "ar": "من الاكتشاف حتى الإطلاق والتدريب والتسليم، بجهة مسؤولة واحدة.", "en": "From discovery to launch, training, and handover — one point of accountability." }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": { "ar": "الخطوة التالية والاعتماد", "en": "Next Step & Sign-off" }
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": { "ar": "جاهزون للانطلاق", "en": "Ready to start" },
+      "text": {
+        "ar": "باعتماد هذا العرض ودفع الدفعة المقدّمة (40%)، ننطلق مباشرةً في المرحلة 1 (الاكتشاف وتجربة المستخدم) وورشة المتطلبات.",
+        "en": "Upon approving this proposal and paying the 40% advance, we begin Phase 1 (Discovery & UX) and the requirements workshop immediately."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": { "ar": "قائمة الاعتماد", "en": "Sign-off checklist" },
+      "items": [
+        { "ar": "اعتماد نطاق العمل والمخرجات والجدول الزمني.", "en": "Approve the scope of work, deliverables, and timeline." },
+        { "ar": "تأكيد بوابة الدفع والحسابات والخدمات الخارجية المطلوبة.", "en": "Confirm the payment gateway, accounts, and required third-party services." },
+        { "ar": "توقيع العرض وتحويل الدفعة المقدّمة (40%).", "en": "Sign the proposal and transfer the 40% advance." },
+        { "ar": "تحديد موعد ورشة الانطلاق مع فريق Copivo.", "en": "Schedule the kickoff workshop with the Copivo team." }
+      ]
+    },
+    {
+      "type": "related",
+      "title": { "ar": "اطّلع على التفاصيل الكاملة", "en": "See the full details" },
+      "links": ["brd", "sow", "roadmap", "features"]
+    }
+  ]
+}

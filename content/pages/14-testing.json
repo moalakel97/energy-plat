@@ -1,0 +1,1115 @@
+{
+  "slug": "testing",
+  "code": "QA",
+  "order": 14,
+  "category": "delivery",
+  "icon": "beaker",
+  "title": {
+    "ar": "خطة الاختبار وضمان الجودة",
+    "en": "Testing & QA Plan"
+  },
+  "subtitle": {
+    "ar": "كيف نتحقق أن النظام يعمل كما هو متوقع.",
+    "en": "How we verify the system works as expected."
+  },
+  "summary": {
+    "ar": "الاستراتيجية، المستويات، حالات الاختبار، وقبول المستخدم.",
+    "en": "Strategy, levels, test cases, and user acceptance."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تحدد هذه الخطة كيف نثبت أن منصة Energy Shop تعمل بشكل صحيح قبل الإطلاق وأثناء كل مرحلة. نعتمد نموذج اختبار متعدد المستويات (وحدة، تكامل، نظام شامل E2E، وقبول المستخدم UAT) مربوطاً بشكل مباشر بالمتطلبات الوظيفية (FR)، قواعد العمل (BR)، ومتطلبات الأمن (SEC). تركز الجودة على النقاط الحرجة لهذا المشروع تحديداً: عدم البيع الزائد للمخزون (BR-001)، إثبات التسليم قبل إغلاق الطلب (BR-010)، سلامة المدفوعات والاسترداد (BR-004)، وموثوقية مسار بيانات IoT المنفصل. الهدف: MVP خالٍ من العيوب الحرجة، وجاهزية موثقة لكل مرحلة (MVP، اللوجستيات، ثم تجربة IoT).",
+        "en": "This plan defines how we prove the Energy Shop platform works correctly before launch and throughout every phase. We adopt a multi-level test model (Unit, Integration, System/E2E, and User Acceptance/UAT) tied directly to functional requirements (FR), business rules (BR), and security requirements (SEC). Quality effort focuses on this project's critical points specifically: no inventory oversell (BR-001), proof of delivery before an order is closed (BR-010), payment and refund integrity (BR-004), and the reliability of the separate IoT data pipeline. Goal: an MVP free of critical defects and documented readiness for each phase (MVP, Logistics, then IoT Pilot)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة",
+        "en": "Purpose & Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تحمي خطة الاختبار ثقة العميل والمستخدم النهائي (BG-003) عبر ضمان أن كل ميزة معلنة تعمل كما وُعد بها. بدلاً من اختبار عشوائي، نبني تغطية قابلة للتتبع: كل حالة اختبار (TC) مرتبطة بمتطلب (FR/BR/SEC)، وكل متطلب MVP يجب أن يمر باختبار ناجح قبل قبول الإطلاق. هذا يقلل مخاطر الطلبات الملغاة بسبب المخزون (KPI مستهدف ~صفر)، ويؤكد دقة المدفوعات، ويمنع تسرب العيوب إلى الإنتاج حيث تكون تكلفة الإصلاح أعلى بكثير.",
+        "en": "The test plan protects client and end-user trust (BG-003) by ensuring every advertised feature works as promised. Instead of ad-hoc testing, we build traceable coverage: every test case (TC) maps to a requirement (FR/BR/SEC), and every MVP requirement must pass before launch acceptance. This reduces the risk of orders cancelled due to stock (target KPI ~zero), confirms payment accuracy, and prevents defects leaking into production where the cost of fixing is far higher."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 4,
+      "items": [
+        {
+          "title": {
+            "ar": "اختبار الوحدة",
+            "en": "Unit Testing"
+          },
+          "text": {
+            "ar": "اختبار الدوال والمكونات المعزولة (منطق التسعير، حساب الضريبة/الشحن، تحقق OTP، حجز المخزون) بواسطة المطورين مع كل commit.",
+            "en": "Isolated functions and components (pricing logic, tax/shipping calc, OTP validation, stock reservation) tested by developers on each commit."
+          },
+          "icon": "beaker",
+          "badge": {
+            "label": {
+              "ar": "مستمر",
+              "en": "Continuous"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "اختبار التكامل",
+            "en": "Integration Testing"
+          },
+          "text": {
+            "ar": "التحقق من التعاقدات بين مجموعات API (Orders↔Payments↔Inventory) وبوابة الدفع والـ SMS/OTP وطبقة القاعدة.",
+            "en": "Verifies contracts between API groups (Orders↔Payments↔Inventory), payment gateway, SMS/OTP, and the data layer."
+          },
+          "icon": "api",
+          "badge": {
+            "label": {
+              "ar": "لكل سبرنت",
+              "en": "Per Sprint"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "اختبار النظام / E2E",
+            "en": "System / E2E"
+          },
+          "text": {
+            "ar": "رحلات كاملة عبر التطبيق ولوحة الإدارة: من التصفح إلى الدفع، ثم التجهيز والتسليم وإثبات الاستلام (POD).",
+            "en": "Full journeys across the mobile app and admin panel: browse → checkout → fulfilment → delivery with proof-of-delivery (POD)."
+          },
+          "icon": "route",
+          "badge": {
+            "label": {
+              "ar": "قبل كل إصدار",
+              "en": "Per Release"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "قبول المستخدم UAT",
+            "en": "User Acceptance"
+          },
+          "text": {
+            "ar": "يختبر صاحب المتجر وفريق العمليات سيناريوهات واقعية على بيانات شبه حقيقية قبل الإطلاق (RM-005).",
+            "en": "Shop Owner and Operations team validate real-world scenarios on near-production data before launch (RM-005)."
+          },
+          "icon": "check",
+          "badge": {
+            "label": {
+              "ar": "قبل الإطلاق",
+              "en": "Pre-Launch"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نطاق الاختبار",
+        "en": "Testing Scope"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "داخل النطاق (MVP): مصادقة وملف المستخدم، الكتالوج والبحث، السلة والدفع، تتبع الطلب، لوحة العمليات، إدارة الكتالوج والطلبات والمخزون، اللوجستيات، الدعم، المدفوعات، وإدارة الأدوار (RBAC).",
+          "en": "In scope (MVP): authentication & profile, catalog & search, cart & checkout, order tracking, operations dashboard, catalog/order/inventory management, logistics, support, payments, and RBAC."
+        },
+        {
+          "ar": "المرحلة 2: حجز الخدمة، جدولة وإسناد الفنيين، وإثبات إتمام الخدمة بالصور والملاحظات (FR-018..FR-020, BR-013).",
+          "en": "Phase 2: service booking, technician scheduling & assignment, and service-completion proof with photos and notes (FR-018..FR-020, BR-013)."
+        },
+        {
+          "ar": "المرحلة 3 (تجربة IoT): تسجيل الأجهزة، استقبال القياسات عبر MQTT/HTTP، عتبات التنبيه ← تذكرة صيانة، ولوحة IoT للعميل (FR-023..FR-026).",
+          "en": "Phase 3 (IoT Pilot): device registration, telemetry ingest via MQTT/HTTP, alert thresholds → maintenance ticket, and customer IoT dashboard (FR-023..FR-026)."
+        },
+        {
+          "ar": "خارج النطاق حالياً: الولاء والمحفظة (FR مستقبلي)، المراجعات (ENT-020 مستقبلي)، وأي تكامل ERP/محاسبي (سؤال مفتوح لم يُحسم بعد).",
+          "en": "Out of scope for now: loyalty & wallet (future), reviews (ENT-020 future), and any ERP/accounting integration (open question, not yet decided)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "مستويات وأنواع الاختبار",
+        "en": "Test Levels & Types"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المستوى / النوع",
+          "en": "Level / Type"
+        },
+        {
+          "ar": "النطاق",
+          "en": "Scope"
+        },
+        {
+          "ar": "المنهجية والأدوات",
+          "en": "Approach & Tooling"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "اختبار الوحدة",
+            "en": "Unit"
+          },
+          {
+            "ar": "دوال ومنطق معزول: التسعير، الضريبة/الشحن، OTP، حجز المخزون، تحويلات الحالة.",
+            "en": "Isolated functions/logic: pricing, tax/shipping, OTP, stock reservation, status transitions."
+          },
+          {
+            "ar": "آلي، يُشغّل مع كل commit في خط CI؛ هدف تغطية عالٍ لمنطق الأعمال الحرج.",
+            "en": "Automated, run on every commit in CI; high coverage target for critical business logic."
+          }
+        ],
+        [
+          {
+            "ar": "اختبار التكامل",
+            "en": "Integration"
+          },
+          {
+            "ar": "تعاقدات API بين المجموعات، بوابة الدفع، SMS/OTP، القاعدة، والتخزين الكائني.",
+            "en": "API contracts between groups, payment gateway, SMS/OTP, DB, and object storage."
+          },
+          {
+            "ar": "آلي + شبه يدوي، على بيئة تجهيز (staging) بخدمات وهمية للأطراف الخارجية.",
+            "en": "Automated + semi-manual on staging with mocked/sandbox third-party services."
+          }
+        ],
+        [
+          {
+            "ar": "اختبار النظام / E2E",
+            "en": "System / E2E"
+          },
+          {
+            "ar": "رحلات كاملة عبر التطبيق ولوحة الإدارة عبر عدة أدوار (Customer, Admin, Logistics).",
+            "en": "Full journeys across app and admin across multiple roles (Customer, Admin, Logistics)."
+          },
+          {
+            "ar": "سيناريوهات مؤتمتة + استكشافية يدوية على staging قبل كل إصدار.",
+            "en": "Automated scenarios + manual exploratory on staging before each release."
+          }
+        ],
+        [
+          {
+            "ar": "الأداء",
+            "en": "Performance"
+          },
+          {
+            "ar": "زمن استجابة الكتالوج/البحث والدفع تحت حمل، ومسار IoT المنفصل (NFR-001/002).",
+            "en": "Catalog/search/checkout latency under load, and the separate IoT pipeline (NFR-001/002)."
+          },
+          {
+            "ar": "اختبار حمل موجّه قبل الإطلاق وقبل تجربة IoT؛ عتبات مقبولة تُتفق عليها.",
+            "en": "Targeted load tests pre-launch and pre-IoT-pilot; agreed acceptable thresholds."
+          }
+        ],
+        [
+          {
+            "ar": "الأمن",
+            "en": "Security"
+          },
+          {
+            "ar": "RBAC، MFA للمشرف، حدود معدل OTP/API، عدم تخزين بيانات البطاقة، سجلات التدقيق (SEC-001..SEC-015).",
+            "en": "RBAC, admin MFA, OTP/API rate limits, no card storage, audit logs (SEC-001..SEC-015)."
+          },
+          {
+            "ar": "مراجعة OWASP Top 10، اختبار صلاحيات سلبي، وفحص التبعيات.",
+            "en": "OWASP Top 10 review, negative authorization testing, dependency scanning."
+          }
+        ],
+        [
+          {
+            "ar": "التوطين وإمكانية الوصول",
+            "en": "Localization & A11y"
+          },
+          {
+            "ar": "الازدواج AR/EN، اتجاه RTL/LTR، العملة والتنسيق، وقابلية الاستخدام (NFR-005/010).",
+            "en": "AR/EN bilingual, RTL/LTR direction, currency/formatting, and usability (NFR-005/010)."
+          },
+          {
+            "ar": "فحص يدوي على أجهزة حقيقية بلغتين مع التحقق من انعكاس التخطيط.",
+            "en": "Manual checks on real devices in both languages with layout-mirroring verification."
+          }
+        ],
+        [
+          {
+            "ar": "التوافق",
+            "en": "Compatibility"
+          },
+          {
+            "ar": "iOS و Android والمتصفحات الرئيسية للوحة الإدارة (NFR-012).",
+            "en": "iOS, Android, and major browsers for the admin panel (NFR-012)."
+          },
+          {
+            "ar": "مصفوفة أجهزة/متصفحات ممثّلة يُتفق عليها مع العميل.",
+            "en": "A representative device/browser matrix agreed with the client."
+          }
+        ],
+        [
+          {
+            "ar": "الانحدار (Regression)",
+            "en": "Regression"
+          },
+          {
+            "ar": "التأكد أن الميزات الحالية لم تنكسر بعد كل تغيير أو مرحلة جديدة.",
+            "en": "Ensures existing features still work after each change or new phase."
+          },
+          {
+            "ar": "حزمة انحدار مؤتمتة تُشغّل قبل كل إصدار وقبل دمج المراحل.",
+            "en": "Automated regression suite run before each release and phase merge."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "مستويات وأنواع الاختبار المعتمدة للمشروع والمنهجية لكل منها.",
+        "en": "Adopted test levels/types for the project and the approach for each."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "تتبّع حالات الاختبار (TC-001..TC-028)",
+        "en": "Test Case Traceability (TC-001..TC-028)"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "كل حالة اختبار مرتبطة بمتطلب واحد أو أكثر لضمان التغطية الكاملة والقابلية للتتبع من المتطلب إلى الدليل. تُعتبر الحالة ناجحة فقط عند تطابق النتيجة الفعلية مع النتيجة المتوقعة على بيئة staging.",
+        "en": "Each test case maps to one or more requirements to ensure full coverage and traceability from requirement to evidence. A case passes only when the actual result matches the expected result on the staging environment."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المعرّف",
+          "en": "ID"
+        },
+        {
+          "ar": "السيناريو",
+          "en": "Scenario"
+        },
+        {
+          "ar": "المرجع (FR/BR/SEC)",
+          "en": "Ref (FR/BR/SEC)"
+        },
+        {
+          "ar": "النتيجة المتوقعة",
+          "en": "Expected Result"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "TC-001",
+            "en": "TC-001"
+          },
+          {
+            "ar": "التسجيل عبر الجوال والتحقق بـ OTP",
+            "en": "Register via mobile with OTP"
+          },
+          {
+            "ar": "FR-001",
+            "en": "FR-001"
+          },
+          {
+            "ar": "إنشاء حساب بعد إدخال OTP صحيح؛ رفض/تحديد معدل OTP الخاطئ.",
+            "en": "Account created on valid OTP; invalid OTP rejected/rate-limited."
+          }
+        ],
+        [
+          {
+            "ar": "TC-002",
+            "en": "TC-002"
+          },
+          {
+            "ar": "تسجيل الدخول والخروج",
+            "en": "Login / logout"
+          },
+          {
+            "ar": "FR-002",
+            "en": "FR-002"
+          },
+          {
+            "ar": "جلسة JWT صالحة عند النجاح؛ إبطالها عند الخروج.",
+            "en": "Valid JWT session on success; invalidated on logout."
+          }
+        ],
+        [
+          {
+            "ar": "TC-003",
+            "en": "TC-003"
+          },
+          {
+            "ar": "إدارة العناوين المحفوظة",
+            "en": "Manage saved addresses"
+          },
+          {
+            "ar": "FR-004",
+            "en": "FR-004"
+          },
+          {
+            "ar": "إضافة/تعديل/حذف عنوان وربطه بالطلب.",
+            "en": "Add/edit/delete address and link it to an order."
+          }
+        ],
+        [
+          {
+            "ar": "TC-004",
+            "en": "TC-004"
+          },
+          {
+            "ar": "تصفح الفئات",
+            "en": "Browse categories"
+          },
+          {
+            "ar": "FR-006",
+            "en": "FR-006"
+          },
+          {
+            "ar": "عرض فئات الطاقة المتجددة وغير المتجددة و IoT والخدمات بشكل صحيح.",
+            "en": "Renewable, non-renewable, IoT, and Services categories display correctly."
+          }
+        ],
+        [
+          {
+            "ar": "TC-005",
+            "en": "TC-005"
+          },
+          {
+            "ar": "البحث والفرز والتصفية",
+            "en": "Search / filter / sort"
+          },
+          {
+            "ar": "FR-007",
+            "en": "FR-007"
+          },
+          {
+            "ar": "نتائج ذات صلة قابلة للتصفية والفرز خلال زمن مقبول.",
+            "en": "Relevant, filterable, sortable results within acceptable latency."
+          }
+        ],
+        [
+          {
+            "ar": "TC-006",
+            "en": "TC-006"
+          },
+          {
+            "ar": "تفاصيل المنتج والتوفر",
+            "en": "Product detail & availability"
+          },
+          {
+            "ar": "FR-008, FR-009",
+            "en": "FR-008, FR-009"
+          },
+          {
+            "ar": "عرض المواصفات والضمان وحالة التوفر (متوفر/منخفض/طلب مسبق/نفد/عرض سعر فقط).",
+            "en": "Specs, warranty, and availability state (in-stock/low/preorder/out/quote-only) shown."
+          }
+        ],
+        [
+          {
+            "ar": "TC-007",
+            "en": "TC-007"
+          },
+          {
+            "ar": "إدارة السلة والكميات",
+            "en": "Cart & quantities"
+          },
+          {
+            "ar": "FR-011",
+            "en": "FR-011"
+          },
+          {
+            "ar": "إضافة/تعديل الكمية مع تحديث الإجمالي بدقة.",
+            "en": "Add/update quantity with accurate total recalculation."
+          }
+        ],
+        [
+          {
+            "ar": "TC-008",
+            "en": "TC-008"
+          },
+          {
+            "ar": "الكوبون والضريبة والشحن ورسوم التركيب",
+            "en": "Coupon, tax, shipping, install fee"
+          },
+          {
+            "ar": "FR-012",
+            "en": "FR-012"
+          },
+          {
+            "ar": "تطبيق الكوبون والرسوم بشكل صحيح على الإجمالي النهائي.",
+            "en": "Coupon and fees correctly applied to the final total."
+          }
+        ],
+        [
+          {
+            "ar": "TC-009",
+            "en": "TC-009"
+          },
+          {
+            "ar": "الدفع (أونلاين/نقدي/تحويل بنكي)",
+            "en": "Checkout (online/cash/bank transfer)"
+          },
+          {
+            "ar": "FR-013",
+            "en": "FR-013"
+          },
+          {
+            "ar": "إتمام الطلب بكل وسيلة؛ التحويل البنكي يبقى معلّقاً حتى التأكيد (BR-012).",
+            "en": "Order completes per method; bank transfer stays pending until confirmed (BR-012)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-010",
+            "en": "TC-010"
+          },
+          {
+            "ar": "تأكيد الطلب",
+            "en": "Order confirmation"
+          },
+          {
+            "ar": "FR-014",
+            "en": "FR-014"
+          },
+          {
+            "ar": "إشعار تأكيد ورقم طلب وحجز المخزون عند التأكيد (BR-001).",
+            "en": "Confirmation, order number, and stock reserved on confirmation (BR-001)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-011",
+            "en": "TC-011"
+          },
+          {
+            "ar": "تتبّع الطلب عبر الخط الزمني",
+            "en": "Order tracking timeline"
+          },
+          {
+            "ar": "FR-016",
+            "en": "FR-016"
+          },
+          {
+            "ar": "عرض حالات الطلب المتتابعة بدقة حتى التسليم.",
+            "en": "Sequential order states displayed accurately through delivery."
+          }
+        ],
+        [
+          {
+            "ar": "TC-012",
+            "en": "TC-012"
+          },
+          {
+            "ar": "الإلغاء والإرجاع",
+            "en": "Cancel / return"
+          },
+          {
+            "ar": "FR-017",
+            "en": "FR-017"
+          },
+          {
+            "ar": "الإلغاء/الإرجاع المؤهّل يعيد المخزون عند الاستحقاق (BR-005).",
+            "en": "Eligible cancel/return restocks inventory where applicable (BR-005)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-013",
+            "en": "TC-013"
+          },
+          {
+            "ar": "حجز خدمة",
+            "en": "Service booking"
+          },
+          {
+            "ar": "FR-018",
+            "en": "FR-018"
+          },
+          {
+            "ar": "إنشاء حجز خدمة بموعد صالح وربطه بالعميل (المرحلة 2).",
+            "en": "Service booking created with valid appointment linked to customer (Phase 2)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-014",
+            "en": "TC-014"
+          },
+          {
+            "ar": "إسناد الفني وإثبات الإتمام",
+            "en": "Technician assign & completion proof"
+          },
+          {
+            "ar": "FR-020, BR-013",
+            "en": "FR-020, BR-013"
+          },
+          {
+            "ar": "لا يُغلق العمل إلا بصور وملاحظات الإتمام.",
+            "en": "Job cannot close without completion photos and notes."
+          }
+        ],
+        [
+          {
+            "ar": "TC-015",
+            "en": "TC-015"
+          },
+          {
+            "ar": "تذكرة دعم/ضمان",
+            "en": "Support / warranty ticket"
+          },
+          {
+            "ar": "FR-021",
+            "en": "FR-021"
+          },
+          {
+            "ar": "إنشاء تذكرة وتتبّع حالتها حتى الإغلاق.",
+            "en": "Ticket created and tracked through to closure."
+          }
+        ],
+        [
+          {
+            "ar": "TC-016",
+            "en": "TC-016"
+          },
+          {
+            "ar": "إشعارات الدفع (Push)",
+            "en": "Push notifications"
+          },
+          {
+            "ar": "FR-022",
+            "en": "FR-022"
+          },
+          {
+            "ar": "استلام إشعار عند أحداث الطلب/التنبيه على الجهاز.",
+            "en": "Notification received on device for order/alert events."
+          }
+        ],
+        [
+          {
+            "ar": "TC-017",
+            "en": "TC-017"
+          },
+          {
+            "ar": "تسجيل جهاز IoT وربطه",
+            "en": "IoT device register & link"
+          },
+          {
+            "ar": "FR-023",
+            "en": "FR-023"
+          },
+          {
+            "ar": "تسجيل الجهاز وربطه بالعميل/الموقع مع مصادقة الجهاز (SEC-008).",
+            "en": "Device registered and linked to customer/site with device auth (SEC-008)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-018",
+            "en": "TC-018"
+          },
+          {
+            "ar": "استقبال القياسات",
+            "en": "Telemetry ingest"
+          },
+          {
+            "ar": "FR-024",
+            "en": "FR-024"
+          },
+          {
+            "ar": "استقبال القياسات عبر MQTT/HTTP وتخزينها كسلسلة زمنية.",
+            "en": "Telemetry ingested via MQTT/HTTP and stored as time-series."
+          }
+        ],
+        [
+          {
+            "ar": "TC-019",
+            "en": "TC-019"
+          },
+          {
+            "ar": "عتبة التنبيه ← تذكرة",
+            "en": "Alert threshold → ticket"
+          },
+          {
+            "ar": "FR-025",
+            "en": "FR-025"
+          },
+          {
+            "ar": "تجاوز العتبة يولّد تنبيهاً ثم تذكرة صيانة تلقائياً (BR-009).",
+            "en": "Threshold breach generates an alert then an auto maintenance ticket (BR-009)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-020",
+            "en": "TC-020"
+          },
+          {
+            "ar": "لوحة IoT للعميل",
+            "en": "Customer IoT dashboard"
+          },
+          {
+            "ar": "FR-026",
+            "en": "FR-026"
+          },
+          {
+            "ar": "عرض اللوحة فقط للأجهزة المرتبطة/المشترَك بها (BR-011).",
+            "en": "Dashboard shown only for linked/subscribed devices (BR-011)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-021",
+            "en": "TC-021"
+          },
+          {
+            "ar": "إدارة الكتالوج في الإدارة",
+            "en": "Admin catalog management"
+          },
+          {
+            "ar": "FR-028",
+            "en": "FR-028"
+          },
+          {
+            "ar": "إنشاء/تعديل المنتجات والمتغيّرات والاستيراد الجماعي بنجاح.",
+            "en": "Create/edit products, variants, and bulk import succeed."
+          }
+        ],
+        [
+          {
+            "ar": "TC-022",
+            "en": "TC-022"
+          },
+          {
+            "ar": "تدفق حالة الطلب",
+            "en": "Order status flow"
+          },
+          {
+            "ar": "FR-029",
+            "en": "FR-029"
+          },
+          {
+            "ar": "تحولات الحالة تتبع القواعد ولا تسمح بقفزات غير صالحة.",
+            "en": "Status transitions follow rules; invalid jumps disallowed."
+          }
+        ],
+        [
+          {
+            "ar": "TC-023",
+            "en": "TC-023"
+          },
+          {
+            "ar": "حجز المخزون بلا بيع زائد",
+            "en": "Inventory reservation, no oversell"
+          },
+          {
+            "ar": "FR-030, BR-001",
+            "en": "FR-030, BR-001"
+          },
+          {
+            "ar": "طلبان متزامنان على آخر قطعة: يُقبل واحد فقط ولا يحدث بيع زائد.",
+            "en": "Two concurrent orders on last unit: only one succeeds, no oversell."
+          }
+        ],
+        [
+          {
+            "ar": "TC-024",
+            "en": "TC-024"
+          },
+          {
+            "ar": "إثبات تسليم اللوجستيات (POD)",
+            "en": "Logistics proof-of-delivery (POD)"
+          },
+          {
+            "ar": "FR-031",
+            "en": "FR-031"
+          },
+          {
+            "ar": "لا يُغلق الطلب إلا بإثبات التسليم (BR-010).",
+            "en": "Order closes only with delivery proof (BR-010)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-025",
+            "en": "TC-025"
+          },
+          {
+            "ar": "التقارير ولوحات المؤشرات",
+            "en": "Reporting & dashboards"
+          },
+          {
+            "ar": "FR-033",
+            "en": "FR-033"
+          },
+          {
+            "ar": "المؤشرات (المبيعات، وقت المعالجة، دقة المخزون) تعكس البيانات بدقة.",
+            "en": "KPIs (sales, processing time, stock accuracy) reflect data accurately."
+          }
+        ],
+        [
+          {
+            "ar": "TC-026",
+            "en": "TC-026"
+          },
+          {
+            "ar": "التحكم بالصلاحيات RBAC",
+            "en": "RBAC authorization"
+          },
+          {
+            "ar": "FR-034, SEC-001",
+            "en": "FR-034, SEC-001"
+          },
+          {
+            "ar": "كل دور يصل فقط لما يخصه؛ رفض الوصول غير المصرّح (least-privilege).",
+            "en": "Each role accesses only its scope; unauthorized access denied (least-privilege)."
+          }
+        ],
+        [
+          {
+            "ar": "TC-027",
+            "en": "TC-027"
+          },
+          {
+            "ar": "الاسترداد مع التدقيق",
+            "en": "Refund with audit"
+          },
+          {
+            "ar": "FR-035, BR-004",
+            "en": "FR-035, BR-004"
+          },
+          {
+            "ar": "الاسترداد يتم عبر البوابة فقط ويُسجَّل في سجل التدقيق.",
+            "en": "Refund only via gateway and recorded in the audit log."
+          }
+        ],
+        [
+          {
+            "ar": "TC-028",
+            "en": "TC-028"
+          },
+          {
+            "ar": "سجل التدقيق",
+            "en": "Audit log"
+          },
+          {
+            "ar": "FR-036, SEC-006",
+            "en": "FR-036, SEC-006"
+          },
+          {
+            "ar": "تغييرات الأسعار/المخزون/الأدوار الحساسة تُسجَّل بمن ومتى (BR-008).",
+            "en": "Sensitive price/stock/role changes logged with who and when (BR-008)."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "مصفوفة تتبّع حالات الاختبار من المعرّف إلى المتطلب إلى النتيجة المتوقعة.",
+        "en": "Traceability matrix mapping each test case to its requirement and expected result."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": {
+        "ar": "حالات حرجة ذات أولوية قصوى",
+        "en": "Highest-Priority Critical Cases"
+      },
+      "text": {
+        "ar": "TC-023 (لا بيع زائد)، TC-024 (إغلاق بإثبات تسليم)، TC-027 (استرداد مع تدقيق)، و TC-026 (RBAC) تُعامل كحالات حاجزة (blocking): أي فشل فيها يوقف قبول الإطلاق بغض النظر عن باقي النتائج.",
+        "en": "TC-023 (no oversell), TC-024 (close only with proof of delivery), TC-027 (refund with audit), and TC-026 (RBAC) are treated as blocking cases: any failure in them halts launch acceptance regardless of other results."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الأداء والأمن والانحدار",
+        "en": "Performance, Security & Regression"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "الأداء: اختبار حمل على الكتالوج/البحث/الدفع، وقياس زمن الاستجابة تحت ذروة متوقعة، مع التحقق أن مسار IoT المنفصل لا يؤثر على أداء المتجر (NFR-001, NFR-002).",
+          "en": "Performance: load tests on catalog/search/checkout, latency under expected peak, and verifying the separate IoT pipeline does not degrade shop performance (NFR-001, NFR-002)."
+        },
+        {
+          "ar": "الأمن: مراجعة OWASP Top 10، اختبار صلاحيات سلبي عبر الأدوار، التحقق من MFA للمشرف، حدود معدل OTP/API، وتأكيد أن بيانات البطاقة لا تُخزَّن إطلاقاً (SEC-002/004/005/010/014, BR-015).",
+          "en": "Security: OWASP Top 10 review, negative role-based authorization tests, admin MFA verification, OTP/API rate limits, and confirming card data is never stored (SEC-002/004/005/010/014, BR-015)."
+        },
+        {
+          "ar": "أمن IoT: التحقق من مصادقة الجهاز وتشفير القياسات، وأن الأجهزة غير المصرّح بها لا تستطيع الحقن في مسار Telemetry (SEC-008).",
+          "en": "IoT security: verify device authentication and encrypted telemetry, and that unauthorized devices cannot inject into the telemetry pipeline (SEC-008)."
+        },
+        {
+          "ar": "المرونة دون اتصال: التحقق أن مواقع IoT تخزّن مؤقتاً وتعيد المزامنة عند عودة الاتصال دون فقد قياسات (NFR-008).",
+          "en": "Offline resilience: verify IoT sites buffer and re-sync on reconnection without losing readings (NFR-008)."
+        },
+        {
+          "ar": "التوطين وRTL: التحقق من صحة الازدواج AR/EN وانعكاس التخطيط في الجوال ولوحة الإدارة (NFR-005, NFR-010).",
+          "en": "Localization & RTL: verify AR/EN bilingual correctness and layout mirroring in both app and admin (NFR-005, NFR-010)."
+        },
+        {
+          "ar": "الانحدار: تشغيل حزمة الانحدار المؤتمتة قبل كل إصدار وقبل دمج كل مرحلة جديدة لضمان عدم كسر ما سبق التحقق منه.",
+          "en": "Regression: run the automated regression suite before each release and before merging each new phase to ensure previously verified features remain intact."
+        },
+        {
+          "ar": "النسخ الاحتياطي والاستعادة: التحقق من إجراء النسخ والاستعادة ضمن أهداف RPO/RTO المفترضة (NFR-011, SEC-007).",
+          "en": "Backup & recovery: verify backup and restore procedures within the assumed RPO/RTO targets (NFR-011, SEC-007)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قبول المستخدم (UAT) ومعايير القبول",
+        "en": "User Acceptance (UAT) & Acceptance Criteria"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة قبول الجوال (Customer App)",
+        "en": "Mobile App Acceptance (Customer)"
+      },
+      "items": [
+        {
+          "ar": "يمكن للعميل التسجيل بـ OTP، وتصفح الكتالوج، والبحث، وإتمام طلب بالوسائل الثلاث للدفع.",
+          "en": "Customer can register via OTP, browse the catalog, search, and complete an order via all three payment methods."
+        },
+        {
+          "ar": "يظهر حجز المخزون عند التأكيد ويُمنع البيع الزائد على المنتجات محدودة الكمية.",
+          "en": "Stock is reserved on confirmation and oversell is prevented on limited-quantity products."
+        },
+        {
+          "ar": "يعرض تتبّع الطلب خطاً زمنياً دقيقاً للحالات حتى التسليم، مع إشعارات Push في الأحداث الرئيسية.",
+          "en": "Order tracking shows an accurate status timeline through delivery, with push notifications on key events."
+        },
+        {
+          "ar": "يعمل الإلغاء/الإرجاع المؤهّل، وإنشاء تذكرة دعم/ضمان، بشكل سليم.",
+          "en": "Eligible cancel/return and support/warranty ticket creation work correctly."
+        },
+        {
+          "ar": "الواجهة صحيحة بلغتين AR/EN مع RTL سليم على أجهزة iOS و Android.",
+          "en": "UI is correct in AR/EN with proper RTL on both iOS and Android devices."
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة قبول لوحة الإدارة (Admin Panel)",
+        "en": "Admin Panel Acceptance"
+      },
+      "items": [
+        {
+          "ar": "تعرض لوحة العمليات مؤشرات دقيقة (المبيعات، الطلبات، وقت المعالجة، تنبيهات المخزون المنخفض).",
+          "en": "Operations dashboard shows accurate KPIs (sales, orders, processing time, low-stock alerts)."
+        },
+        {
+          "ar": "يعمل تدفق حالة الطلب، وحركات المخزون والحجز والأرقام التسلسلية للمنتجات عالية القيمة (BR-006).",
+          "en": "Order status flow, inventory movements/reservation, and serials for high-value products work (BR-006)."
+        },
+        {
+          "ar": "لا يُغلق الطلب إلا بإثبات تسليم من اللوجستيات (POD)، مع إسناد المندوب والتتبّع.",
+          "en": "Orders close only with logistics proof-of-delivery (POD), including courier assignment and tracking."
+        },
+        {
+          "ar": "الاسترداد يتم عبر البوابة ويُسجَّل، وتغييرات الأسعار/المخزون الحساسة تخضع للتدقيق/الموافقة (BR-008).",
+          "en": "Refunds go through the gateway and are logged; sensitive price/stock changes are audited/approved (BR-008)."
+        },
+        {
+          "ar": "الـ RBAC يفصل الصلاحيات بين الأدوار، مع MFA لدخول المشرف.",
+          "en": "RBAC separates permissions across roles, with MFA for admin login."
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة قبول تجربة IoT (Phase 3 Pilot)",
+        "en": "IoT Pilot Acceptance (Phase 3)"
+      },
+      "items": [
+        {
+          "ar": "يمكن تسجيل جهاز وربطه بالعميل/الموقع مع مصادقة الجهاز وتشفير القياسات.",
+          "en": "A device can be registered and linked to customer/site with device authentication and encrypted telemetry."
+        },
+        {
+          "ar": "تُستقبل القياسات عبر MQTT/HTTP وتُخزَّن وتُعرض في لوحة IoT للعميل المشترك فقط.",
+          "en": "Telemetry is ingested via MQTT/HTTP, stored, and displayed in the IoT dashboard for subscribed customers only."
+        },
+        {
+          "ar": "تجاوز عتبة أحد المستشعرات يولّد تنبيهاً ثم تذكرة صيانة تلقائية.",
+          "en": "A sensor threshold breach generates an alert and then an automatic maintenance ticket."
+        },
+        {
+          "ar": "يحافظ الموقع على القياسات دون اتصال ويعيد المزامنة عند عودة الشبكة دون فقد بيانات.",
+          "en": "The site buffers readings offline and re-syncs on reconnection without data loss."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "معيار قبول الإطلاق",
+        "en": "Launch Acceptance Gate"
+      },
+      "text": {
+        "ar": "يُقبل الإطلاق فقط عند: (1) نجاح جميع حالات MVP الحاجزة (TC-023/024/026/027)، (2) صفر عيوب من شدة Critical أو Blocker مفتوحة، (3) اجتياز قوائم قبول الجوال والإدارة أعلاه، (4) توقيع صاحب المتجر على UAT ضمن مرحلة RM-005.",
+        "en": "Launch is accepted only when: (1) all blocking MVP cases pass (TC-023/024/026/027), (2) zero open Critical or Blocker severity defects, (3) the mobile and admin acceptance checklists above are passed, and (4) the Shop Owner signs off on UAT within the RM-005 phase."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "إدارة العيوب",
+        "en": "Defect Management"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يُسجَّل كل عيب في متتبّع مركزي مع خطوات إعادة الإنتاج، والنتيجة المتوقعة/الفعلية، ولقطات، والمتطلب المرتبط (FR/BR/TC). يتبع العيب مساراً واضحاً: جديد ← تأكيد ← إسناد ← إصلاح ← إعادة اختبار ← إغلاق (أو إعادة فتح عند فشل التحقق). يُصنّف حسب الشدة: Blocker (يوقف الإطلاق، مثل بيع زائد أو تسرّب صلاحيات)، Critical (وظيفة أساسية معطّلة بلا حل بديل)، Major (خلل مؤثر مع حل بديل)، Minor (تجميلي/طفيف). تُعالج عيوب Blocker/Critical أولاً، ويُطلب صفر عيوب مفتوحة من هاتين الشدتين قبل قبول الإطلاق، مع تشغيل اختبار انحدار بعد كل إصلاح حرج.",
+        "en": "Every defect is logged in a central tracker with reproduction steps, expected/actual result, screenshots, and the linked requirement (FR/BR/TC). A defect follows a clear flow: New → Confirmed → Assigned → Fixed → Retested → Closed (or Reopened if verification fails). It is classified by severity: Blocker (halts launch, e.g. oversell or privilege leak), Critical (core function broken with no workaround), Major (impactful defect with a workaround), Minor (cosmetic/slight). Blocker/Critical defects are handled first, zero open defects of these two severities are required before launch acceptance, and a regression test is run after every critical fix."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "الشدة",
+          "en": "Severity"
+        },
+        {
+          "ar": "التعريف",
+          "en": "Definition"
+        },
+        {
+          "ar": "زمن المعالجة المستهدف",
+          "en": "Target Handling"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "Blocker",
+            "en": "Blocker"
+          },
+          {
+            "ar": "يمنع الإطلاق أو يعرّض البيانات/المال للخطر (بيع زائد، تسرّب RBAC، خطأ استرداد).",
+            "en": "Prevents launch or risks data/money (oversell, RBAC leak, refund error)."
+          },
+          {
+            "ar": "إصلاح فوري؛ يوقف قبول الإطلاق حتى الحل.",
+            "en": "Immediate fix; blocks launch acceptance until resolved."
+          }
+        ],
+        [
+          {
+            "ar": "Critical",
+            "en": "Critical"
+          },
+          {
+            "ar": "وظيفة أساسية معطّلة بلا حل بديل (تعذّر الدفع، تعذّر إغلاق الطلب).",
+            "en": "Core function broken with no workaround (checkout fails, cannot close order)."
+          },
+          {
+            "ar": "أولوية عالية قبل الإصدار؛ مطلوب صفر عيوب مفتوحة.",
+            "en": "High priority before release; zero open required."
+          }
+        ],
+        [
+          {
+            "ar": "Major",
+            "en": "Major"
+          },
+          {
+            "ar": "خلل مؤثر لكن يوجد حل بديل مقبول مؤقتاً.",
+            "en": "Impactful defect but an acceptable workaround exists temporarily."
+          },
+          {
+            "ar": "يُجدوَل ضمن السبرنت الحالي/التالي حسب الأثر.",
+            "en": "Scheduled within current/next sprint by impact."
+          }
+        ],
+        [
+          {
+            "ar": "Minor",
+            "en": "Minor"
+          },
+          {
+            "ar": "خلل تجميلي أو طفيف لا يؤثر على المهام الأساسية.",
+            "en": "Cosmetic or minor issue not affecting core tasks."
+          },
+          {
+            "ar": "يُعالَج ضمن قائمة التحسينات دون حجب الإطلاق.",
+            "en": "Handled in the backlog without blocking launch."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "تصنيف شدة العيوب وزمن المعالجة المستهدف لكل مستوى.",
+        "en": "Defect severity classification and target handling per level."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات الاختبار",
+        "en": "Testing Assumptions"
+      },
+      "text": {
+        "ar": "يفترض هذا التخطيط: توفّر بيئة staging ممثّلة للإنتاج، وبوابة دفع بوضع تجريبي (sandbox) للتحقق من TC-009/027، وبيانات منتجات/أسعار/مخزون من العميل، وأجهزة/بروتوكولات IoT مؤكدة قبل اختبار المرحلة 3. عتبات الأداء الدقيقة و SLA% و RPO/RTO لا تزال TBD وتُؤكَّد قبل اختبار الأداء والتعافي.",
+        "en": "This plan assumes: a production-representative staging environment, a sandbox-mode payment gateway to validate TC-009/027, product/price/inventory data from the client, and confirmed IoT devices/protocols before Phase 3 testing. Exact performance thresholds, SLA%, and RPO/RTO remain TBD and are confirmed before performance and recovery testing."
+      }
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "srs",
+        "features",
+        "support"
+      ]
+    }
+  ]
+}

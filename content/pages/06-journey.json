@@ -1,0 +1,701 @@
+{
+  "slug": "journey",
+  "code": "JRN",
+  "order": 6,
+  "category": "product",
+  "icon": "route",
+  "title": {
+    "ar": "رحلة المستخدم",
+    "en": "User Journey"
+  },
+  "subtitle": {
+    "ar": "من الاكتشاف إلى الشراء والتركيب والدعم.",
+    "en": "From discovery to purchase, installation, and support."
+  },
+  "summary": {
+    "ar": "الشخصيات، مراحل الرحلة، المشاعر، نقاط التماس، واستجابة النظام.",
+    "en": "Personas, journey stages, emotions, touchpoints, system responses."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "توثّق هذه الصفحة رحلات المستخدمين الفعلية عبر منصة Energy Shop، من لحظة اكتشاف المنتج حتى ما بعد البيع والتركيب والمراقبة عبر IoT. الهدف ربط كل خطوة يعيشها العميل أو الفني أو صاحب المتجر بميزة محددة (FEAT) ومتطلب وظيفي (FR) واستجابة نظام قابلة للقياس، بما يخدم أهداف العمل: قناة بيع رقمية مباشرة (BG-001)، وبناء الثقة عبر التتبع والوضوح (BG-003)، وتقليل العمل اليدوي (BG-002). كل رحلة مصمّمة عربية-أولاً بواجهة RTL (NFR-005/NFR-010)، مع منع أي بيع زائد عبر حجز المخزون عند التأكيد (BR-001).",
+        "en": "This page documents the real journeys users take across the Energy Shop Platform, from product discovery through purchase, installation, and post-sale IoT monitoring. Every step lived by a customer, technician, or shop owner is tied to a specific feature (FEAT), functional requirement (FR), and a measurable system response, directly serving the business goals: a direct digital sales channel (BG-001), trust built through tracking and clarity (BG-003), and reduced manual work (BG-002). All journeys are Arabic-first with an RTL interface (NFR-005/NFR-010), and no journey can oversell stock because inventory is reserved at confirmation (BR-001)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الشخصيات المستهدفة",
+        "en": "Target Personas"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تخدم المنصة أربع شخصيات رئيسية بأهداف وسياقات استخدام مختلفة. تحديد الشخصيات يوجّه أولويات الواجهة (FEAT-001 إلى FEAT-010 للتطبيق، وFEAT-011 إلى FEAT-021 للوحة الإدارة) ويضمن أن كل دور RBAC يرى ما يخصّه فقط (SEC-001/SEC-012).",
+        "en": "The platform serves four primary personas with distinct goals and usage contexts. Defining these personas drives interface priorities (FEAT-001 through FEAT-010 for the mobile app, FEAT-011 through FEAT-021 for the admin panel) and ensures each RBAC role sees only what concerns it (SEC-001/SEC-012)."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 2,
+      "items": [
+        {
+          "title": {
+            "ar": "عميل التجزئة",
+            "en": "Retail Customer"
+          },
+          "text": {
+            "ar": "مالك منزل أو مستهلك فردي يبحث عن ألواح شمسية، بطاريات، أو مولّد صغير. يهمّه الوضوح في السعر والتوافر والضمان، وسهولة الدفع، وتتبّع الطلب. يستخدم FEAT-002/FEAT-003/FEAT-004/FEAT-005 على الجوال ويدفع أونلاين أو نقداً عند الاستلام (FR-013).",
+            "en": "A homeowner or individual consumer looking for solar panels, batteries, or a small generator. Cares about clear pricing, availability, warranty, easy payment, and order tracking. Uses FEAT-002/FEAT-003/FEAT-004/FEAT-005 on mobile and pays online or cash on delivery (FR-013)."
+          },
+          "icon": "users",
+          "badge": {
+            "label": {
+              "ar": "أساسي MVP",
+              "en": "Core MVP"
+            },
+            "status": "mvp"
+          }
+        },
+        {
+          "title": {
+            "ar": "مشترٍ لمنشأة صغيرة (مزرعة / مخيّم / ورشة)",
+            "en": "Small-Business Buyer (Farm / Camp / Workshop)"
+          },
+          "text": {
+            "ar": "يشتري بكميات أو يحتاج حلولاً مركّبة (منتج + تركيب) ومنتجات عالية القيمة كالعاكسات والمولّدات. قد يطلب عرض سعر للمنتجات B2B (BR-002) أو حزمة منتج+خدمة (BR-003)، ويهتم لاحقاً بمراقبة الاستهلاك عبر IoT (FEAT-008 / اشتراك BR-011/BR-014).",
+            "en": "Buys in quantity or needs bundled solutions (product + installation) and high-value items like inverters and generators. May request a quote for B2B products (BR-002) or a product+service bundle (BR-003), and later cares about consumption monitoring via IoT (FEAT-008 / subscription BR-011/BR-014)."
+          },
+          "icon": "bolt",
+          "badge": {
+            "label": {
+              "ar": "قيمة عالية",
+              "en": "High Value"
+            },
+            "status": "confirmed"
+          }
+        },
+        {
+          "title": {
+            "ar": "الفني الميداني",
+            "en": "Field Technician"
+          },
+          "text": {
+            "ar": "ينفّذ مهام التركيب والصيانة والفحص وإعداد أجهزة IoT. يرى المهام المسندة فقط عبر تطبيق/واجهة الفنيين (API-012)، ويكمل قوائم التحقق ويرفع صوراً وملاحظات كإثبات إنجاز (FR-020/BR-013)، ويفعّل الأجهزة عالية القيمة بأرقامها التسلسلية (BR-006).",
+            "en": "Executes installation, maintenance, inspection, and IoT device setup jobs. Sees only assigned jobs through the technician app/interface (API-012), completes checklists, and uploads photos and notes as completion proof (FR-020/BR-013), and activates high-value devices by serial number (BR-006)."
+          },
+          "icon": "wrench",
+          "badge": {
+            "label": {
+              "ar": "المرحلة 2",
+              "en": "Phase 2"
+            },
+            "status": "phase2"
+          }
+        },
+        {
+          "title": {
+            "ar": "صاحب المتجر",
+            "en": "Shop Owner"
+          },
+          "text": {
+            "ar": "يمتلك رؤية كاملة: المبيعات، المخزون، المالية، الأدوار، والتسعير. يعتمد على لوحة KPIs (FEAT-011/FEAT-018) لاتخاذ القرار، ويعتمد أو يرفض تغييرات الأسعار الحساسة (BR-008)، ويراقب أداء التسليم والدعم. يدخل بمصادقة ثنائية إلزامية (SEC-002/FR-034).",
+            "en": "Has full visibility: sales, inventory, finance, roles, and pricing. Relies on the KPI dashboard (FEAT-011/FEAT-018) for decisions, approves or rejects sensitive price changes (BR-008), and monitors delivery and support performance. Logs in with mandatory MFA (SEC-002/FR-034)."
+          },
+          "icon": "chart",
+          "badge": {
+            "label": {
+              "ar": "صلاحية كاملة",
+              "en": "Full Access"
+            },
+            "status": "mvp"
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رحلة الشراء للعميل",
+        "en": "Customer Purchase Journey"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تمثّل هذه الرحلة المسار الأساسي (Happy Path) من الاكتشاف حتى ما بعد التسليم. لكل خطوة الفاعل المسؤول والميزة والمتطلب الوظيفي المرتبط. النقطة الحرجة هي الانتقال من الدفع إلى تأكيد الإدارة، حيث يُحجز المخزون فعلياً (BR-001) لمنع البيع الزائد، ولا يُغلق الطلب إلا بإثبات التسليم (BR-010).",
+        "en": "This represents the primary happy path from discovery through post-delivery. Each step carries a responsible actor and its linked feature and functional requirement. The critical juncture is the transition from payment to admin confirmation, where inventory is actually reserved (BR-001) to prevent overselling, and an order is only closed with delivery proof (BR-010)."
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "المسار الأساسي: من التصفّح إلى الدعم",
+        "en": "Primary Path: Browse to Support"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": {
+            "ar": "التصفّح والاكتشاف",
+            "en": "Browse & Discover"
+          },
+          "text": {
+            "ar": "يتصفح الفئات والعروض والمنتجات المميّزة، متاح للضيف دون تسجيل (FR-005/FR-006). FEAT-002/FEAT-003.",
+            "en": "Browses categories, offers, and featured products; available to guests without sign-in (FR-005/FR-006). FEAT-002/FEAT-003."
+          },
+          "actor": {
+            "ar": "العميل / الضيف",
+            "en": "Customer / Guest"
+          }
+        },
+        {
+          "title": {
+            "ar": "الاختيار والمواصفات",
+            "en": "Select & Specs"
+          },
+          "text": {
+            "ar": "يفتح تفاصيل المنتج: المواصفات، الضمان، الحالة (متوفّر/منخفض/طلب مسبق/بعرض سعر) والملحقات المتوافقة (FR-008/FR-009/FR-010).",
+            "en": "Opens product detail: specs, warranty, availability (in-stock/low/preorder/quote-only), and compatible accessories (FR-008/FR-009/FR-010)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "السلة",
+            "en": "Cart"
+          },
+          "text": {
+            "ar": "يضيف الأصناف ويعدّل الكميات ويطبّق كوبوناً؛ يُحتسب الضريبة والشحن ورسوم التركيب (FR-011/FR-012). FEAT-004.",
+            "en": "Adds items, adjusts quantities, applies a coupon; tax, shipping, and installation fees are calculated (FR-011/FR-012). FEAT-004."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "الدفع",
+            "en": "Checkout"
+          },
+          "text": {
+            "ar": "يختار العنوان ووسيلة الدفع (أونلاين/نقد/تحويل بنكي) ويؤكّد الطلب (FR-013/FR-014). لا تُخزَّن بيانات البطاقة (SEC-005/BR-015).",
+            "en": "Selects address and payment method (online/cash/bank transfer) and confirms the order (FR-013/FR-014). Card data is never stored (SEC-005/BR-015)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "تأكيد الإدارة وحجز المخزون",
+            "en": "Admin Confirm & Stock Reservation"
+          },
+          "text": {
+            "ar": "تراجع العمليات الطلب ويُحجز المخزون تلقائياً عند التأكيد لمنع البيع الزائد (FR-029/FR-030/BR-001). FEAT-013/FEAT-014.",
+            "en": "Operations reviews the order and stock is automatically reserved at confirmation to prevent overselling (FR-029/FR-030/BR-001). FEAT-013/FEAT-014."
+          },
+          "actor": {
+            "ar": "الإدارة / مدير المخزون",
+            "en": "Admin / Inventory Manager"
+          }
+        },
+        {
+          "title": {
+            "ar": "التجهيز والإرسال والتتبّع",
+            "en": "Dispatch & Track"
+          },
+          "text": {
+            "ar": "يُسند الطلب لمندوب توصيل ويتحدّث خط زمني للتتبّع يراه العميل لحظياً (FR-016/FR-031). FEAT-005/FEAT-015.",
+            "en": "The order is assigned to a courier and a tracking timeline updates live for the customer (FR-016/FR-031). FEAT-005/FEAT-015."
+          },
+          "actor": {
+            "ar": "مدير اللوجستيات",
+            "en": "Logistics Manager"
+          }
+        },
+        {
+          "title": {
+            "ar": "التسليم مع الإثبات",
+            "en": "Deliver with Proof"
+          },
+          "text": {
+            "ar": "يُسلَّم الطلب ويُلتقط إثبات التسليم (POD)؛ لا يُغلق الطلب إلا بالإثبات (FR-031/BR-010). TC-024.",
+            "en": "The order is delivered and proof of delivery (POD) is captured; the order closes only with proof (FR-031/BR-010). TC-024."
+          },
+          "actor": {
+            "ar": "مندوب التوصيل",
+            "en": "Courier"
+          }
+        },
+        {
+          "title": {
+            "ar": "التركيب وإعداد IoT",
+            "en": "Install & IoT Setup"
+          },
+          "text": {
+            "ar": "عند وجود خدمة تركيب/إعداد، يُسند فني ينفّذ المهمة ويرفع صوراً ويفعّل الجهاز بالرقم التسلسلي (FR-020/BR-006/BR-013). FEAT-016/FEAT-019.",
+            "en": "When an install/setup service applies, a technician is assigned, executes the job, uploads photos, and activates the device by serial (FR-020/BR-006/BR-013). FEAT-016/FEAT-019."
+          },
+          "actor": {
+            "ar": "الفني",
+            "en": "Technician"
+          }
+        },
+        {
+          "title": {
+            "ar": "التقييم والدعم",
+            "en": "Rate & Support"
+          },
+          "text": {
+            "ar": "يستطيع العميل فتح تذكرة دعم أو مطالبة ضمان، ويتلقّى إشعارات في كل مرحلة (FR-021/FR-022). FEAT-007/FEAT-009.",
+            "en": "The customer can open a support ticket or warranty claim and receives notifications at each stage (FR-021/FR-022). FEAT-007/FEAT-009."
+          },
+          "actor": {
+            "ar": "العميل / الدعم",
+            "en": "Customer / Support"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "المسار الأساسي لرحلة الشراء مع الفاعل والمتطلب لكل خطوة. البيع الزائد ممنوع بنيوياً عبر حجز المخزون عند التأكيد (BR-001).",
+        "en": "Primary purchase journey with actor and requirement per step. Overselling is structurally prevented via stock reservation at confirmation (BR-001)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "رحلة حجز الخدمة",
+        "en": "Service Booking Journey"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "مسار مستقل لحجز خدمات التركيب أو الفحص أو الصيانة أو إعداد IoT (FEAT-006/FEAT-016، المرحلة 2). قد يبدأ ككيان مستقل أو كجزء من حزمة منتج+خدمة (BR-003). تنتهي الرحلة بإثبات إنجاز إلزامي بالصور والملاحظات (BR-013) قبل إغلاق الحجز.",
+        "en": "An independent path for booking installation, inspection, maintenance, or IoT setup services (FEAT-006/FEAT-016, Phase 2). It may start standalone or as part of a product+service bundle (BR-003). The journey ends with mandatory completion proof via photos and notes (BR-013) before the booking is closed."
+      }
+    },
+    {
+      "type": "flow",
+      "title": {
+        "ar": "مسار حجز الخدمة الميدانية",
+        "en": "Field Service Booking Path"
+      },
+      "orientation": "horizontal",
+      "steps": [
+        {
+          "title": {
+            "ar": "اختيار الخدمة",
+            "en": "Choose Service"
+          },
+          "text": {
+            "ar": "يختار العميل نوع الخدمة (تركيب/فحص/صيانة/إعداد IoT/استشارة) من الكتالوج أو من صفحة المنتج كحزمة (FR-018/BR-003).",
+            "en": "The customer picks a service type (installation/inspection/maintenance/IoT setup/consultation) from the catalog or from a product page as a bundle (FR-018/BR-003)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "اختيار الموعد",
+            "en": "Pick Appointment"
+          },
+          "text": {
+            "ar": "يحجز موعداً من الأوقات المتاحة ويحدّد العنوان (FR-019). يتلقّى تأكيداً وإشعاراً (FR-022).",
+            "en": "Books a slot from available times and specifies the address (FR-019). Receives confirmation and a notification (FR-022)."
+          },
+          "actor": {
+            "ar": "العميل",
+            "en": "Customer"
+          }
+        },
+        {
+          "title": {
+            "ar": "إسناد الفني",
+            "en": "Assign Technician"
+          },
+          "text": {
+            "ar": "تُسند العمليات المهمة لفني متاح حسب المنطقة والتخصص (FR-020). FEAT-016/API-012.",
+            "en": "Operations assigns the job to an available technician by area and specialty (FR-020). FEAT-016/API-012."
+          },
+          "actor": {
+            "ar": "الإدارة / العمليات",
+            "en": "Admin / Operations"
+          }
+        },
+        {
+          "title": {
+            "ar": "التنفيذ الميداني",
+            "en": "On-Site Execution"
+          },
+          "text": {
+            "ar": "ينفّذ الفني قائمة التحقق، ويفعّل أجهزة IoT عالية القيمة بالرقم التسلسلي عند اللزوم (BR-006/FR-023).",
+            "en": "The technician runs the checklist and activates high-value IoT devices by serial when applicable (BR-006/FR-023)."
+          },
+          "actor": {
+            "ar": "الفني",
+            "en": "Technician"
+          }
+        },
+        {
+          "title": {
+            "ar": "إثبات الإنجاز",
+            "en": "Completion Proof"
+          },
+          "text": {
+            "ar": "يرفع صوراً وملاحظات إلزامية ويؤكّد الإكمال؛ لا يُغلق الحجز بدونها (FR-020/BR-013). TC-014.",
+            "en": "Uploads mandatory photos and notes and confirms completion; the booking cannot close without them (FR-020/BR-013). TC-014."
+          },
+          "actor": {
+            "ar": "الفني",
+            "en": "Technician"
+          }
+        },
+        {
+          "title": {
+            "ar": "المتابعة والتقييم",
+            "en": "Follow-up & Rating"
+          },
+          "text": {
+            "ar": "يتلقّى العميل إشعار الإكمال ويمكنه فتح تذكرة متابعة أو مطالبة ضمان لاحقاً (FR-021/FR-022).",
+            "en": "The customer receives a completion notification and can later open a follow-up ticket or warranty claim (FR-021/FR-022)."
+          },
+          "actor": {
+            "ar": "العميل / الدعم",
+            "en": "Customer / Support"
+          }
+        }
+      ],
+      "caption": {
+        "ar": "رحلة حجز الخدمة (FEAT-006/FEAT-016، المرحلة 2). إثبات الإنجاز بالصور والملاحظات شرط لإغلاق الحجز (BR-013).",
+        "en": "Service booking journey (FEAT-006/FEAT-016, Phase 2). Photo and note completion proof is a precondition to closing the booking (BR-013)."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المشاعر ونقاط الألم واستجابة النظام",
+        "en": "Emotions, Pain Points & System Response"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يوضّح الجدول لكل مرحلة: هدف المستخدم، نقطة الألم المحتملة، واستجابة النظام التي تعالجها. هذا الربط يترجم تجربة المستخدم إلى متطلبات ملموسة ويقلّل الطلبات الملغاة بسبب المخزون إلى ما يقارب الصفر (KPI).",
+        "en": "The table shows, for each stage: the user goal, the likely pain point, and the system response that resolves it. This mapping translates experience into concrete requirements and drives stock-related cancelled orders toward near-zero (KPI)."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "ar": "المرحلة",
+          "en": "Stage"
+        },
+        {
+          "ar": "هدف المستخدم",
+          "en": "Goal"
+        },
+        {
+          "ar": "نقطة الألم",
+          "en": "Pain Point"
+        },
+        {
+          "ar": "استجابة النظام",
+          "en": "System Response"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "الاكتشاف",
+            "en": "Discovery"
+          },
+          {
+            "ar": "إيجاد المنتج المناسب بسرعة",
+            "en": "Find the right product fast"
+          },
+          {
+            "ar": "كتالوج مبعثر وبحث ضعيف",
+            "en": "Scattered catalog and weak search"
+          },
+          {
+            "ar": "بحث وفلترة وفرز بالفئات والمواصفات (FR-007) وتصفّح الضيف (FR-005). FEAT-002/FEAT-003.",
+            "en": "Search, filter, and sort by category and specs (FR-007) with guest browsing (FR-005). FEAT-002/FEAT-003."
+          }
+        ],
+        [
+          {
+            "ar": "التقييم",
+            "en": "Evaluation"
+          },
+          {
+            "ar": "التأكد من التوافق والضمان والتوافر",
+            "en": "Confirm compatibility, warranty, availability"
+          },
+          {
+            "ar": "غموض حول التوافر أو الملحقات المطلوبة",
+            "en": "Uncertainty about availability or needed accessories"
+          },
+          {
+            "ar": "حالة توافر واضحة (متوفّر/منخفض/طلب مسبق/بعرض سعر) وملحقات وخدمات متوافقة (FR-009/FR-010).",
+            "en": "Clear availability status (in-stock/low/preorder/quote-only) and compatible accessories/services (FR-009/FR-010)."
+          }
+        ],
+        [
+          {
+            "ar": "الدفع",
+            "en": "Checkout"
+          },
+          {
+            "ar": "دفع سهل وآمن وشفّاف",
+            "en": "Easy, secure, transparent payment"
+          },
+          {
+            "ar": "قلق أمني وتكاليف مخفية",
+            "en": "Security anxiety and hidden costs"
+          },
+          {
+            "ar": "خيارات دفع متعددة (FR-013)، احتساب واضح للضريبة والشحن والتركيب (FR-012)، وعدم تخزين بيانات البطاقة (BR-015/SEC-005).",
+            "en": "Multiple payment options (FR-013), transparent tax/shipping/install calculation (FR-012), and no card data stored (BR-015/SEC-005)."
+          }
+        ],
+        [
+          {
+            "ar": "التأكيد",
+            "en": "Confirmation"
+          },
+          {
+            "ar": "ضمان توفّر ما تم شراؤه",
+            "en": "Assurance that what was bought is available"
+          },
+          {
+            "ar": "بيع زائد وإلغاء لاحق بسبب نفاد المخزون",
+            "en": "Oversell and later cancellation due to stock-out"
+          },
+          {
+            "ar": "حجز تلقائي للمخزون عند التأكيد يمنع البيع الزائد (BR-001/FR-030). TC-023.",
+            "en": "Automatic stock reservation at confirmation prevents overselling (BR-001/FR-030). TC-023."
+          }
+        ],
+        [
+          {
+            "ar": "التتبّع",
+            "en": "Tracking"
+          },
+          {
+            "ar": "معرفة موقع الطلب وموعد الوصول",
+            "en": "Know order location and arrival time"
+          },
+          {
+            "ar": "غياب الرؤية بعد الدفع",
+            "en": "No visibility after payment"
+          },
+          {
+            "ar": "خط زمني لحظي للتتبّع وإشعارات لكل تغيّر حالة (FR-016/FR-022). FEAT-005/FEAT-009.",
+            "en": "Live tracking timeline and notifications on every status change (FR-016/FR-022). FEAT-005/FEAT-009."
+          }
+        ],
+        [
+          {
+            "ar": "التسليم",
+            "en": "Delivery"
+          },
+          {
+            "ar": "استلام موثّق وسليم",
+            "en": "Documented, correct handover"
+          },
+          {
+            "ar": "نزاعات حول التسليم دون دليل",
+            "en": "Delivery disputes without proof"
+          },
+          {
+            "ar": "إثبات تسليم (POD) إلزامي لإغلاق الطلب (BR-010/FR-031). TC-024.",
+            "en": "Mandatory proof of delivery (POD) to close the order (BR-010/FR-031). TC-024."
+          }
+        ],
+        [
+          {
+            "ar": "التركيب / IoT",
+            "en": "Install / IoT"
+          },
+          {
+            "ar": "تشغيل موثوق ومراقبة الأداء",
+            "en": "Reliable commissioning and performance monitoring"
+          },
+          {
+            "ar": "تركيب غير موثّق أو جهاز غير مُفعّل",
+            "en": "Undocumented install or unactivated device"
+          },
+          {
+            "ar": "إثبات إنجاز بالصور (BR-013)، تفعيل بالرقم التسلسلي (BR-006)، ولوحة IoT للمشتركين فقط (BR-011). FEAT-008/FEAT-019.",
+            "en": "Photo completion proof (BR-013), serial-based activation (BR-006), and an IoT dashboard for subscribers only (BR-011). FEAT-008/FEAT-019."
+          }
+        ],
+        [
+          {
+            "ar": "ما بعد البيع",
+            "en": "Post-Sale"
+          },
+          {
+            "ar": "دعم سريع وحلّ للمشكلات",
+            "en": "Fast support and issue resolution"
+          },
+          {
+            "ar": "بطء الاستجابة وضياع الطلبات",
+            "en": "Slow response and lost requests"
+          },
+          {
+            "ar": "تذاكر دعم ومطالبات ضمان (FR-021)، وتحويل تنبيهات IoT الحرجة إلى تذاكر صيانة تلقائياً (FR-025/BR-009). FEAT-007.",
+            "en": "Support tickets and warranty claims (FR-021), plus auto-conversion of critical IoT alerts into maintenance tickets (FR-025/BR-009). FEAT-007."
+          }
+        ]
+      ],
+      "caption": {
+        "ar": "ربط المشاعر ونقاط الألم باستجابات النظام والمتطلبات الوظيفية وقواعد العمل عبر مراحل الرحلة.",
+        "en": "Mapping emotions and pain points to system responses, functional requirements, and business rules across journey stages."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "نقاط التماس",
+        "en": "Touchpoints"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "تطبيق العميل (iOS + Android): التصفّح، السلة، الدفع، التتبّع، حجز الخدمة، الدعم، ولوحة IoT للمشتركين (FEAT-001 إلى FEAT-009).",
+          "en": "Customer app (iOS + Android): browsing, cart, checkout, tracking, service booking, support, and the subscriber IoT dashboard (FEAT-001 through FEAT-009)."
+        },
+        {
+          "ar": "لوحة الإدارة (Web): إدارة الطلبات والمخزون واللوجستيات والدعم والمالية والتقارير والأدوار (FEAT-011 إلى FEAT-021).",
+          "en": "Admin web panel: order, inventory, logistics, support, finance, reporting, and role management (FEAT-011 through FEAT-021)."
+        },
+        {
+          "ar": "واجهة الفنيين: المهام المسندة، قوائم التحقق، رفع الصور، وتفعيل الأجهزة (API-012/FR-020).",
+          "en": "Technician interface: assigned jobs, checklists, photo upload, and device activation (API-012/FR-020)."
+        },
+        {
+          "ar": "الإشعارات: Push عبر التطبيق، وقنوات SMS/WhatsApp لتأكيد الطلب وتحديثات التسليم والتنبيهات (FR-022/API-016).",
+          "en": "Notifications: in-app push and SMS/WhatsApp channels for order confirmation, delivery updates, and alerts (FR-022/API-016)."
+        },
+        {
+          "ar": "بوابة الدفع (PCI): معالجة الدفع الأونلاين والاستردادات دون تخزين بيانات البطاقة (SEC-005/BR-004/BR-015).",
+          "en": "Payment gateway (PCI): online payment processing and refunds without storing card data (SEC-005/BR-004/BR-015)."
+        },
+        {
+          "ar": "خط بيانات IoT: استقبال القياسات عبر MQTT/HTTP وتوليد التنبيهات حسب العتبات (FR-024/FR-025/API-014).",
+          "en": "IoT data pipeline: telemetry ingestion via MQTT/HTTP and threshold-based alert generation (FR-024/FR-025/API-014)."
+        },
+        {
+          "ar": "خدمات خارجية: مزوّد الشحن/الكوريير للتتبّع وإثبات التسليم، والخرائط لتحديد المواقع (API-010/API-020).",
+          "en": "External services: courier provider for tracking and POD, and maps for location (API-010/API-020)."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات مؤثّرة على الرحلة",
+        "en": "Journey-Affecting Assumptions"
+      },
+      "text": {
+        "ar": "تفترض الرحلات أن العميل يوفّر قائمة المنتجات والأسعار والمخزون، وأن مناطق التوصيل وتسعيرها ونموذج الكوريير مؤكّدة، وأن وسائل الدفع والبوابة محدّدة. مسار IoT (FEAT-008/FEAT-019) مشروط بتأكيد نماذج الأجهزة وبروتوكولاتها قبل التطوير، وبكون العميل مشتركاً (BR-011).",
+        "en": "The journeys assume the client provides the product list, pricing, and stock; that delivery areas, pricing, and the courier model are confirmed; and that payment methods and the gateway are defined. The IoT path (FEAT-008/FEAT-019) is conditional on confirming device models and protocols before development, and on the customer being a subscriber (BR-011)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tbd",
+      "title": {
+        "ar": "بنود قيد التأكيد",
+        "en": "Items Pending Confirmation"
+      },
+      "text": {
+        "ar": "الدولة/العملة/ضريبة القيمة المضافة، بوابة الدفع المحددة، ونموذج التوصيل (أسطول داخلي مقابل كوريير خارجي) تؤثّر على خطوتَي الدفع والتسليم في الرحلة وستُثبَّت بعد الاكتشاف (RM-001).",
+        "en": "Country/currency/VAT, the specific payment gateway, and the delivery model (internal fleet vs. external courier) affect the checkout and delivery steps of the journey and will be locked after discovery (RM-001)."
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "قائمة التحقق من صحة الرحلة",
+        "en": "Journey Validation Checklist"
+      },
+      "items": [
+        {
+          "ar": "يمكن للضيف التصفّح والبحث والوصول لتفاصيل المنتج دون تسجيل (FR-005/TC-004/TC-005).",
+          "en": "A guest can browse, search, and reach product detail without signing in (FR-005/TC-004/TC-005)."
+        },
+        {
+          "ar": "يُحجز المخزون عند تأكيد الطلب ولا يحدث بيع زائد تحت الضغط المتزامن (BR-001/TC-023).",
+          "en": "Stock is reserved at order confirmation and no oversell occurs under concurrent load (BR-001/TC-023)."
+        },
+        {
+          "ar": "يعرض التتبّع خطاً زمنياً دقيقاً مع إشعار عند كل تغيّر حالة (FR-016/TC-011/TC-016).",
+          "en": "Tracking shows an accurate timeline with a notification on each status change (FR-016/TC-011/TC-016)."
+        },
+        {
+          "ar": "لا يُغلق الطلب إلا بإثبات تسليم (POD) صالح (BR-010/TC-024).",
+          "en": "An order closes only with valid proof of delivery (POD) (BR-010/TC-024)."
+        },
+        {
+          "ar": "لا يُغلق حجز الخدمة إلا بصور وملاحظات إنجاز من الفني (BR-013/TC-014).",
+          "en": "A service booking closes only with technician photos and completion notes (BR-013/TC-014)."
+        },
+        {
+          "ar": "تظهر لوحة IoT للعميل المشترك فقط والجهاز مرتبط ومُفعّل (BR-011/BR-006/TC-020).",
+          "en": "The IoT dashboard appears only for a subscribed customer with a linked, activated device (BR-011/BR-006/TC-020)."
+        },
+        {
+          "ar": "يحوّل تنبيه IoT الحرج إلى تذكرة صيانة تلقائياً (FR-025/TC-019).",
+          "en": "A critical IoT alert auto-converts into a maintenance ticket (FR-025/TC-019)."
+        },
+        {
+          "ar": "الاسترداد يتم عبر البوابة فقط ومسجّل في سجل التدقيق (BR-004/TC-027/SEC-006).",
+          "en": "Refunds are processed only via the gateway and recorded in the audit log (BR-004/TC-027/SEC-006)."
+        },
+        {
+          "ar": "كل الرحلات تعمل بواجهة عربية RTL مكتملة مع مقابل إنجليزي (NFR-005/NFR-010).",
+          "en": "All journeys work in a complete Arabic RTL interface with an English counterpart (NFR-005/NFR-010)."
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": [
+        "wireframes",
+        "prototype",
+        "features"
+      ]
+    }
+  ]
+}

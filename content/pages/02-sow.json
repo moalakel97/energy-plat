@@ -1,0 +1,424 @@
+{
+  "slug": "sow",
+  "code": "SOW",
+  "order": 2,
+  "category": "business",
+  "icon": "scope",
+  "title": {
+    "ar": "نطاق العمل",
+    "en": "Scope of Work (SOW)"
+  },
+  "subtitle": {
+    "ar": "ما الذي سيُسلَّم، وما هو خارج النطاق، ومن المسؤول.",
+    "en": "What is delivered, what is out of scope, and who is responsible."
+  },
+  "summary": {
+    "ar": "النطاق داخل/خارج، المخرجات، المسؤوليات، المعالم، وضبط التغيير.",
+    "en": "In/out scope, deliverables, responsibilities, milestones, change control."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تحدد وثيقة نطاق العمل هذه بدقة ما ستُسلّمه منصة Energy Shop في الإصدار الأول المُحكوم (MVP)، وما تم تأجيله عمداً إلى مراحل لاحقة، وتوزيع المسؤوليات بين العميل والمورّد، والمعالم الزمنية من RM-001 إلى RM-005، وآلية ضبط التغيير. الهدف هو تثبيت توقعات واضحة قابلة للقياس والقبول، وتقليل المخاطر التجارية والتقنية، وضمان انطلاقة تشغيلية سلسة لمتجر الطاقة المملوك والمُدار من مالكه.",
+        "en": "This Scope of Work precisely defines what the Energy Shop Platform will deliver in the controlled first release (MVP), what has been intentionally deferred to later phases, how responsibilities are split between Client and Vendor, the delivery milestones RM-001 through RM-005, and the change-control mechanism. The intent is to set measurable, acceptance-based expectations, reduce commercial and technical risk, and ensure a smooth operational launch for the owner-operated energy shop."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التجارية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يترجم هذا النطاق الأهداف التجارية إلى حزمة تسليم ملموسة: قناة بيع رقمية مباشرة (BG-001)، ومركزة العمليات وتقليل العمل اليدوي (BG-002)، ورفع ثقة العميل عبر التتبع ووضوح المعلومات والدفع (BG-003). يركّز الإصدار الأول على وحدات MVP التي تُشغّل التجارة والعمليات والمخزون فوراً، بينما تُبنى أسس اللوجستيات والـ IoT لتفعيلها في المرحلتين الثانية والثالثة دون إعادة هندسة.",
+        "en": "This scope translates the business goals into a tangible delivery package: a direct digital sales channel (BG-001), centralized operations with reduced manual work (BG-002), and higher customer trust through tracking, clear information and payment visibility (BG-003). The first release focuses on MVP modules that make commerce, operations and inventory live immediately, while the foundations for logistics and IoT are laid so Phases 2 and 3 can be activated without re-engineering."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "داخل النطاق — وحدات الإصدار الأول (MVP)",
+        "en": "In Scope — MVP Release Modules"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "الوحدات المشمولة في الإصدار الأول المُحكوم، مرتبطة بمعرّفات الميزات.",
+        "en": "Modules included in the controlled first release, mapped to feature identifiers."
+      },
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "الوحدة", "en": "Module" },
+        { "ar": "المنصة", "en": "Platform" },
+        { "ar": "ما يُسلَّم في MVP", "en": "Delivered in MVP" }
+      ],
+      "rows": [
+        [
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "المصادقة والملف الشخصي", "en": "Authentication & Profile" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "تسجيل برقم الجوال + OTP، دخول/خروج، ملف شخصي، عناوين محفوظة (FR-001..FR-004)", "en": "Mobile + OTP registration, login/logout, profile, saved addresses (FR-001..FR-004)" }
+        ],
+        [
+          { "ar": "FEAT-002", "en": "FEAT-002" },
+          { "ar": "الرئيسية والاستكشاف", "en": "Home & Discovery" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "واجهة رئيسية، عرض الفئات والعروض، تصفح كضيف (FR-005..FR-006)", "en": "Home surface, categories and offers, guest browsing (FR-005..FR-006)" }
+        ],
+        [
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "كتالوج المنتجات والبحث", "en": "Product Catalog & Search" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "بحث/فلترة/فرز، تفاصيل المنتج والضمان، حالة التوفر (FR-007..FR-010)", "en": "Search/filter/sort, product detail and warranty, availability states (FR-007..FR-010)" }
+        ],
+        [
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "السلة والدفع", "en": "Cart & Checkout" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "سلة وكميات، كوبون/ضريبة/شحن/تركيب، دفع (أونلاين/كاش/تحويل بنكي) (FR-011..FR-014)", "en": "Cart and quantities, coupon/tax/shipping/install, checkout (online/cash/bank transfer) (FR-011..FR-014)" }
+        ],
+        [
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "تتبع الطلب", "en": "Order Tracking" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "سجل الطلبات، خط زمني للتتبع، إلغاء/إرجاع (FR-015..FR-017)", "en": "Order history, tracking timeline, cancel/return (FR-015..FR-017)" }
+        ],
+        [
+          { "ar": "FEAT-007", "en": "FEAT-007" },
+          { "ar": "مركز الدعم والتذاكر", "en": "Support Center & Tickets" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "فتح تذاكر دعم ومطالبات الضمان — نطاق أساسي (FR-021)", "en": "Support tickets and warranty claims — baseline scope (FR-021)" }
+        ],
+        [
+          { "ar": "FEAT-009", "en": "FEAT-009" },
+          { "ar": "الإشعارات", "en": "Notifications" },
+          { "ar": "تطبيق الجوال", "en": "Mobile" },
+          { "ar": "إشعارات Push لتحديثات الطلب والدفع — نطاق أساسي (FR-022)", "en": "Push notifications for order and payment updates — baseline scope (FR-022)" }
+        ],
+        [
+          { "ar": "FEAT-011", "en": "FEAT-011" },
+          { "ar": "لوحة عمليات الإدارة", "en": "Admin Operations Dashboard" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "مؤشرات أداء تشغيلية للمالك والعمليات (FR-027)", "en": "Operational KPIs for owner and operations (FR-027)" }
+        ],
+        [
+          { "ar": "FEAT-012", "en": "FEAT-012" },
+          { "ar": "إدارة الكتالوج والمنتجات", "en": "Catalog & Product Management" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "CRUD للمنتجات والمتغيرات والاستيراد الجماعي (FR-028)", "en": "Product/variant CRUD and bulk import (FR-028)" }
+        ],
+        [
+          { "ar": "FEAT-013", "en": "FEAT-013" },
+          { "ar": "إدارة الطلبات", "en": "Order Management" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "تدفق حالات الطلب من التأكيد حتى الإغلاق (FR-029)", "en": "Order status flow from confirmation to closure (FR-029)" }
+        ],
+        [
+          { "ar": "FEAT-014", "en": "FEAT-014" },
+          { "ar": "إدارة المخزون", "en": "Inventory Management" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "حركات المخزون، الحجز، الأرقام التسلسلية، تنبيه انخفاض المخزون (FR-030, BR-001, BR-007)", "en": "Stock movements, reservation, serials, low-stock alerts (FR-030, BR-001, BR-007)" }
+        ],
+        [
+          { "ar": "FEAT-015", "en": "FEAT-015" },
+          { "ar": "إدارة اللوجستيات والتوصيل — أساس", "en": "Logistics & Delivery — foundation" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "إسناد التوصيل وإثبات التسليم (POD)؛ التتبع المتقدم على الخريطة مؤجَّل (FR-031, BR-010)", "en": "Delivery assignment and proof of delivery (POD); advanced map tracking deferred (FR-031, BR-010)" }
+        ],
+        [
+          { "ar": "FEAT-017", "en": "FEAT-017" },
+          { "ar": "إدارة العملاء والدعم", "en": "Customer & Support Management" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "إدارة العملاء والتذاكر من جانب الإدارة (FR-032)", "en": "Customer and ticket management from the admin side (FR-032)" }
+        ],
+        [
+          { "ar": "FEAT-018", "en": "FEAT-018" },
+          { "ar": "التقارير والتحليلات", "en": "Reporting & Analytics" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "تقارير ولوحات تشغيلية أساسية (FR-033)", "en": "Core operational reports and dashboards (FR-033)" }
+        ],
+        [
+          { "ar": "FEAT-020", "en": "FEAT-020" },
+          { "ar": "المدفوعات والمالية", "en": "Payments & Finance" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "مدفوعات/استرداد/تسوية عبر بوابة PCI (FR-035, BR-004, BR-015)", "en": "Payments/refunds/reconciliation via PCI gateway (FR-035, BR-004, BR-015)" }
+        ],
+        [
+          { "ar": "FEAT-021", "en": "FEAT-021" },
+          { "ar": "إدارة المستخدمين والأدوار (RBAC)", "en": "User & Role Management (RBAC)" },
+          { "ar": "لوحة الويب", "en": "Admin" },
+          { "ar": "أدوار وصلاحيات + MFA للإدارة وسجلات تدقيق (FR-034, FR-036, SEC-001, SEC-002)", "en": "Roles and permissions + admin MFA and audit logs (FR-034, FR-036, SEC-001, SEC-002)" }
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "ملاحظة على نطاق FEAT-015 في MVP",
+        "en": "Note on FEAT-015 scope in MVP"
+      },
+      "text": {
+        "ar": "يشمل الإصدار الأول من إدارة اللوجستيات إسناد المندوب وتسجيل إثبات التسليم (POD) فقط لضمان قاعدة BR-010 (لا يُغلق الطلب دون إثبات تسليم). التتبع الحي على الخريطة وتكامل واجهات شركات الشحن يُعالَجان في المرحلة الثانية.",
+        "en": "The first release of logistics covers courier assignment and proof-of-delivery (POD) capture only, to satisfy rule BR-010 (an order is closed only with delivery proof). Live map tracking and courier API integration are addressed in Phase 2."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "خارج النطاق (مؤجَّل لمراحل لاحقة)",
+        "en": "Out of Scope (Deferred to Later Phases)"
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        { "ar": "برنامج الولاء والمحفظة (FEAT-010) — مؤجَّل ضمن الميزات المستقبلية (Future).", "en": "Loyalty & Wallet program (FEAT-010) — deferred to Future features." },
+        { "ar": "دعم متعدد الفروع/المستودعات كنموذج تشغيلي كامل — يُدار الإصدار الأول كمتجر/مستودع واحد.", "en": "Full multi-branch / multi-warehouse operating model — the first release runs as a single shop/warehouse." },
+        { "ar": "التتبع المتقدم على الخريطة وتكامل واجهات شركات الشحن (Courier API) — المرحلة الثانية ضمن FEAT-015.", "en": "Advanced map tracking and courier API integration — Phase 2 within FEAT-015." },
+        { "ar": "حجز الخدمات وإدارة الفنيين (FEAT-006, FEAT-016) — المرحلة الثانية.", "en": "Service booking and technician management (FEAT-006, FEAT-016) — Phase 2." },
+        { "ar": "منصة IoT الكاملة: لوحة العميل (FEAT-008)، إدارة الأجهزة (FEAT-019)، استيعاب التيليمتري والتنبيهات (FR-023..FR-026) — المرحلة الثالثة كتجربة مُوجَّهة (Pilot).", "en": "Full IoT platform: customer dashboard (FEAT-008), device management (FEAT-019), telemetry ingest and alerts (FR-023..FR-026) — Phase 3 as a guided pilot." },
+        { "ar": "التكامل مع أنظمة المحاسبة/ERP — خارج نطاق MVP وتُحدَّد مواعيده لاحقاً (سؤال مفتوح).", "en": "Accounting / ERP integration — out of MVP scope; timing to be determined (open question)." },
+        { "ar": "الاشتراكات المتكررة وطلبات التسعير B2B الكاملة (FR-014 subscriptions، BR-014) — تُفعَّل مع مسار الإيراد المتكرر لاحقاً.", "en": "Recurring subscriptions and full B2B quote workflow (subscriptions, BR-014) — enabled later with the recurring-revenue track." },
+        { "ar": "التقييمات والمراجعات (ENT-020 Review) — ميزة مستقبلية.", "en": "Ratings & reviews (ENT-020 Review) — future feature." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المخرجات القابلة للتسليم",
+        "en": "Deliverables"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "المخرجات الرسمية للإصدار الأول ومعايير قبولها.",
+        "en": "Formal first-release deliverables and their acceptance criteria."
+      },
+      "headers": [
+        { "ar": "المُخرَج", "en": "Deliverable" },
+        { "ar": "الوصف", "en": "Description" },
+        { "ar": "معيار القبول", "en": "Acceptance Criterion" }
+      ],
+      "rows": [
+        [
+          { "ar": "تطبيق الجوال (iOS + Android)", "en": "Mobile App (iOS + Android)" },
+          { "ar": "تطبيق العميل يغطي FEAT-001..FEAT-005 وأساس FEAT-007/009", "en": "Customer app covering FEAT-001..FEAT-005 with baseline FEAT-007/009" },
+          { "ar": "نجاح TC-001..TC-016 واجتياز NFR-012 (iOS/Android) وNFR-005 (AR/EN, RTL)", "en": "TC-001..TC-016 pass; NFR-012 (iOS/Android) and NFR-005 (AR/EN, RTL) met" }
+        ],
+        [
+          { "ar": "لوحة الإدارة (Web Admin Panel)", "en": "Admin Web Panel" },
+          { "ar": "لوحة العمليات لوحدات الإدارة MVP", "en": "Operations console for MVP admin modules" },
+          { "ar": "نجاح TC-021..TC-028 وتفعيل RBAC وMFA للإدارة", "en": "TC-021..TC-028 pass; RBAC and admin MFA enforced" }
+        ],
+        [
+          { "ar": "الخلفية البرمجية وواجهات API", "en": "Backend & APIs" },
+          { "ar": "خدمات REST تحت /api/v1 مع JWT لمجموعات API-001..API-021 المشمولة", "en": "REST services under /api/v1 with JWT for in-scope API-001..API-021 groups" },
+          { "ar": "توثيق واجهات وثبات تعاقدي وتطبيق SEC-003/SEC-011/SEC-014", "en": "Documented, contract-stable APIs; SEC-003/SEC-011/SEC-014 applied" }
+        ],
+        [
+          { "ar": "قاعدة البيانات", "en": "Database" },
+          { "ar": "مخطط بيانات للكيانات ENT-001..ENT-019 مع سلامة البيانات", "en": "Data schema for entities ENT-001..ENT-019 with data integrity" },
+          { "ar": "تحقق NFR-006 (لا بيع زائد) وNFR-011 (نسخ احتياطي RPO/RTO — افتراض)", "en": "NFR-006 (no oversell) and NFR-011 (backup RPO/RTO — assumption) verified" }
+        ],
+        [
+          { "ar": "الوثائق", "en": "Documentation" },
+          { "ar": "حزمة توثيق ثنائية اللغة (BRD, SRS, API, Security, Testing وغيرها)", "en": "Bilingual documentation set (BRD, SRS, API, Security, Testing, etc.)" },
+          { "ar": "اكتمال الصفحات المرجعية الـ17 ومطابقتها للنطاق المعتمد", "en": "The 17 reference pages complete and consistent with approved scope" }
+        ],
+        [
+          { "ar": "تدريب الإدارة", "en": "Admin Training" },
+          { "ar": "جلسة تدريب تشغيلي لفريق المالك على لوحة الإدارة", "en": "Operational training session for the owner's team on the admin panel" },
+          { "ar": "قدرة الفريق على إدارة الكتالوج والطلبات والمخزون بشكل مستقل", "en": "Team can manage catalog, orders and inventory independently" }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المسؤوليات (العميل مقابل المورّد)",
+        "en": "Responsibilities (Client vs Vendor)"
+      }
+    },
+    {
+      "type": "table",
+      "caption": {
+        "ar": "مصفوفة مسؤوليات مبسطة (RACI-lite): R = مسؤول التنفيذ، A = صاحب الاعتماد.",
+        "en": "RACI-lite responsibility matrix: R = Responsible, A = Accountable/Approver."
+      },
+      "headers": [
+        { "ar": "النشاط", "en": "Activity" },
+        { "ar": "العميل", "en": "Client" },
+        { "ar": "المورّد", "en": "Vendor" }
+      ],
+      "rows": [
+        [
+          { "ar": "قائمة المنتجات والأسعار والصور والمواصفات والضمان والمخزون", "en": "Product list, prices, images, specs, warranty, stock" },
+          { "ar": "R / A", "en": "R / A" },
+          { "ar": "دعم الاستيراد الجماعي والتحقق", "en": "Bulk import support & validation" }
+        ],
+        [
+          { "ar": "تأكيد مناطق وأسعار التوصيل ونموذج الشحن", "en": "Confirm delivery areas, pricing and courier model" },
+          { "ar": "A", "en": "A" },
+          { "ar": "تكوين قواعد الشحن في النظام", "en": "Configure shipping rules in system" }
+        ],
+        [
+          { "ar": "اختيار بوابة الدفع وتوفير الحسابات التجارية", "en": "Select payment gateway and provide merchant accounts" },
+          { "ar": "A", "en": "A" },
+          { "ar": "تكامل البوابة (بدون تخزين بطاقات — SEC-005)", "en": "Gateway integration (no card storage — SEC-005)" }
+        ],
+        [
+          { "ar": "تأكيد العملة وضريبة القيمة المضافة وسياسة الأسعار", "en": "Confirm currency, VAT and pricing policy" },
+          { "ar": "A", "en": "A" },
+          { "ar": "تطبيق الإعدادات والتوطين (NFR-010)", "en": "Apply configuration and localization (NFR-010)" }
+        ],
+        [
+          { "ar": "تأكيد أجهزة وبروتوكولات IoT قبل مرحلة التطوير", "en": "Confirm IoT devices and protocols before dev" },
+          { "ar": "A", "en": "A" },
+          { "ar": "تصميم خط أنابيب التيليمتري (MQTT/HTTP) في المرحلة 3", "en": "Design telemetry pipeline (MQTT/HTTP) in Phase 3" }
+        ],
+        [
+          { "ar": "التصميم والتطوير والاختبار والنشر", "en": "Design, development, testing and deployment" },
+          { "ar": "C (مراجعة/اعتماد)", "en": "C (review/approve)" },
+          { "ar": "R / A", "en": "R / A" }
+        ],
+        [
+          { "ar": "اختبار قبول المستخدم (UAT) والاعتماد النهائي", "en": "User Acceptance Testing (UAT) and final sign-off" },
+          { "ar": "R / A", "en": "R / A" },
+          { "ar": "دعم UAT وإصلاح الملاحظات", "en": "UAT support and defect remediation" }
+        ],
+        [
+          { "ar": "الاستضافة والبنية السحابية/المحلية والتشغيل بعد الإطلاق", "en": "Hosting, cloud/local infra, post-launch operations" },
+          { "ar": "A (قرار الاستضافة)", "en": "A (hosting decision)" },
+          { "ar": "الإعداد والتسليم وفق النموذج المتفق عليه", "en": "Setup and handover per agreed model" }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المعالم الزمنية للتسليم",
+        "en": "Delivery Milestones"
+      }
+    },
+    {
+      "type": "timeline",
+      "caption": {
+        "ar": "المعالم من خارطة الطريق RM-001..RM-005؛ المدد تقديرية للتخطيط.",
+        "en": "Milestones from roadmap RM-001..RM-005; durations are planning estimates."
+      },
+      "items": [
+        {
+          "phase": { "ar": "RM-001 — الاكتشاف والمتطلبات", "en": "RM-001 — Discovery & Requirements" },
+          "duration": { "ar": "أسبوعان", "en": "2 weeks" },
+          "detail": { "ar": "تثبيت النطاق والافتراضات وإغلاق الأسئلة المفتوحة الحرجة (العملة/البوابة/نموذج الشحن).", "en": "Lock scope and assumptions; close critical open questions (currency/gateway/courier model)." },
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "phase": { "ar": "RM-002 — تصميم UX/UI", "en": "RM-002 — UX/UI Design" },
+          "duration": { "ar": "3 أسابيع", "en": "3 weeks" },
+          "detail": { "ar": "الأطر السلكية والنموذج الأولي وهوية بصرية ثنائية اللغة مع دعم RTL/LTR.", "en": "Wireframes, prototype and bilingual visual identity with RTL/LTR support." },
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "phase": { "ar": "RM-003 — تطوير الإصدار الأول", "en": "RM-003 — MVP Development" },
+          "duration": { "ar": "8–10 أسابيع", "en": "8-10 weeks" },
+          "detail": { "ar": "بناء وحدات MVP للجوال والإدارة والخلفية البرمجية وقاعدة البيانات وواجهات API.", "en": "Build MVP mobile, admin, backend, database and API modules." },
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        },
+        {
+          "phase": { "ar": "RM-004 — تجربة IoT الموجَّهة", "en": "RM-004 — IoT Pilot" },
+          "duration": { "ar": "4–6 أسابيع", "en": "4-6 weeks" },
+          "detail": { "ar": "تجربة محدودة للأجهزة والتيليمتري والتنبيهات مشروطة بتأكيد الأجهزة والبروتوكولات.", "en": "Limited device/telemetry/alerts pilot, contingent on confirmed devices and protocols." },
+          "badge": { "label": { "ar": "المرحلة 3", "en": "Phase 3" }, "status": "phase3" }
+        },
+        {
+          "phase": { "ar": "RM-005 — UAT والإطلاق", "en": "RM-005 — UAT & Launch" },
+          "duration": { "ar": "أسبوعان", "en": "2 weeks" },
+          "detail": { "ar": "اختبار قبول المستخدم، معالجة الملاحظات، الاعتماد النهائي والانطلاق التشغيلي.", "en": "User acceptance testing, defect remediation, final sign-off and go-live." },
+          "badge": { "label": { "ar": "أساسي", "en": "MVP" }, "status": "mvp" }
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات النطاق",
+        "en": "Scope Assumptions"
+      },
+      "text": {
+        "ar": "يفترض هذا النطاق أن العميل يوفّر بيانات المنتجات (الأسعار/الصور/المواصفات/الضمان/المخزون) في الوقت المناسب، ويؤكد مناطق وأسعار التوصيل ونموذج الشحن وبوابة الدفع، وأن أجهزة وبروتوكولات IoT تُؤكَّد قبل بدء تطوير المرحلة الثالثة. العملة وضريبة القيمة المضافة ونسبة اتفاقية مستوى الخدمة (SLA) وقيم RPO/RTO والحزمة التقنية النهائية لا تزال قيد التحديد (TBD). الإصدار الأول إصدار مُحكوم بميزات MVP.",
+        "en": "This scope assumes the Client provides product data (prices/images/specs/warranty/stock) on time, confirms delivery areas and pricing, courier model and payment gateway, and that IoT devices and protocols are confirmed before Phase 3 development begins. Currency, VAT, SLA percentage, RPO/RTO values and the final technical stack remain TBD. The first release is a controlled MVP."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "ضبط التغيير",
+        "en": "Change Control"
+      },
+      "text": {
+        "ar": "أي طلب يخرج عن النطاق المعتمد أعلاه (وحدات جديدة، سحب ميزات مؤجَّلة إلى MVP، تغيير الحزمة التقنية أو نموذج التشغيل من متجر واحد إلى متعدد الفروع) يُعالَج عبر طلب تغيير رسمي (Change Request) يوثّق الأثر على الجدول والتكلفة والمخاطر، ويتطلب اعتماد مالك المتجر (Shop Owner) قبل التنفيذ. لا يبدأ أي عمل خارج النطاق دون موافقة موثّقة، اتساقاً مع قاعدة التدقيق BR-008 على التغييرات الحساسة.",
+        "en": "Any request beyond the approved scope above (new modules, pulling deferred features into MVP, changing the technical stack, or shifting the operating model from single shop to multi-branch) is handled through a formal Change Request that documents schedule, cost and risk impact and requires Shop Owner sign-off before execution. No out-of-scope work begins without documented approval, consistent with audit rule BR-008 on sensitive changes."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تُدار طلبات التغيير على دفعات لتقليل تعطيل مسار الإصدار الأول: تُجمع الطلبات غير الحرجة وتُقيَّم في نهاية كل معلم (RM-003/RM-005)، بينما تُصعَّد الطلبات الحرجة فوراً. يحافظ هذا الانضباط على ثبات التكلفة والجدول ويحمي معايير القبول المتفق عليها.",
+        "en": "Change requests are batched to minimize disruption to the MVP track: non-critical requests are collected and evaluated at the end of each milestone (RM-003/RM-005), while critical requests are escalated immediately. This discipline keeps cost and schedule stable and protects the agreed acceptance criteria."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قائمة القبول والتحقق",
+        "en": "Acceptance & Validation Checklist"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "معايير اعتماد الإصدار الأول (MVP)",
+        "en": "MVP Acceptance Criteria"
+      },
+      "items": [
+        { "ar": "جميع وحدات MVP المدرجة في جدول \"داخل النطاق\" مُسلَّمة وتعمل من طرف إلى طرف.", "en": "All MVP modules listed in the In-Scope table are delivered and function end-to-end." },
+        { "ar": "اجتياز حالات الاختبار TC-001..TC-028 المرتبطة بوحدات MVP بنتائج مقبولة.", "en": "Test cases TC-001..TC-028 associated with MVP modules pass with accepted results." },
+        { "ar": "التحقق من عدم البيع الزائد وحجز المخزون عند التأكيد (TC-023, BR-001, NFR-006).", "en": "No-oversell and stock reservation at confirmation verified (TC-023, BR-001, NFR-006)." },
+        { "ar": "تطبيق RBAC وMFA للإدارة وسجلات التدقيق والتحقق منها (TC-026, TC-028, SEC-001, SEC-002, SEC-006).", "en": "RBAC, admin MFA and audit logs applied and verified (TC-026, TC-028, SEC-001, SEC-002, SEC-006)." },
+        { "ar": "مسار الدفع عبر بوابة PCI يعمل بدون تخزين بيانات البطاقات، مع الاسترداد والتسوية (TC-027, BR-004, BR-015).", "en": "PCI-gateway payment path works with no card storage, including refund and reconciliation (TC-027, BR-004, BR-015)." },
+        { "ar": "لا يُغلق أي طلب دون إثبات تسليم (POD) وفق BR-010 (TC-024).", "en": "No order closes without proof of delivery (POD) per BR-010 (TC-024)." },
+        { "ar": "دعم ثنائي اللغة كامل AR/EN مع RTL/LTR على الجوال ولوحة الإدارة (NFR-005, NFR-010).", "en": "Full bilingual AR/EN support with RTL/LTR on mobile and admin panel (NFR-005, NFR-010)." },
+        { "ar": "اكتمال حزمة الوثائق وتسليم جلسة تدريب الإدارة واعتماد مالك المتجر النهائي.", "en": "Documentation set complete, admin training session delivered, and Shop Owner final sign-off obtained." }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["brd", "roadmap", "srs"]
+    }
+  ]
+}

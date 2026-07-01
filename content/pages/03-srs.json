@@ -1,0 +1,692 @@
+{
+  "slug": "srs",
+  "code": "SRS",
+  "order": 3,
+  "category": "business",
+  "icon": "srs",
+  "title": {
+    "ar": "وثيقة متطلبات النظام",
+    "en": "Software Requirements Specification (SRS)"
+  },
+  "subtitle": {
+    "ar": "المتطلبات الوظيفية وغير الوظيفية وقواعد العمل قابلة للاختبار.",
+    "en": "Testable functional, non-functional requirements and business rules."
+  },
+  "summary": {
+    "ar": "FR وNFR وقواعد العمل والواجهات ومعايير القبول والتتبّع.",
+    "en": "FR, NFR, business rules, interfaces, acceptance criteria, traceability."
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ar": "تُترجم وثيقة متطلبات النظام (SRS) الأهداف التجارية لمنصة متجر الطاقة إلى متطلبات دقيقة قابلة للقياس والاختبار: 37 متطلباً وظيفياً (FR-001..FR-037) و12 متطلباً غير وظيفي (NFR-001..NFR-012) و15 قاعدة عمل (BR-001..BR-015)، مع الواجهات الخارجية ومتطلبات البيانات ومعايير القبول ومصفوفة تتبّع كاملة. هذه الوثيقة هي المرجع التعاقدي الذي يربط كل سطر برمجي بهدف تجاري وحالة اختبار، ويضمن ألا يُبنى شيء خارج النطاق أو يُغفَل شيء داخله.",
+        "en": "The SRS translates the Energy Shop Platform's business goals into precise, measurable, testable requirements: 37 functional requirements (FR-001..FR-037), 12 non-functional requirements (NFR-001..NFR-012), and 15 business rules (BR-001..BR-015), alongside external interfaces, data requirements, acceptance criteria, and a full traceability matrix. This document is the contractual reference binding every line of code to a business goal and a test case, ensuring nothing out of scope is built and nothing in scope is missed."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الغرض والقيمة التجارية",
+        "en": "Purpose & Business Value"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "تحدد هذه الوثيقة \"ماذا\" يجب أن يفعله النظام دون فرض \"كيف\" يُنفَّذ تقنياً، لتبقى مرجعاً مستقراً حتى مع تطور الخيارات التقنية. كل متطلب مصاغ بحيث يكون قابلاً للتحقق منه بحالة اختبار محددة (TC-001..TC-028)، مما يمنح المالك رؤية واضحة عند التسليم لمعرفة ما تم إنجازه فعلياً. المتطلبات موزّعة على مراحل التسليم (MVP ثم المرحلة الثانية ثم المرحلة الثالثة) لضمان إطلاق تجاري مبكر مع مسار نمو واضح.",
+        "en": "This document defines \"what\" the system must do without dictating \"how\" it is implemented technically, keeping it a stable reference even as technology choices evolve. Each requirement is phrased to be verifiable by a specific test case (TC-001..TC-028), giving the owner clear visibility at delivery into what was actually built. Requirements are distributed across delivery phases (MVP, then Phase 2, then Phase 3) to guarantee an early commercial launch with a clear growth path."
+      }
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": { "ar": "قابلية الاختبار", "en": "Testability" },
+          "text": {
+            "ar": "كل FR مرتبط بحالة اختبار قبول واحدة على الأقل ضمن TC-001..TC-028، فلا يُقبل تسليم بدون دليل نجاح.",
+            "en": "Every FR maps to at least one acceptance test within TC-001..TC-028; no delivery is accepted without proof of success."
+          },
+          "icon": "beaker",
+          "badge": { "label": { "ar": "أساسي", "en": "Core" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "قابلية التتبّع", "en": "Traceability" },
+          "text": {
+            "ar": "سلسلة كاملة: هدف تجاري ← ميزة ← متطلب ← كيان/واجهة برمجية ← حالة اختبار.",
+            "en": "Full chain: Business Goal → Feature → Requirement → Entity/API → Test Case."
+          },
+          "icon": "route",
+          "badge": { "label": { "ar": "أساسي", "en": "Core" }, "status": "mvp" }
+        },
+        {
+          "title": { "ar": "التوزيع على المراحل", "en": "Phased Scoping" },
+          "text": {
+            "ar": "تمييز واضح بين متطلبات MVP والمرحلة الثانية والثالثة لضبط التوقعات والميزانية.",
+            "en": "Clear separation of MVP vs Phase 2 vs Phase 3 requirements to manage expectations and budget."
+          },
+          "icon": "layers",
+          "badge": { "label": { "ar": "تخطيط", "en": "Planning" }, "status": "confirmed" }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المتطلبات الوظيفية (FR-001..FR-037)",
+        "en": "Functional Requirements (FR-001..FR-037)"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "المتطلب", "en": "Requirement" },
+        { "ar": "الميزة", "en": "Feature" },
+        { "ar": "الأولوية", "en": "Priority" }
+      ],
+      "rows": [
+        [
+          { "ar": "FR-001", "en": "FR-001" },
+          { "ar": "تسجيل مستخدم برقم الجوال والتحقق عبر OTP.", "en": "Register user by mobile number with OTP verification." },
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-002", "en": "FR-002" },
+          { "ar": "تسجيل الدخول والخروج وإدارة الجلسة.", "en": "Login / logout and session management." },
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-003", "en": "FR-003" },
+          { "ar": "إدارة الملف الشخصي والبيانات.", "en": "Manage profile and personal data." },
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-004", "en": "FR-004" },
+          { "ar": "حفظ العناوين المتعددة وإدارتها.", "en": "Save and manage multiple addresses." },
+          { "ar": "FEAT-001", "en": "FEAT-001" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-005", "en": "FR-005" },
+          { "ar": "تصفّح الكتالوج كضيف دون تسجيل.", "en": "Guest browsing of catalog without registration." },
+          { "ar": "FEAT-002", "en": "FEAT-002" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-006", "en": "FR-006" },
+          { "ar": "تصفّح الفئات والأقسام.", "en": "Browse categories and sections." },
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-007", "en": "FR-007" },
+          { "ar": "البحث والتصفية والترتيب للمنتجات.", "en": "Search, filter and sort products." },
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-008", "en": "FR-008" },
+          { "ar": "صفحة تفاصيل المنتج بالمواصفات والضمان.", "en": "Product detail page with specs and warranty." },
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-009", "en": "FR-009" },
+          { "ar": "عرض التوفر (متوفر/منخفض/طلب مسبق/غير متوفر/بعرض سعر).", "en": "Availability display (in stock / low / preorder / out / quote-only)." },
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-010", "en": "FR-010" },
+          { "ar": "اقتراح الملحقات وقطع الغيار والخدمات المتوافقة.", "en": "Compatible accessories, spares and services." },
+          { "ar": "FEAT-003", "en": "FEAT-003" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-011", "en": "FR-011" },
+          { "ar": "سلة الشراء وإدارة الكميات.", "en": "Cart and quantity management." },
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-012", "en": "FR-012" },
+          { "ar": "احتساب الكوبون والضريبة والشحن ورسوم التركيب.", "en": "Coupon, tax, shipping and installation fee calculation." },
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-013", "en": "FR-013" },
+          { "ar": "إتمام الطلب (دفع إلكتروني/نقدي/تحويل بنكي).", "en": "Checkout (online / cash / bank transfer)." },
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-014", "en": "FR-014" },
+          { "ar": "تأكيد الطلب وإصدار المرجع.", "en": "Order confirmation and reference issuance." },
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-015", "en": "FR-015" },
+          { "ar": "سجل الطلبات السابقة.", "en": "Order history." },
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-016", "en": "FR-016" },
+          { "ar": "تتبّع الطلب عبر خط زمني للحالات.", "en": "Track order via status timeline." },
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-017", "en": "FR-017" },
+          { "ar": "إلغاء الطلب وطلب الإرجاع.", "en": "Cancel order and request return." },
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-018", "en": "FR-018" },
+          { "ar": "حجز خدمة (تركيب/فحص/صيانة).", "en": "Service booking (install / inspect / maintenance)." },
+          { "ar": "FEAT-006", "en": "FEAT-006" },
+          { "ar": "المرحلة 2", "en": "Phase 2" }
+        ],
+        [
+          { "ar": "FR-019", "en": "FR-019" },
+          { "ar": "جدولة المواعيد للخدمات.", "en": "Appointment scheduling for services." },
+          { "ar": "FEAT-006", "en": "FEAT-006" },
+          { "ar": "المرحلة 2", "en": "Phase 2" }
+        ],
+        [
+          { "ar": "FR-020", "en": "FR-020" },
+          { "ar": "تعيين الفني وإثبات إتمام الخدمة.", "en": "Technician assignment and completion proof." },
+          { "ar": "FEAT-016", "en": "FEAT-016" },
+          { "ar": "المرحلة 2", "en": "Phase 2" }
+        ],
+        [
+          { "ar": "FR-021", "en": "FR-021" },
+          { "ar": "تذاكر الدعم ومطالبات الضمان.", "en": "Support tickets and warranty claims." },
+          { "ar": "FEAT-007", "en": "FEAT-007" },
+          { "ar": "MVP / المرحلة 2", "en": "MVP / Phase 2" }
+        ],
+        [
+          { "ar": "FR-022", "en": "FR-022" },
+          { "ar": "الإشعارات الفورية (Push).", "en": "Push notifications." },
+          { "ar": "FEAT-009", "en": "FEAT-009" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-023", "en": "FR-023" },
+          { "ar": "تسجيل جهاز IoT وربطه بالعميل.", "en": "IoT device registration and linking to customer." },
+          { "ar": "FEAT-019", "en": "FEAT-019" },
+          { "ar": "المرحلة 3", "en": "Phase 3" }
+        ],
+        [
+          { "ar": "FR-024", "en": "FR-024" },
+          { "ar": "استقبال بيانات القياس (MQTT/HTTP).", "en": "Telemetry ingestion (MQTT/HTTP)." },
+          { "ar": "FEAT-019", "en": "FEAT-019" },
+          { "ar": "المرحلة 3", "en": "Phase 3" }
+        ],
+        [
+          { "ar": "FR-025", "en": "FR-025" },
+          { "ar": "حدود التنبيه ← إنشاء تذكرة صيانة تلقائية.", "en": "Alert thresholds → auto-create maintenance ticket." },
+          { "ar": "FEAT-019", "en": "FEAT-019" },
+          { "ar": "المرحلة 3", "en": "Phase 3" }
+        ],
+        [
+          { "ar": "FR-026", "en": "FR-026" },
+          { "ar": "لوحة IoT للعميل لعرض الاستهلاك.", "en": "Customer IoT dashboard for consumption." },
+          { "ar": "FEAT-008", "en": "FEAT-008" },
+          { "ar": "المرحلة 3", "en": "Phase 3" }
+        ],
+        [
+          { "ar": "FR-027", "en": "FR-027" },
+          { "ar": "لوحة تحكم الإدارة بمؤشرات KPI.", "en": "Admin dashboard with KPIs." },
+          { "ar": "FEAT-011", "en": "FEAT-011" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-028", "en": "FR-028" },
+          { "ar": "إدارة الكتالوج CRUD/متغيّرات/استيراد جماعي.", "en": "Catalog CRUD / variants / bulk import." },
+          { "ar": "FEAT-012", "en": "FEAT-012" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-029", "en": "FR-029" },
+          { "ar": "إدارة الطلبات وتدفّق الحالات.", "en": "Order management status flow." },
+          { "ar": "FEAT-013", "en": "FEAT-013" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-030", "en": "FR-030" },
+          { "ar": "حركات المخزون والحجز والأرقام التسلسلية.", "en": "Inventory movements, reservation and serials." },
+          { "ar": "FEAT-014", "en": "FEAT-014" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-031", "en": "FR-031" },
+          { "ar": "تعيين اللوجستيات وإثبات التسليم (POD).", "en": "Logistics assignment and proof of delivery (POD)." },
+          { "ar": "FEAT-015", "en": "FEAT-015" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-032", "en": "FR-032" },
+          { "ar": "إدارة العملاء والتذاكر.", "en": "Customer and ticket management." },
+          { "ar": "FEAT-017", "en": "FEAT-017" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-033", "en": "FR-033" },
+          { "ar": "التقارير ولوحات المؤشرات.", "en": "Reports and dashboards." },
+          { "ar": "FEAT-018", "en": "FEAT-018" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-034", "en": "FR-034" },
+          { "ar": "صلاحيات RBAC وإدارة المستخدمين (MFA للإدارة).", "en": "RBAC and user management (MFA for admin)." },
+          { "ar": "FEAT-021", "en": "FEAT-021" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-035", "en": "FR-035" },
+          { "ar": "المدفوعات والاستردادات والتسوية.", "en": "Payments, refunds and reconciliation." },
+          { "ar": "FEAT-020", "en": "FEAT-020" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-036", "en": "FR-036" },
+          { "ar": "سجلات التدقيق (Audit Logs).", "en": "Audit logs." },
+          { "ar": "FEAT-021", "en": "FEAT-021" },
+          { "ar": "MVP", "en": "MVP" }
+        ],
+        [
+          { "ar": "FR-037", "en": "FR-037" },
+          { "ar": "التسعير والخصومات والكوبونات والباقات ومنتجات عرض السعر.", "en": "Pricing, discounts, coupons, bundles and quote-only." },
+          { "ar": "FEAT-012", "en": "FEAT-012" },
+          { "ar": "MVP", "en": "MVP" }
+        ]
+      ],
+      "caption": {
+        "ar": "المتطلبات الوظيفية الكاملة FR-001..FR-037 مع الميزة المرتبطة وأولوية التسليم.",
+        "en": "Complete functional requirements FR-001..FR-037 with associated feature and delivery priority."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "المتطلبات غير الوظيفية (NFR-001..NFR-012)",
+        "en": "Non-Functional Requirements (NFR-001..NFR-012)"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "الفئة", "en": "Category" },
+        { "ar": "المتطلب ومعيار القياس", "en": "Requirement & Measure" }
+      ],
+      "rows": [
+        [
+          { "ar": "NFR-001", "en": "NFR-001" },
+          { "ar": "الأداء", "en": "Performance" },
+          { "ar": "زمن استجابة سريع للشاشات والبحث تحت الحمل المتوقع؛ العتبات الرقمية النهائية تُحدَّد لاحقاً.", "en": "Fast response for screens and search under expected load; final numeric thresholds TBD." }
+        ],
+        [
+          { "ar": "NFR-002", "en": "NFR-002" },
+          { "ar": "قابلية التوسّع", "en": "Scalability" },
+          { "ar": "مسار IoT منفصل عن مسار التجارة لتفادي تأثير حجم القياسات على المتجر.", "en": "Separate IoT pipeline from commerce so telemetry volume does not impact the shop." }
+        ],
+        [
+          { "ar": "NFR-003", "en": "NFR-003" },
+          { "ar": "التوفر", "en": "Availability" },
+          { "ar": "هدف توفر 99.5% (افتراض قابل للمراجعة حسب اتفاقية مستوى الخدمة).", "en": "99.5% availability target (assumption, subject to SLA review)." }
+        ],
+        [
+          { "ar": "NFR-004", "en": "NFR-004" },
+          { "ar": "الأمان", "en": "Security" },
+          { "ar": "تطبيق ضوابط SEC-001..SEC-015 وتشفير النقل والتخزين وحماية OWASP Top 10.", "en": "Enforce SEC-001..SEC-015, transit/at-rest encryption and OWASP Top 10 protection." }
+        ],
+        [
+          { "ar": "NFR-005", "en": "NFR-005" },
+          { "ar": "سهولة الاستخدام", "en": "Usability" },
+          { "ar": "واجهة ثنائية اللغة (AR/EN) مع دعم RTL ومعايير وصول أساسية.", "en": "Bilingual UI (AR/EN) with RTL support and baseline accessibility." }
+        ],
+        [
+          { "ar": "NFR-006", "en": "NFR-006" },
+          { "ar": "سلامة البيانات", "en": "Data Integrity" },
+          { "ar": "حجز المخزون عند التأكيد لمنع البيع الزائد (مرتبط بـ BR-001).", "en": "Stock reservation at confirmation to prevent overselling (ties to BR-001)." }
+        ],
+        [
+          { "ar": "NFR-007", "en": "NFR-007" },
+          { "ar": "قابلية الصيانة", "en": "Maintainability" },
+          { "ar": "بنية معيارية تفصل الوحدات لتسهيل التطوير على مراحل.", "en": "Modular architecture separating modules to ease phased development." }
+        ],
+        [
+          { "ar": "NFR-008", "en": "NFR-008" },
+          { "ar": "المرونة دون اتصال", "en": "Offline Resilience" },
+          { "ar": "مواقع IoT تتحمّل انقطاع الاتصال مع تخزين مؤقت وإعادة إرسال.", "en": "IoT sites tolerate connectivity loss with buffering and re-transmit." }
+        ],
+        [
+          { "ar": "NFR-009", "en": "NFR-009" },
+          { "ar": "المراقبة والتدقيق", "en": "Observability & Audit" },
+          { "ar": "سجلات وقياسات ومراقبة تشغيلية لتتبّع الأحداث الحرجة.", "en": "Logs, metrics and operational monitoring to trace critical events." }
+        ],
+        [
+          { "ar": "NFR-010", "en": "NFR-010" },
+          { "ar": "الأقلمة", "en": "Localization" },
+          { "ar": "دعم AR/EN والعملة واتجاهي RTL/LTR بشكل كامل.", "en": "Full AR/EN, currency and RTL/LTR direction support." }
+        ],
+        [
+          { "ar": "NFR-011", "en": "NFR-011" },
+          { "ar": "النسخ والاستعادة", "en": "Backup & Recovery" },
+          { "ar": "RPO 24 ساعة / RTO 4 ساعات (افتراض قابل للتأكيد).", "en": "RPO 24h / RTO 4h (assumption, to be confirmed)." }
+        ],
+        [
+          { "ar": "NFR-012", "en": "NFR-012" },
+          { "ar": "التوافق", "en": "Compatibility" },
+          { "ar": "دعم iOS وAndroid والمتصفحات الحديثة للوحة الإدارة.", "en": "Support iOS, Android and modern browsers for the admin panel." }
+        ]
+      ],
+      "caption": {
+        "ar": "المتطلبات غير الوظيفية NFR-001..NFR-012؛ العتب الرقمية النهائية والاتفاقيات موضّحة كافتراضات حيث تنطبق.",
+        "en": "Non-functional requirements NFR-001..NFR-012; final numeric thresholds and agreements flagged as assumptions where applicable."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قواعد العمل (BR-001..BR-015)",
+        "en": "Business Rules (BR-001..BR-015)"
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "المعرّف", "en": "ID" },
+        { "ar": "القاعدة", "en": "Rule" },
+        { "ar": "المتطلبات المرتبطة", "en": "Related Reqs" }
+      ],
+      "rows": [
+        [
+          { "ar": "BR-001", "en": "BR-001" },
+          { "ar": "يُحجز المخزون عند تأكيد الطلب لمنع البيع الزائد.", "en": "Stock is reserved at order confirmation to prevent overselling." },
+          { "ar": "FR-030, NFR-006", "en": "FR-030, NFR-006" }
+        ],
+        [
+          { "ar": "BR-002", "en": "BR-002" },
+          { "ar": "منتجات B2B عالية القيمة تكون بطلب عرض سعر فقط.", "en": "High-value B2B products are quotation-only." },
+          { "ar": "FR-009, FR-037", "en": "FR-009, FR-037" }
+        ],
+        [
+          { "ar": "BR-003", "en": "BR-003" },
+          { "ar": "الباقة = منتج + خدمة مرتبطة به.", "en": "A bundle = product + associated service." },
+          { "ar": "FR-037, FR-018", "en": "FR-037, FR-018" }
+        ],
+        [
+          { "ar": "BR-004", "en": "BR-004" },
+          { "ar": "الاستردادات عبر بوابة الدفع فقط ومع تدقيق كامل.", "en": "Refunds only via payment gateway and fully audited." },
+          { "ar": "FR-035, FR-036", "en": "FR-035, FR-036" }
+        ],
+        [
+          { "ar": "BR-005", "en": "BR-005" },
+          { "ar": "الإرجاع يُعيد المنتج للمخزون إذا كان مؤهلاً.", "en": "Returns restock the product if eligible." },
+          { "ar": "FR-017, FR-030", "en": "FR-017, FR-030" }
+        ],
+        [
+          { "ar": "BR-006", "en": "BR-006" },
+          { "ar": "أرقام تسلسلية للمنتجات عالية القيمة (عاكسات/بطاريات/مولدات/بوابات IoT).", "en": "Serials for high-value items (inverters/batteries/generators/IoT gateways)." },
+          { "ar": "FR-030, FR-008", "en": "FR-030, FR-008" }
+        ],
+        [
+          { "ar": "BR-007", "en": "BR-007" },
+          { "ar": "المخزون المنخفض يُطلق تنبيه إعادة طلب.", "en": "Low stock triggers a reorder alert." },
+          { "ar": "FR-030, FR-027", "en": "FR-030, FR-027" }
+        ],
+        [
+          { "ar": "BR-008", "en": "BR-008" },
+          { "ar": "تغييرات السعر/المخزون الحساسة تُسجَّل بالتدقيق وتتطلب موافقة.", "en": "Sensitive price/stock changes are audit-logged and require approval." },
+          { "ar": "FR-036, FR-037", "en": "FR-036, FR-037" }
+        ],
+        [
+          { "ar": "BR-009", "en": "BR-009" },
+          { "ar": "حدود تنبيه IoT حسب نوع الجهاز مع إمكانية تجاوز من الإدارة.", "en": "IoT thresholds per device type with admin override." },
+          { "ar": "FR-025, FR-024", "en": "FR-025, FR-024" }
+        ],
+        [
+          { "ar": "BR-010", "en": "BR-010" },
+          { "ar": "يُغلق الطلب فقط بوجود إثبات تسليم (POD).", "en": "An order closes only with proof of delivery (POD)." },
+          { "ar": "FR-031, FR-029", "en": "FR-031, FR-029" }
+        ],
+        [
+          { "ar": "BR-011", "en": "BR-011" },
+          { "ar": "لوحة IoT متاحة فقط إذا كان الجهاز مرتبطاً/مشتركاً.", "en": "IoT dashboard available only if the device is linked/subscribed." },
+          { "ar": "FR-026, FR-023", "en": "FR-026, FR-023" }
+        ],
+        [
+          { "ar": "BR-012", "en": "BR-012" },
+          { "ar": "طرق الدفع: إلكتروني/نقدي/تحويل بنكي (بحالة معلّق).", "en": "Payment methods: online/cash/bank transfer (pending state)." },
+          { "ar": "FR-013, FR-035", "en": "FR-013, FR-035" }
+        ],
+        [
+          { "ar": "BR-013", "en": "BR-013" },
+          { "ar": "إتمام الخدمة يتطلب صوراً وملاحظات.", "en": "Service completion requires photos and notes." },
+          { "ar": "FR-020, FR-018", "en": "FR-020, FR-018" }
+        ],
+        [
+          { "ar": "BR-014", "en": "BR-014" },
+          { "ar": "الاشتراكات متكررة (تجديد دوري).", "en": "Subscriptions are recurring (periodic renewal)." },
+          { "ar": "FR-035, FR-026", "en": "FR-035, FR-026" }
+        ],
+        [
+          { "ar": "BR-015", "en": "BR-015" },
+          { "ar": "لا تُخزَّن بيانات البطاقة إطلاقاً (بوابة PCI).", "en": "Card data is never stored (PCI gateway)." },
+          { "ar": "FR-013, FR-035", "en": "FR-013, FR-035" }
+        ]
+      ],
+      "caption": {
+        "ar": "قواعد العمل BR-001..BR-015 التي تحكم المنطق التجاري وتُفرَض على مستوى النظام.",
+        "en": "Business rules BR-001..BR-015 governing commercial logic, enforced at system level."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "الواجهات الخارجية",
+        "en": "External Interfaces"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يتكامل النظام مع عدة أنظمة خارجية عبر مجموعات واجهات برمجية محددة تحت المسار /api/v1 وبمصادقة JWT. كل تكامل خارجي يمثّل تبعية تشغيلية يجب تأكيد مزوّدها ضمن الأسئلة المفتوحة قبل بدء التطوير المرتبط به.",
+        "en": "The system integrates with several external systems through defined API groups under /api/v1 with JWT authentication. Each external integration is an operational dependency whose provider must be confirmed within the open questions before its related development begins."
+      }
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "ar": "بوابة الدفع (API-008): معالجة الدفع الإلكتروني والاستردادات؛ لا تُخزَّن بيانات البطاقة (BR-015، SEC-005). البوابة المحددة TBD.",
+          "en": "Payment gateway (API-008): online payment and refund processing; no card data stored (BR-015, SEC-005). Specific gateway TBD."
+        },
+        {
+          "ar": "SMS/WhatsApp: إرسال رموز OTP (FR-001) والإشعارات المعاملاتية؛ المزوّد قيد التأكيد.",
+          "en": "SMS/WhatsApp: OTP delivery (FR-001) and transactional notifications; provider to be confirmed."
+        },
+        {
+          "ar": "واجهة شركة الشحن + Webhook (API-010): تعيين المندوب وتتبّع الشحنة وتحديثات الحالة عبر Webhook وإثبات التسليم (FR-031).",
+          "en": "Courier API + Webhook (API-010): courier assignment, shipment tracking, status updates via webhook, and POD (FR-031)."
+        },
+        {
+          "ar": "خدمة الخرائط: عرض المواقع وتحديد عناوين التسليم والتتبّع الجغرافي.",
+          "en": "Maps service: location display, delivery address selection and geo-tracking."
+        },
+        {
+          "ar": "استقبال بيانات IoT (API-014) عبر MQTT/HTTP: بثّ القياسات ومعالجة التنبيهات (FR-024, FR-025) على مسار منفصل (NFR-002).",
+          "en": "IoT ingestion (API-014) via MQTT/HTTP: telemetry streaming and alert processing (FR-024, FR-025) on a separate pipeline (NFR-002)."
+        },
+        {
+          "ar": "التخزين الكائني والوسائط + Webhooks (API-020): صور المنتجات وأدلة إثبات التسليم وصور إتمام الخدمة (SEC-013).",
+          "en": "Object storage & media + Webhooks (API-020): product images, POD evidence and service completion photos (SEC-013)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "متطلبات البيانات",
+        "en": "Data Requirements"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "ar": "يعتمد النموذج على 20 كياناً رئيسياً تغطي دورة الأعمال كاملة: من المستخدم والعنوان (ENT-001 User، ENT-002 Address) والكتالوج (ENT-003 Category، ENT-004 Product، ENT-005 ProductVariant) إلى المخزون (ENT-006 StockMovement) والطلبات (ENT-007 Order، ENT-008 OrderItem) والمدفوعات والتسليم (ENT-009 Payment، ENT-010 Delivery). تُغطي طبقة الخدمة والدعم بواسطة ENT-011 ServiceBooking وENT-015 Ticket، بينما تدير طبقة IoT الكيانات ENT-012 IoTDevice وENT-013 TelemetryReading وENT-014 Alert. أما الجوانب التجارية والتشغيلية فتغطيها ENT-016 Subscription وENT-017 Coupon وENT-019 Notification، مع ضمان سلامة التتبّع عبر ENT-018 AuditLog (مرتبط بـ FR-036 وSEC-006)، وENT-020 Review كميزة مستقبلية. تتطلب سلامة البيانات فرض حجز المخزون (BR-001) والأرقام التسلسلية للمنتجات عالية القيمة (BR-006).",
+        "en": "The model relies on 20 core entities covering the full business cycle: from user and address (ENT-001 User, ENT-002 Address) and catalog (ENT-003 Category, ENT-004 Product, ENT-005 ProductVariant) to inventory (ENT-006 StockMovement), orders (ENT-007 Order, ENT-008 OrderItem), payments and delivery (ENT-009 Payment, ENT-010 Delivery). The service and support layer is covered by ENT-011 ServiceBooking and ENT-015 Ticket, while the IoT layer manages ENT-012 IoTDevice, ENT-013 TelemetryReading and ENT-014 Alert. Commercial and operational aspects are covered by ENT-016 Subscription, ENT-017 Coupon and ENT-019 Notification, with traceability integrity ensured through ENT-018 AuditLog (tied to FR-036 and SEC-006), and ENT-020 Review as a future feature. Data integrity requires enforcing stock reservation (BR-001) and serials for high-value products (BR-006)."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "assumption",
+      "title": {
+        "ar": "افتراضات على مستوى المتطلبات",
+        "en": "Requirement-Level Assumptions"
+      },
+      "text": {
+        "ar": "تعتمد بعض المتطلبات على مدخلات من العميل لم تُؤكَّد بعد: قائمة المنتجات والأسعار والمواصفات والضمان والمخزون، ومناطق التسليم وتسعيرها ونموذج الشحن (أسطول داخلي أم شركة شحن)، وطرق الدفع والبوابة، وطُرز أجهزة IoT وبروتوكولاتها قبل تطوير مرحلة IoT. الإصدار الأول هو MVP مضبوط. العملة وضريبة القيمة المضافة ونِسب SLA وقيم RPO/RTO والمكدّس التقني النهائي كلها TBD.",
+        "en": "Several requirements depend on client inputs not yet confirmed: product list, prices, specs, warranty and stock; delivery zones, pricing and shipping model (internal fleet vs courier); payment methods and gateway; IoT device models and protocols before IoT-phase development. The first release is a controlled MVP. Currency, VAT, SLA %, RPO/RTO values and the final tech stack are all TBD."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "decision",
+      "title": {
+        "ar": "قرارات جوهرية مطلوبة",
+        "en": "Key Decisions Required"
+      },
+      "text": {
+        "ar": "قبل تثبيت المتطلبات النهائية يلزم حسم: الدولة/العملة/ضريبة القيمة المضافة؛ بوابة الدفع المعتمدة؛ نموذج التوصيل (أسطول داخلي مقابل شركة شحن خارجية)؛ طُرز وبروتوكولات أجهزة IoT؛ فرع واحد أم متعدد الفروع؛ وتوقيت التكامل مع نظام محاسبة/ERP. تؤثر هذه القرارات مباشرة على FR-012 وFR-013 وFR-031 وواجهات API-008/API-010/API-014.",
+        "en": "Before finalizing requirements, the following must be resolved: country/currency/VAT; approved payment gateway; delivery model (internal fleet vs external courier); IoT device models and protocols; single vs multi-branch; and timing of accounting/ERP integration. These decisions directly affect FR-012, FR-013, FR-031 and the API-008/API-010/API-014 interfaces."
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "معايير القبول",
+        "en": "Acceptance Criteria"
+      }
+    },
+    {
+      "type": "checklist",
+      "title": {
+        "ar": "شروط قبول الإصدار (MVP)",
+        "en": "Release Acceptance Conditions (MVP)"
+      },
+      "items": [
+        { "ar": "ينجح تسجيل المستخدم عبر OTP وتسجيل الدخول (TC-001, TC-002) مع تقييد معدل المحاولات (SEC-004).", "en": "User OTP registration and login succeed (TC-001, TC-002) with rate limiting (SEC-004)." },
+        { "ar": "يعمل البحث والتصفية وعرض تفاصيل المنتج والتوفر بشكل صحيح (TC-005, TC-006).", "en": "Search, filter, product detail and availability display work correctly (TC-005, TC-006)." },
+        { "ar": "يكتمل مسار السلة والكوبون والضريبة والدفع وتأكيد الطلب (TC-007, TC-008, TC-009, TC-010).", "en": "Cart, coupon, tax, checkout and order confirmation flow completes (TC-007, TC-008, TC-009, TC-010)." },
+        { "ar": "يحجز النظام المخزون عند التأكيد دون بيع زائد تحت الطلبات المتزامنة (TC-023, BR-001).", "en": "System reserves stock at confirmation with no overselling under concurrent orders (TC-023, BR-001)." },
+        { "ar": "يعمل تتبّع الطلب والإلغاء/الإرجاع وتحديثات الحالة (TC-011, TC-012, TC-022).", "en": "Order tracking, cancel/return and status updates work (TC-011, TC-012, TC-022)." },
+        { "ar": "يُغلق الطلب فقط بإثبات تسليم صحيح من اللوجستيات (TC-024, BR-010).", "en": "An order closes only with valid logistics proof of delivery (TC-024, BR-010)." },
+        { "ar": "تُنفَّذ صلاحيات RBAC وتُسجَّل عمليات التدقيق والاسترداد بشكل سليم (TC-026, TC-027, TC-028).", "en": "RBAC is enforced and audit/refund operations are logged correctly (TC-026, TC-027, TC-028)." },
+        { "ar": "لا تُخزَّن بيانات البطاقة وتُعالَج المدفوعات عبر بوابة PCI فقط (BR-015, SEC-005).", "en": "No card data is stored and payments are processed only via a PCI gateway (BR-015, SEC-005)." },
+        { "ar": "الواجهة ثنائية اللغة AR/EN مع دعم RTL صحيح على الجوال ولوحة الإدارة (NFR-005, NFR-010).", "en": "Bilingual AR/EN UI with correct RTL support on mobile and admin panel (NFR-005, NFR-010)." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": {
+        "ar": "قابلية التتبّع",
+        "en": "Traceability"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": {
+        "ar": "سلسلة التتبّع الكاملة",
+        "en": "End-to-End Traceability Chain"
+      },
+      "text": {
+        "ar": "يُبنى كل عنصر في النظام على سلسلة تتبّع صريحة: الهدف التجاري (BG-001..BG-005) ← الميزة (FEAT-001..FEAT-021) ← المتطلب الوظيفي/غير الوظيفي (FR/NFR) ← الكيان/الواجهة البرمجية (ENT/API) ← حالة الاختبار (TC). مثال: BG-002 (مركزية العمليات) ← FEAT-014 إدارة المخزون ← FR-030 حركات المخزون والحجز ← ENT-006 StockMovement عبر API-009 ← TC-023 اختبار عدم البيع الزائد. هذه السلسلة تضمن عدم وجود متطلب يتيم بلا هدف أو ميزة مبنية بلا اختبار قبول.",
+        "en": "Every system element is built on an explicit traceability chain: Business Goal (BG-001..BG-005) → Feature (FEAT-001..FEAT-021) → Functional/Non-Functional Requirement (FR/NFR) → Entity/API (ENT/API) → Test Case (TC). Example: BG-002 (centralize operations) → FEAT-014 Inventory Management → FR-030 movements & reservation → ENT-006 StockMovement via API-009 → TC-023 no-oversell test. This chain guarantees no orphan requirement without a goal, and no feature built without an acceptance test."
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        { "ar": "الهدف التجاري", "en": "Business Goal" },
+        { "ar": "الميزة", "en": "Feature" },
+        { "ar": "متطلب رئيسي", "en": "Key Requirement" },
+        { "ar": "كيان/واجهة", "en": "Entity/API" },
+        { "ar": "اختبار", "en": "Test" }
+      ],
+      "rows": [
+        [
+          { "ar": "BG-001", "en": "BG-001" },
+          { "ar": "FEAT-004", "en": "FEAT-004" },
+          { "ar": "FR-013", "en": "FR-013" },
+          { "ar": "ENT-007 / API-007", "en": "ENT-007 / API-007" },
+          { "ar": "TC-009", "en": "TC-009" }
+        ],
+        [
+          { "ar": "BG-002", "en": "BG-002" },
+          { "ar": "FEAT-014", "en": "FEAT-014" },
+          { "ar": "FR-030", "en": "FR-030" },
+          { "ar": "ENT-006 / API-009", "en": "ENT-006 / API-009" },
+          { "ar": "TC-023", "en": "TC-023" }
+        ],
+        [
+          { "ar": "BG-003", "en": "BG-003" },
+          { "ar": "FEAT-005", "en": "FEAT-005" },
+          { "ar": "FR-016", "en": "FR-016" },
+          { "ar": "ENT-010 / API-010", "en": "ENT-010 / API-010" },
+          { "ar": "TC-011", "en": "TC-011" }
+        ],
+        [
+          { "ar": "BG-004", "en": "BG-004" },
+          { "ar": "FEAT-008", "en": "FEAT-008" },
+          { "ar": "FR-026", "en": "FR-026" },
+          { "ar": "ENT-016 / API-018", "en": "ENT-016 / API-018" },
+          { "ar": "TC-020", "en": "TC-020" }
+        ],
+        [
+          { "ar": "BG-005", "en": "BG-005" },
+          { "ar": "FEAT-018", "en": "FEAT-018" },
+          { "ar": "FR-033", "en": "FR-033" },
+          { "ar": "ENT-018 / API-019", "en": "ENT-018 / API-019" },
+          { "ar": "TC-025", "en": "TC-025" }
+        ]
+      ],
+      "caption": {
+        "ar": "عيّنة من مصفوفة التتبّع تربط الأهداف التجارية الخمسة بالميزات والمتطلبات والكيانات والواجهات وحالات الاختبار.",
+        "en": "Sample traceability matrix linking the five business goals to features, requirements, entities, APIs and test cases."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "related",
+      "title": {
+        "ar": "صفحات ذات صلة",
+        "en": "Related Pages"
+      },
+      "links": ["features", "api", "database", "testing"]
+    }
+  ]
+}
