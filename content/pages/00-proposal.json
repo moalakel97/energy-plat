@@ -13,8 +13,8 @@
     "en": "Copivo's quotation to design, build, integrate, and deploy the complete Energy Shop platform."
   },
   "summary": {
-    "ar": "نطاق التسليم، ومراحل التنفيذ، والاستثمار (150,000 ر.س)، وجدول الدفعات، والضمان.",
-    "en": "Delivery scope, phases, investment (SAR 150,000), payment schedule, and warranty."
+    "ar": "نطاق التسليم، ومراحل التنفيذ، والاستثمار (200,000 ر.س)، وجدول الدفعات، والضمان.",
+    "en": "Delivery scope, phases, investment (SAR 200,000), payment schedule, and warranty."
   },
   "blocks": [
     {
@@ -29,8 +29,8 @@
       "variant": "info",
       "title": { "ar": "ملخّص العرض", "en": "Proposal at a glance" },
       "text": {
-        "ar": "مُقدَّم من Copivo · الاستثمار 150,000 ر.س (قبل الضريبة) · الإجمالي شامل ضريبة القيمة المضافة 15%: 172,500 ر.س · المدة التقديرية ~18 أسبوعاً · صالح لمدة 30 يوماً من تاريخ الإصدار · جميع الأسعار بالريال السعودي.",
-        "en": "Prepared by Copivo · Investment SAR 150,000 (excl. VAT) · Total incl. 15% VAT: SAR 172,500 · Estimated duration ~18 weeks · Valid 30 days from issue · All prices in Saudi Riyal (SAR)."
+        "ar": "مُقدَّم من Copivo · الاستثمار 200,000 ر.س (قبل الضريبة) · الإجمالي شامل ضريبة القيمة المضافة 15%: 230,000 ر.س · المدة التقديرية ~18 أسبوعاً · صالح لمدة 30 يوماً من تاريخ الإصدار · جميع الأسعار بالريال السعودي.",
+        "en": "Prepared by Copivo · Investment SAR 200,000 (excl. VAT) · Total incl. 15% VAT: SAR 230,000 · Estimated duration ~18 weeks · Valid 30 days from issue · All prices in Saudi Riyal (SAR)."
       }
     },
     {
@@ -150,7 +150,7 @@
         },
         {
           "label": { "ar": "الاستثمار (قبل الضريبة)", "en": "Investment (excl. VAT)" },
-          "value": { "ar": "150,000 ر.س", "en": "SAR 150,000" }
+          "value": { "ar": "200,000 ر.س", "en": "SAR 200,000" }
         },
         {
           "label": { "ar": "ضمان ما بعد الإطلاق", "en": "Post-launch warranty" },
@@ -174,52 +174,52 @@
         [
           { "ar": "1", "en": "1" },
           { "ar": "الاكتشاف والمتطلبات وتصميم الحل — متطلبات الأعمال، رحلات المستخدم، اتجاه واجهة/تجربة الاستخدام، نموذج البيانات، وخريطة التكامل.", "en": "Discovery, Requirements & Solution Design — business requirements, user journeys, UI/UX direction, data model, and integration mapping." },
-          { "ar": "12,000 ر.س", "en": "SAR 12,000" }
+          { "ar": "15,000 ر.س", "en": "SAR 15,000" }
         ],
         [
           { "ar": "2", "en": "2" },
           { "ar": "تطبيق الجوال للعملاء — الكتالوج، السلة، الدفع، حساب العميل، سجل الطلبات، الإشعارات، وواجهة عربي/إنجليزي.", "en": "Customer Mobile Application — catalog, cart, checkout, customer account, order history, notifications, and Arabic/English UI." },
-          { "ar": "28,000 ر.س", "en": "SAR 28,000" }
+          { "ar": "38,000 ر.س", "en": "SAR 38,000" }
         ],
         [
           { "ar": "3", "en": "3" },
           { "ar": "طبقة التجارة الإلكترونية والدفع — التسعير، العروض/الكوبونات، حقول فاتورة ضريبة القيمة المضافة، تكامل بوابة الدفع، وتأكيد الطلب.", "en": "E-Commerce & Payment Layer — pricing, promotions/coupons, VAT invoice fields, payment gateway integration, and order confirmation." },
-          { "ar": "14,000 ر.س", "en": "SAR 14,000" }
+          { "ar": "19,000 ر.س", "en": "SAR 19,000" }
         ],
         [
           { "ar": "4", "en": "4" },
           { "ar": "لوحة التحكم وإدارة الأدوار — لوحة المعلومات، المستخدمون/الأدوار، الصلاحيات، إدارة المحتوى، وإدارة العملاء والموظفين.", "en": "Admin Panel & Role Management — dashboard, users/roles, permissions, content management, and customer/staff management." },
-          { "ar": "18,000 ر.س", "en": "SAR 18,000" }
+          { "ar": "25,000 ر.س", "en": "SAR 25,000" }
         ],
         [
           { "ar": "5", "en": "5" },
           { "ar": "إدارة وتتبّع الطلبات — دورة حياة الطلب، الموافقات، حالات التنفيذ، تحديثات العميل، وسير عمل الإلغاء/الإرجاع.", "en": "Order Management & Tracking — order lifecycle, approvals, fulfillment statuses, customer updates, and cancellation/return workflow." },
-          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+          { "ar": "21,000 ر.س", "en": "SAR 21,000" }
         ],
         [
           { "ar": "6", "en": "6" },
           { "ar": "إدارة وتتبّع المخزون — التحكّم بالمخزون، المتغيرات، تنبيهات النقص، تتبّع المستودع/المتجر، وسجلات حركة المخزون.", "en": "Inventory Management & Tracking — stock control, variants, low-stock alerts, warehouse/store tracking, and stock movement logs." },
-          { "ar": "18,000 ر.س", "en": "SAR 18,000" }
+          { "ar": "25,000 ر.س", "en": "SAR 25,000" }
         ],
         [
           { "ar": "7", "en": "7" },
           { "ar": "إدارة وتتبّع الخدمات اللوجستية — إسناد التوصيل، شاشة المُوزِّع، حالات السائق/الفني، تتبّع التوصيل، وإثبات التسليم.", "en": "Logistics Management & Tracking — delivery assignment, dispatcher view, driver/technician statuses, delivery tracking, and proof of delivery." },
-          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+          { "ar": "21,000 ر.س", "en": "SAR 21,000" }
         ],
         [
           { "ar": "8", "en": "8" },
           { "ar": "وحدة خدمات الطاقة عبر إنترنت الأشياء — طلبات الخدمة، سجل الأصول/الأجهزة، لوحة مراقبة أساسية، التنبيهات، وتذاكر الصيانة.", "en": "IoT Energy Services Module — service requests, asset/device registry, basic monitoring dashboard, alerts, and maintenance tickets." },
-          { "ar": "16,000 ر.س", "en": "SAR 16,000" }
+          { "ar": "21,000 ر.س", "en": "SAR 21,000" }
         ],
         [
           { "ar": "9", "en": "9" },
           { "ar": "التقارير وضمان الجودة والنشر والتسليم — التقارير، الاختبار، دعم اختبار القبول، النشر الإنتاجي، التدريب، التوثيق، والتسليم.", "en": "Reporting, QA, Deployment & Handover — reports, testing, UAT support, production deployment, training, documentation, and handover." },
-          { "ar": "12,000 ر.س", "en": "SAR 12,000" }
+          { "ar": "15,000 ر.س", "en": "SAR 15,000" }
         ]
       ],
       "caption": {
-        "ar": "المجموع الفرعي 150,000 ر.س (قبل الضريبة) — تفاصيل الإجمالي أدناه.",
-        "en": "Subtotal SAR 150,000 (excl. VAT) — totals summarized below."
+        "ar": "المجموع الفرعي 200,000 ر.س (قبل الضريبة) — تفاصيل الإجمالي أدناه.",
+        "en": "Subtotal SAR 200,000 (excl. VAT) — totals summarized below."
       }
     },
     {
@@ -227,15 +227,15 @@
       "items": [
         {
           "label": { "ar": "المجموع الفرعي (قبل الضريبة)", "en": "Subtotal (excl. VAT)" },
-          "value": { "ar": "150,000 ر.س", "en": "SAR 150,000" }
+          "value": { "ar": "200,000 ر.س", "en": "SAR 200,000" }
         },
         {
           "label": { "ar": "ضريبة القيمة المضافة (15%)", "en": "VAT (15%)" },
-          "value": { "ar": "22,500 ر.س", "en": "SAR 22,500" }
+          "value": { "ar": "30,000 ر.س", "en": "SAR 30,000" }
         },
         {
           "label": { "ar": "الإجمالي (شامل الضريبة)", "en": "Total (incl. VAT)" },
-          "value": { "ar": "172,500 ر.س", "en": "SAR 172,500" }
+          "value": { "ar": "230,000 ر.س", "en": "SAR 230,000" }
         }
       ]
     },
@@ -254,22 +254,22 @@
       "rows": [
         [
           { "ar": "40%", "en": "40%" },
-          { "ar": "69,000 ر.س", "en": "SAR 69,000" },
+          { "ar": "92,000 ر.س", "en": "SAR 92,000" },
           { "ar": "دفعة مقدّمة عند اعتماد العرض وانطلاق المشروع.", "en": "Advance upon sign-off and project kickoff." }
         ],
         [
           { "ar": "25%", "en": "25%" },
-          { "ar": "43,125 ر.س", "en": "SAR 43,125" },
+          { "ar": "57,500 ر.س", "en": "SAR 57,500" },
           { "ar": "عند اعتماد تصميم الواجهة/التجربة واكتمال المعمارية الأساسية.", "en": "Upon UI/UX approval and core architecture completion." }
         ],
         [
           { "ar": "25%", "en": "25%" },
-          { "ar": "43,125 ر.س", "en": "SAR 43,125" },
+          { "ar": "57,500 ر.س", "en": "SAR 57,500" },
           { "ar": "عند التسليم التجريبي لتطبيق الجوال ولوحة التحكم ووحدات العمليات.", "en": "Upon beta delivery of the mobile app, admin panel, and operational modules." }
         ],
         [
           { "ar": "10%", "en": "10%" },
-          { "ar": "17,250 ر.س", "en": "SAR 17,250" },
+          { "ar": "23,000 ر.س", "en": "SAR 23,000" },
           { "ar": "عند اختبار القبول النهائي والنشر والتدريب والتسليم.", "en": "Upon final UAT, deployment, training, and handover." }
         ]
       ]
@@ -388,7 +388,7 @@
       "items": [
         { "ar": "جميع الأسعار مُقدّمة بالريال السعودي (SAR).", "en": "All prices are quoted in Saudi Riyal (SAR)." },
         { "ar": "تُضاف ضريبة القيمة المضافة (15%) للفوترة النظامية في المملكة العربية السعودية.", "en": "VAT (15%) is added for statutory invoicing in the Kingdom of Saudi Arabia." },
-        { "ar": "يستند هذا العرض إلى استثمار تطوير نظام كامل بقيمة 150,000 ر.س قبل الضريبة.", "en": "This quotation is based on a full-system development investment of SAR 150,000 excluding VAT." },
+        { "ar": "يستند هذا العرض إلى استثمار تطوير نظام كامل بقيمة 200,000 ر.س قبل الضريبة.", "en": "This quotation is based on a full-system development investment of SAR 200,000 excluding VAT." },
         { "ar": "المُدد تقديرات تخطيطية وتُؤكَّد عند انطلاق المشروع واعتماد النطاق.", "en": "Durations are planning estimates and will be confirmed at kickoff and scope sign-off." },
         { "ar": "هذا العرض صالح لمدة 30 يوماً من تاريخ الإصدار.", "en": "This quotation is valid for 30 days from the date of issue." }
       ]
