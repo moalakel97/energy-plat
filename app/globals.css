@@ -96,6 +96,12 @@ html {
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
+}
+
 body {
   margin: 0;
   background: var(--bg);

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./mockups.css";
 import { Providers } from "@/components/providers";
@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   },
   description:
     "توثيق مشروع منصة متجر الطاقة: تطبيق جوال ولوحة تحكم لتجارة منتجات الطاقة وخدمات إنترنت الأشياء. Bilingual (Arabic-first) enterprise documentation.",
+};
+
+// Ensures mobile browsers render at device width (not a shrunk 980px desktop).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 // Runs before hydration to apply the persisted theme/locale and avoid a flash.
